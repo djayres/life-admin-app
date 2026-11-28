@@ -122,7 +122,7 @@ header{padding-top:max(14px,env(safe-area-inset-top))}
 #splash.out{opacity:0;pointer-events:none}#splash img{width:150px;height:150px;border-radius:34px;box-shadow:0 16px 48px rgba(0,0,0,.35)}
 #splash h1{margin:0;font:300 30px system-ui,sans-serif}#splash p{margin:0;opacity:.85}
 @media (prefers-reduced-motion:no-preference){#splash img{animation:sp-pop .7s cubic-bezier(.2,1.4,.4,1) backwards}#splash h1{animation:sp-fade .6s .25s backwards}#splash p{animation:sp-fade .6s .45s backwards}}
-#splash .bar{width:120px;height:3px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden}#splash .bar i{display:block;height:100%;width:100%;background:#fff;transform-origin:left;animation:sp-load2 1.6s .2s ease-in-out backwards}@keyframes sp-load2{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+#splash .bar{width:170px;height:5px;border-radius:3px;background:rgba(255,255,255,.28);overflow:hidden}#splash .bar i{display:block;height:100%;width:0;background:#fff;border-radius:3px;box-shadow:0 0 8px rgba(255,255,255,.8)}
 #splash form{display:flex;flex-direction:column;gap:12px;width:min(300px,100%)}#splash input{min-height:52px;border-radius:14px;border:0;padding:0 16px;font:18px system-ui,sans-serif;text-align:center;color:#064d27}
 #splash button{min-height:52px;border-radius:26px;border:0;background:#fff;color:#064d27;font:700 17px system-ui,sans-serif}
 @keyframes sp-pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}@keyframes sp-fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes sp-load{to{width:100%}}
@@ -619,6 +619,7 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
  function splash(){var old=document.getElementById("splash");if(old)old.remove();
   var sp=document.createElement("div");sp.id="splash";document.body.appendChild(sp);
   var show=function(n){sp.innerHTML='<img src="icon-512.png" alt=""><h1>'+greet(n).replace(/[<>&]/g,"")+'</h1><p>Getting your life admin…</p><div class="bar"><i></i></div>';
+  (function(){var f=sp.querySelector('.bar i'),w=0;if(!f)return;clearInterval(window.__laBar);window.__laBar=setInterval(function(){if(!document.body.contains(f)){clearInterval(window.__laBar);return}w+=(100-w)*0.06+0.4;if(w>100)w=100;f.style.width=w+'%';if(w>=100)clearInterval(window.__laBar)},40)})();
    var gone=false,done=function(){if(gone)return;gone=true;sp.classList.add("out");setTimeout(function(){sp.remove()},500)};
    setTimeout(done,1900);setTimeout(function(){if(sp.parentNode)sp.remove()},4500);sp.addEventListener("click",done)};
   var name=ls("la_name");
