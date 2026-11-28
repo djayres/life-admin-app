@@ -29,6 +29,17 @@
     else p.set("prompt", em ? "consent" : "select_account consent");
     location.href = "https://accounts.google.com/o/oauth2/v2/auth?" + p.toString();
   }
+  window.LA_showError = function(msg, withSignIn){
+    var go=function(){var sp=document.getElementById("splash");if(sp)sp.remove();
+      var d=document.getElementById("laerr")||document.createElement("div");d.id="laerr";
+      d.style.cssText="position:fixed;left:12px;right:12px;top:max(12px,env(safe-area-inset-top));z-index:100;background:#fff;color:#7a1414;border-radius:14px;padding:14px 16px;box-shadow:0 8px 30px rgba(0,0,0,.25);font:15px/1.45 system-ui,sans-serif";
+      d.textContent=msg;
+      if(withSignIn){var b=document.createElement("button");b.textContent="Sign in with Google";b.style.cssText="display:block;margin-top:10px;min-height:44px;padding:0 18px;border-radius:22px;border:0;background:#0a6136;color:#fff;font:700 15px system-ui,sans-serif";b.onclick=function(){ls("la_tok",null);ls("la_email",null);ls("la_silent_failed",null);ls("la_reauth_at",null);signIn(false)};d.appendChild(b)}
+      document.body.appendChild(d);if(withSignIn){var st=document.getElementById("start");if(st)st.hidden=true}};
+    if(document.body)go();else document.addEventListener("DOMContentLoaded",go);
+  };
+  window.addEventListener("error",function(e){window.LA_showError&&LA_showError("Something went wrong: "+(e.message||"unknown")+" \u2014 please screenshot this for Darren.")});
+  window.addEventListener("unhandledrejection",function(e){var r=e.reason||{};if(r.code==="needs_reauth")return;window.LA_showError&&LA_showError("Couldn\u2019t load: "+(r.message||r.code||String(r)).slice(0,160))});
   window.LA_signOut = function(){ls("la_tok",null);ls("la_exp",null);ls("la_email",null);location.href=HERE};
 
   // 2. No valid token: try a silent refresh once (no tap needed), otherwise show the sign-in screen
@@ -55,7 +66,12 @@
     opt = opt || {};
     opt.headers = Object.assign({Authorization:"Bearer " + token()}, opt.headers || {});
     return fetch(url, opt).then(function(r){
-      if (r.status === 401) { ls("la_tok", null); signIn(true); throw {code:"needs_reauth", server:"Google"}; }
+      if (r.status === 401) { ls("la_tok", null);
+        var last = Number(ls("la_reauth_at")||0);
+        if (Date.now() - last > 120000) { ls("la_reauth_at", String(Date.now())); signIn(true); }
+        else { ls("la_email", null); window.LA_showError && LA_showError("Google sign-in didn\u2019t stick. Tap below to sign in again.", true); }
+        throw {code:"needs_reauth", server:"Google"}; }
+      if (r.status === 403) { window.LA_showError && LA_showError("Google says Life Admin doesn\u2019t have permission to your Drive or Sheets. Sign in again and tick ALL the boxes on Google\u2019s screen.", true); }
       return r.text().then(function(t){
         var j; try { j = t ? JSON.parse(t) : {}; } catch(e) { j = {raw:t}; }
         if (!r.ok) throw {code:"tool_error", server:"Google", message:(j.error && j.error.message) || ("HTTP " + r.status)};
