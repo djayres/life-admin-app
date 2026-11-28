@@ -2,7 +2,7 @@
    The app's own code calls window.claude.use("mcp").callTool(server, tool, input) exactly as it does inside Claude. */
 (function(){
   var CLIENT_ID = window.LA_CLIENT_ID || "";
-  var SCOPES = "openid email https://www.googleapis.com/auth/spreadsheets https://www.googleapis.com/auth/drive";
+  var SCOPES = "openid email profile https://www.googleapis.com/auth/spreadsheets https://www.googleapis.com/auth/drive";
   var DARREN = "https://claude.ai/artifact/37YJK3ing21Rw7bVb3PY54";
   var SHARED = "https://claude.ai/artifact/CzS2amz5zPkn7o5wCZkEPY";
   var HERE = location.origin + location.pathname;
@@ -126,5 +126,8 @@
   };
 
   // 5. Remember who signed in (for the silent refresh and the right Claude link)
-  if (!ls("la_email")) api("https://www.googleapis.com/oauth2/v3/userinfo").then(function(u){ if (u.email) ls("la_email", u.email); }).catch(function(){});
+  if (!ls("la_email") || !ls("la_name")) api("https://www.googleapis.com/oauth2/v3/userinfo").then(function(u){
+    if (u.email) ls("la_email", u.email);
+    if (u.given_name && !ls("la_name")) { ls("la_name", u.given_name); try{window.dispatchEvent(new CustomEvent("la-name",{detail:u.given_name}))}catch(e){} }
+  }).catch(function(){});
 })();
