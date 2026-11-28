@@ -3,7 +3,7 @@
 This folder is a complete, working snapshot of the Life Admin app as of 28 Nov 2026.
 If the app ever gets broken, follow the steps below to put this exact version back.
 
-Git tag for this snapshot: **v1** (in the repo https://github.com/djayres/life-admin-app)
+Saved in the repo https://github.com/djayres/life-admin-app in the folder `version-1/` (and in the emailed zip).
 
 ---
 
@@ -50,8 +50,6 @@ git push
 ```
 
 Wait 1–2 minutes for GitHub Pages to update. Then on the phone: open the app, pull down to refresh (or remove the home-screen icon and add it again from https://djayres.github.io/life-admin-app/).
-
-Alternative (no copying): `git checkout v1 -- docs` then commit and push.
 
 **Or just ask Claude:** "Restore Life Admin to Version 1 from the version-1 folder in djayres/life-admin-app."
 
