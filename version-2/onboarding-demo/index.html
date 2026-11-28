@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Life Admin – onboarding demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#24413a;--cream:#f8f1e3;--green:#3f7f6a;--muted:#66736c;--amber:#d4a14a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#1b1b1b;font-family:"Hanken Grotesk",system-ui,sans-serif;color:var(--ink);overscroll-behavior:none}
+.phone{position:relative;height:100dvh;max-width:480px;margin:0 auto;overflow:hidden;background:#cfe9f7;touch-action:pan-y}
+/* scene */
+.scene{position:absolute;inset:0 0 34% 0;overflow:hidden}
+.cam{position:absolute;inset:0;transform-origin:0 0;transition:transform 2.6s cubic-bezier(.45,0,.25,1);will-change:transform}
+.cam img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
+.breathe{position:absolute;inset:0;animation:breathe 16s ease-in-out infinite alternate}
+@keyframes breathe{from{transform:scale(1)}to{transform:scale(1.02)}}
+.tint{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 2.6s;background:linear-gradient(180deg,rgba(18,30,82,.78) 0%,rgba(90,60,130,.45) 45%,rgba(255,150,70,.25) 100%);mix-blend-mode:multiply}
+.glow{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 2.6s;background:radial-gradient(circle at 78% 52%,rgba(255,200,90,.55),transparent 30%)}
+.s4 .tint,.s4 .glow{opacity:1}
+/* clouds */
+.cloud{position:absolute;fill:#fff;opacity:.92;animation:drift linear infinite}
+@keyframes drift{from{transform:translateX(-160px)}to{transform:translateX(560px)}}
+/* leaves */
+.leaf{position:absolute;top:-30px;width:16px;height:16px;opacity:0;animation:fall linear infinite}
+@keyframes fall{0%{transform:translate(0,0) rotate(-10deg);opacity:0}10%{opacity:.9}35%{transform:translate(24px,22vh) rotate(25deg)}65%{transform:translate(-14px,44vh) rotate(-15deg)}90%{opacity:.9}100%{transform:translate(10px,62vh) rotate(20deg);opacity:0}}
+/* stars */
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:0;transition:opacity 1.4s}
+.s4 .star{animation:tw 5s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.25}50%{opacity:.8}}
+/* overlays */
+.ov{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.2s}
+.s2 .ov2,.s3 .ov3,.s4 .ov4{opacity:1}
+.env{position:absolute;bottom:-40px;width:46px;height:32px;border-radius:6px;background:#fff;box-shadow:0 6px 16px rgba(0,0,0,.18);opacity:0}
+.env::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom right,transparent 49%,#e3d7bf 50%,transparent 52%),linear-gradient(to bottom left,transparent 49%,#e3d7bf 50%,transparent 52%);background-size:100% 60%;background-repeat:no-repeat}
+.s2 .env{animation:rise 7s ease-in-out infinite}
+@keyframes rise{0%{transform:translateY(0) rotate(-8deg);opacity:0}15%{opacity:1}60%{opacity:1}100%{transform:translateY(-24vh) rotate(6deg);opacity:0}}
+.stack{z-index:2;position:absolute;left:50%;top:56%;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;width:262px}
+.chip{background:rgba(255,255,255,.95);border-radius:12px;padding:8px 12px;font-size:13px;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.12);display:flex;justify-content:space-between;opacity:0;transform:translateY(6px)}
+.chip span{color:var(--green)}
+.s2 .chip{animation:pop 1.2s ease-out forwards}.s2 .chip:nth-child(1){animation-delay:1.4s}.s2 .chip:nth-child(2){animation-delay:2.4s}.s2 .chip:nth-child(3){animation-delay:3.4s}.s2 .chip:nth-child(4){animation-delay:4.4s}
+@keyframes pop{to{opacity:1;transform:none}}
+.card{position:absolute;background:#fff;border-radius:16px;padding:12px 14px;width:200px;box-shadow:0 10px 28px rgba(0,0,0,.2);font-size:13px;opacity:0;transform:translateY(8px)}
+.card b{display:block;font-size:11px;letter-spacing:.08em;color:var(--muted);margin-bottom:6px}
+.card .r{display:flex;justify-content:space-between;margin:6px 0 3px;font-weight:600}
+.card .r i{font-style:normal;color:var(--muted);font-weight:400}
+.bar{height:5px;border-radius:3px;background:#eee5d3;overflow:hidden}.bar u{display:block;height:100%;width:0;border-radius:3px;background:var(--green);transition:width 3s 2s ease-in-out}
+.cmp{margin-top:8px;text-align:center;background:var(--green);color:#fff;border-radius:10px;padding:7px;font-weight:700;font-size:12px}.bar u.amber{background:var(--amber)}
+.s3 .card{animation:pop 1.4s ease-out forwards}.s3 .c1{animation-delay:1.2s}.s3 .c2{animation-delay:2.2s}
+.s3 .bar u{width:var(--w)}
+.note{position:absolute;left:50%;top:22%;width:86%;max-width:360px;transform:translate(-50%,-10px);opacity:0;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:20px;padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 14px 34px rgba(0,0,0,.3)}
+.s4 .note{animation:drop 1.6s 1.4s ease-out forwards}
+@keyframes drop{to{opacity:1;transform:translate(-50%,0)}}
+.note svg{width:44px;height:44px;flex:none;border-radius:11px}
+.note .t{font-weight:700;font-size:14px;line-height:1.3}.note .d{font-size:13px;color:var(--muted);line-height:1.35}.note .w{margin-left:auto;align-self:flex-start;font-size:11px;color:var(--muted)}
+/* panel */
+.panel{position:absolute;left:0;right:0;bottom:0;height:37%;background:var(--cream);border-radius:28px 28px 0 0;padding:26px 26px max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;box-shadow:0 -10px 30px rgba(0,0,0,.12)}
+.slides{position:relative;flex:1}
+.sl{position:absolute;inset:0;text-align:center;opacity:0;transform:translateY(4px);transition:opacity 1s,transform 1s;pointer-events:none}
+.sl.on{opacity:1;transform:none;pointer-events:auto;transition-delay:.6s}
+h1{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:clamp(26px,7.4vw,34px);line-height:1.08;margin:0 0 10px;letter-spacing:-.01em}
+.sl p{margin:0 auto;max-width:330px;color:var(--muted);font-size:16px;line-height:1.45}
+.foot{display:flex;align-items:center;justify-content:space-between;min-height:56px}
+.dots{display:flex;gap:9px;margin:0 auto}.dots i{width:9px;height:9px;border-radius:50%;background:#ddd2bb;transition:all .8s ease}.dots i.on{background:var(--ink);width:22px;border-radius:5px}
+.next{position:absolute;right:22px;bottom:max(18px,env(safe-area-inset-bottom));width:54px;height:54px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:24px;cursor:pointer;transition:opacity .3s}
+.cta{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.cta button{min-height:52px;border-radius:26px;border:0;font:700 17px "Hanken Grotesk",sans-serif;cursor:pointer}
+.cta .go{background:var(--green);color:#fff}.cta .ac{background:none;color:var(--ink);font-weight:600;font-size:15px;min-height:40px}
+.last .next{opacity:0;pointer-events:none}.last .foot{display:none}.phone.last .panel{height:40%}.last .scene{bottom:37%}
+.replay{position:absolute;top:max(10px,env(safe-area-inset-top));right:10px;z-index:5;background:rgba(0,0,0,.35);color:#fff;border:0;border-radius:16px;padding:6px 12px;font:600 12px "Hanken Grotesk";cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.chip,.card,.note{opacity:1!important;transform:none!important}.note{transform:translate(-50%,0)!important}}
+.flw{position:absolute;bottom:-6px;width:70px;transform-origin:50% 100%;animation:sway 7s ease-in-out infinite alternate;pointer-events:none}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+#sky .cloud{transition:opacity 1.6s}.s2 #sky .cloud,.s3 #sky .cloud{opacity:0!important}
+</style>
+</head>
+<body>
+<div class="phone s1" id="ph">
+ <button class="replay" id="replay" type="button">Demo · restart</button>
+ <div class="scene">
+  <div class="cam" id="cam"><div class="breathe"><img src="family.jpg" alt="A smiling family of five and their Pomeranian outside their house"></div></div>
+  <div class="tint"></div><div class="glow"></div>
+  <div id="sky"></div>
+  <svg class="flw" style="left:-4px" viewBox="0 0 70 110" aria-hidden="true"><path d="M35 110C33 80 30 55 22 30" stroke="#4f7d6a" stroke-width="3" fill="none"/><path d="M28 70c-14-4-20-14-18-24 10 2 18 10 18 24z" fill="#5f8f6e"/><g transform="translate(22 26)"><circle r="9" fill="#d98a7a"/><circle r="9" cx="10" fill="#d98a7a"/><circle r="9" cx="5" cy="-9" fill="#e09c8b"/><circle r="9" cx="5" cy="8" fill="#d98a7a"/><circle r="5" cx="5" fill="#e8c06a"/></g></svg>
+  <svg class="flw" style="right:-6px;animation-duration:9s;animation-delay:-3s" viewBox="0 0 70 110" aria-hidden="true"><path d="M35 110C37 82 42 58 50 36" stroke="#4f7d6a" stroke-width="3" fill="none"/><path d="M40 78c14-6 20-16 16-26-10 4-16 12-16 26z" fill="#7fa27a"/><g transform="translate(46 30)"><circle r="8" fill="#d4a14a"/><circle r="8" cx="9" fill="#d4a14a"/><circle r="8" cx="4" cy="-8" fill="#ddb15e"/><circle r="8" cx="4" cy="8" fill="#d4a14a"/><circle r="4.5" cx="4.5" fill="#b8735a"/></g></svg>
+  <div class="ov ov2"><div class="stack"><div class="chip">Car insurance <span>found</span></div><div class="chip">Home insurance <span>found</span></div><div class="chip">MOT <span>found</span></div><div class="chip">Forgotten subscription <span>£9.99</span></div></div><div id="envs"></div></div>
+  <div class="ov ov3">
+   <div class="card c1" style="left:4%;top:38%"><b>CAR</b><div class="r">Insurance <i>23 days</i></div><div class="bar"><u class="amber" style="--w:88%"></u></div><div class="r">MOT <i>3 Mar</i></div><div class="bar"><u style="--w:45%"></u></div><div class="r">Tax <i>31 Aug</i></div><div class="bar"><u style="--w:20%"></u></div></div>
+   <div class="card c2" style="right:4%;top:64%"><b>PRICE CHECK</b><div class="r">Last year <i>£612</i></div><div class="r">Renewal quote <i style="color:#b8735a;font-weight:700">£798</i></div><div class="cmp">Compare and save →</div></div>
+  </div>
+  <div class="ov ov4"><div class="note"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#3f7f6a"/><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M32 6v8M32 50v8M6 32h8M50 32h8M13 13l6 6M45 45l6 6M13 51l6-6M45 19l6-6"/></g><circle cx="32" cy="32" r="13" fill="#fff"/><path d="M26 34q6 6 12 0" fill="none" stroke="#3f7f6a" stroke-width="3" stroke-linecap="round"/></svg><div><div class="t">Car insurance renews in 23 days</div><div class="d">We found it in your email. Now's the best time to compare.</div></div><span class="w">now</span></div></div>
+ </div>
+ <div class="panel">
+  <div class="slides">
+   <div class="sl on"><h1>Your family's life admin, sorted.</h1><p>Insurance, bills, MOT, subscriptions and renewals, all in one calm place.</p></div>
+   <div class="sl"><h1>It reads your email and statements for you.</h1><p>Connect once. We find every policy with its details (cover, price, renewal date), plus bills and forgotten subscriptions. No typing.</p></div>
+   <div class="sl"><h1>Never overpay on a renewal again.</h1><p>We nudge you at the best time to compare, with last year's price next to this year's quote.</p></div>
+   <div class="sl"><h1>Peace of mind. Private to you.</h1><p>It all stays in your own Google Drive. Nobody else sees it, not even us.</p><div class="cta"><button class="go" type="button">Get started</button><button class="ac" type="button">I already have an account</button></div></div>
+  </div>
+  <div class="foot"><div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i></div></div>
+  <button class="next" id="next" type="button" aria-label="Next">→</button>
+ </div>
+</div>
+<script>
+(()=>{
+ const ph=document.getElementById("ph"),cam=document.getElementById("cam"),sl=[...document.querySelectorAll(".sl")],dots=[...document.querySelectorAll("#dots i")];
+ // camera moves across the one picture: wide, dad, house, wide at dusk
+ const CAM=["translate(0,0) scale(1)","translate(-14%,0) scale(1.6)","translate(-80%,0) scale(1.6)","translate(-1.5%,-1.5%) scale(1.03)"];
+ let i=0;
+ function go(n){i=Math.max(0,Math.min(3,n));ph.className="phone s"+(i+1)+(i===3?" last":"");cam.style.transform=CAM[i];
+  sl.forEach((s,k)=>s.classList.toggle("on",k===i));dots.forEach((d,k)=>d.classList.toggle("on",k===i));
+  // restart per-scene animations
+  document.querySelectorAll(".chip,.card,.note,.bar u").forEach(e=>{e.style.animation="none";e.offsetWidth;e.style.animation=""});
+ }
+ document.getElementById("next").onclick=()=>go(i+1);
+ document.getElementById("replay").onclick=()=>go(0);
+ dots.forEach((d,k)=>d.onclick=()=>go(k));
+ let x0=null;ph.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});
+ ph.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>45)go(i+(dx<0?1:-1));x0=null});
+ addEventListener("keydown",e=>{if(e.key==="ArrowRight")go(i+1);if(e.key==="ArrowLeft")go(i-1)});
+ // sky: clouds, leaves, stars
+ const sky=document.getElementById("sky"),R=(a,b)=>a+Math.random()*(b-a);
+ for(let k=0;k<3;k++){const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox","0 0 120 50");s.classList.add("cloud");
+  s.innerHTML='<path d="M20 45h80a18 18 0 0 0 0-36 26 26 0 0 0-48-4 20 20 0 0 0-32 40z"/>';const w=R(50,85);
+  s.style.cssText="width:"+w+"px;top:"+R(1,9)+"%;left:0;animation-duration:"+R(90,140)+"s;animation-delay:-"+R(0,120)+"s;opacity:"+R(.7,.95);sky.appendChild(s)}
+ const cols=["#5f8f6e","#7fa27a","#4f7d6a","#c99a4a","#b8735a","#8fae7e"];
+ for(let k=0;k<6;k++){const l=document.createElementNS("http://www.w3.org/2000/svg","svg");l.setAttribute("viewBox","0 0 20 20");l.classList.add("leaf");
+  l.innerHTML='<path d="M10 1C16 5 18 12 10 19 2 12 4 5 10 1z" fill="'+cols[k%cols.length]+'"/><path d="M10 3v15" stroke="rgba(0,0,0,.2)" stroke-width="1"/>';
+  l.style.cssText="left:"+R(0,95)+"%;animation-duration:"+R(16,24)+"s;animation-delay:-"+R(0,24)+"s;width:"+R(12,20)+"px;height:"+R(12,20)+"px";sky.appendChild(l)}
+ for(let k=0;k<22;k++){const s=document.createElement("i");s.className="star";s.style.cssText="left:"+R(2,98)+"%;top:"+R(2,30)+"%;animation-delay:-"+R(0,2.4)+"s";sky.appendChild(s)}
+ const envs=document.getElementById("envs");
+ for(let k=0;k<4;k++){const e=document.createElement("i");e.className="env";e.style.cssText="left:"+(18+k*18)+"%;animation-delay:"+(k*1.6)+"s";envs.appendChild(e)}
+ go(0);
+})();
+</script>
+</body>
+</html>
