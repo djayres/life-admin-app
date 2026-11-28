@@ -615,15 +615,19 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
  var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
  var sa=navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;
  /* opening screen: greeting by name */
- if(!signedOut){
+ var greet=function(n){var h=new Date().getHours();var g=h<5?"Up late":h<12?"Good morning":h<17?"Good afternoon":"Good evening";return n?g+", "+n:g};
+ function splash(){var old=document.getElementById("splash");if(old)old.remove();
   var sp=document.createElement("div");sp.id="splash";document.body.appendChild(sp);
-  var greet=function(n){var h=new Date().getHours();var g=h<5?"Up late":h<12?"Good morning":h<17?"Good afternoon":"Good evening";return n?g+", "+n:g};
   var show=function(n){sp.innerHTML='<img src="icon-512.png" alt=""><h1>'+greet(n).replace(/[<>&]/g,"")+'</h1><p>Getting your life admin…</p><div class="bar"><i></i></div>';
    var gone=false,done=function(){if(gone)return;gone=true;sp.classList.add("out");setTimeout(function(){sp.remove()},500)};
    setTimeout(done,1900);setTimeout(function(){if(sp.parentNode)sp.remove()},4500);sp.addEventListener("click",done)};
   var name=ls("la_name");
   if(name)show(name);else{sp.innerHTML='<img src="icon-512.png" alt="">';var shown=false;var go=function(n){if(shown)return;shown=true;show(n)};
-   window.addEventListener("la-name",function(e){go(e.detail)});setTimeout(function(){go(ls("la_name")||"")},1200)}
+   window.addEventListener("la-name",function(e){go(e.detail)});setTimeout(function(){go(ls("la_name")||"")},1200)}}
+ if(!signedOut){splash();
+  /* greet again whenever the app is reopened after a break (phones keep apps paused in the background) */
+  var hiddenAt=0;document.addEventListener("visibilitychange",function(){if(document.hidden){hiddenAt=Date.now()}else if(hiddenAt&&Date.now()-hiddenAt>20000){splash();try{window.dispatchEvent(new Event("la-resume"))}catch(e){}}});
+  window.addEventListener("pageshow",function(e){if(e.persisted)splash()});
  }
  /* install prompt */
  var deferred=null,bar=null;
