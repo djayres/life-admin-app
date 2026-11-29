@@ -41,9 +41,9 @@ tail='''<script>
  function splash(){var old=document.getElementById("splash");if(old)old.remove();
   var sp=document.createElement("div");sp.id="splash";document.body.appendChild(sp);
   var show=function(n){var VIG=['icon-512.png'],vi=(+ls('la_vig')||0)%VIG.length;ls('la_vig',String(vi+1));sp.innerHTML='<img src="'+VIG[vi]+'" alt=""><h1>'+greet(n).replace(/[<>&]/g,"")+'</h1><p>TLA demo · loading the Morgan family…</p><div class="bar"><i></i></div>';
-  (function(){var f=sp.querySelector('.bar i'),w=0;if(!f)return;clearInterval(window.__laBar);window.__laBar=setInterval(function(){if(!document.body.contains(f)){clearInterval(window.__laBar);return}w+=2;if(w>100)w=100;f.style.width=w+'%';if(w>=100)clearInterval(window.__laBar)},40)})();
+  (function(){var f=sp.querySelector('.bar i'),w=0;if(!f)return;clearInterval(window.__laBar);window.__laBar=setInterval(function(){if(!document.body.contains(f)){clearInterval(window.__laBar);return}w+=1.4;if(w>100)w=100;f.style.width=w+'%';if(w>=100)clearInterval(window.__laBar)},40)})();
    var gone=false,done=function(){if(gone)return;gone=true;sp.classList.add("out");setTimeout(function(){sp.remove()},500)};
-   setTimeout(done,2400);setTimeout(function(){if(sp.parentNode)sp.remove()},4500);sp.addEventListener("click",done)};
+   setTimeout(done,3300);setTimeout(function(){if(sp.parentNode)sp.remove()},6000);sp.addEventListener("click",done)};
   var name=ls("la_name");
   if(name)show(name);else{sp.innerHTML='<img src="icon-512.png" alt="">';var shown=false;var go=function(n){if(shown)return;shown=true;show(n)};
    window.addEventListener("la-name",function(e){go(e.detail)});setTimeout(function(){go(ls("la_name")||"")},1200)}}
