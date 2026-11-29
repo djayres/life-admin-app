@@ -855,7 +855,7 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
 <script>
 /* ONBOARDING (first open only) */
 (function(){
- const FORCE=/[?&]welcome/.test(location.search);try{if(!FORCE&&localStorage.getItem("la_onboarded"))return}catch(e){if(!FORCE)return}
+ let BACK=false;try{BACK=!!localStorage.getItem("la_onboarded")}catch(e){}
  if(/[?&]noonboard/.test(location.search))return;
  const css=`#onb{position:fixed;inset:0;z-index:200;touch-action:manipulation;background:#ffb066;overflow:hidden;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:#0f3d24;opacity:1;transition:opacity .9s ease}
 #onb.bye{opacity:0}
@@ -982,6 +982,7 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
    const z=R(12,20);l.style.cssText="left:"+R(0,95)+"%;width:"+z+"px;height:"+z+"px;animation-duration:"+R(16,24)+"s;animation-delay:-"+R(0,24)+"s";sky.appendChild(l)}
   for(let k=0;k<22;k++){const s=document.createElement("i");s.className="ob-star";s.style.cssText="left:"+R(2,98)+"%;top:"+R(2,30)+"%;animation-delay:-"+R(0,5)+"s";sky.appendChild(s)}
   const envs=el.querySelector(".ob-envs");for(let k=0;k<4;k++){const e=document.createElement("i");e.className="ob-env";e.style.cssText="left:"+(18+k*18)+"%;animation-delay:"+(k*1.6)+"s";envs.appendChild(e)}
+  if(BACK){const g=el.querySelector(".ob-go");g.textContent="Let's go";el.querySelector(".ob-ac").remove()}
   go(0);
  }
  if(document.body)mount();else document.addEventListener("DOMContentLoaded",mount);
