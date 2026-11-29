@@ -72,5 +72,8 @@ rep('''    m.textContent="Done. Your tracker is empty. Reloading…";''',
     try{["la_onboarded","la_ob_day"].forEach(k=>localStorage.removeItem(k))}catch(e){}
     m.textContent="Done. TLA is reset. Reloading…";''')
 rep("<p class=\"ver\">Life Admin '+VERSION+'</p>","<p class=\"ver\">TLA (training copy of Life Admin '+VERSION+')</p>")
+
+rep('Tap “Sweep my emails now” to fill it from your ema','Tap “Sweep the demo emails” to fill it from the demo ema')
+rep('It\'s been a week since your last email sweep. Tap “Sweep my emails now” to check for anything ne','It\'s been a week since the last demo sweep. Tap “Sweep the demo emails” to check for anything ne')
 open('/home/claude/tla/app/index.html','w',encoding='utf-8').write(s)
 print("edits",n)

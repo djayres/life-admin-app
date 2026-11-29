@@ -675,7 +675,7 @@ document.addEventListener("keydown",e=>{const i=tabs.findIndex(b=>b.getAttribute
 /* ---------- boot ---------- */
 function showApp(){$("setup").hidden=true;$("pages").hidden=false;$("nav").hidden=false;render();const i=names.indexOf(location.hash.slice(1));if(i>0)setTimeout(()=>go(i,true),50)}
 async function setup(btn){btn.disabled=true;
- try{await createSheet();showApp();if(sample)await sweepEmails();else flash("Your tracker is ready. Tap “Sweep my emails now” to fill it from your emails.")}
+ try{await createSheet();showApp();if(sample)await sweepEmails();else flash("Your tracker is ready. Tap “Sweep the demo emails” to fill it from the demo emails.")}
  catch(e){btn.disabled=false;busy("");flash(errText(e,e?.server))}}
 async function boot(){
  const [m,s]=await Promise.all([window.claude?.use("mcp").catch(()=>null),window.claude?.use("sample").catch(()=>null)]);
@@ -689,7 +689,7 @@ async function boot(){
  try{await loadAll()}catch(e){flash(errText(e,GS))}
  const em=D.stamp.find(r=>r[0]==="Emails");const d=em&&pdate(em[1]);
  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&SHEET)loadAll().catch(()=>{})});
- if(!d||(today()-d)/864e5>=7)flash("It's been a week since your last email sweep. Tap “Sweep my emails now” to check for anything new.");
+ if(!d||(today()-d)/864e5>=7)flash("It's been a week since the last demo sweep. Tap “Sweep the demo emails” to check for anything new.");
 }
 window.LA_api={get sheet(){return SHEET},get mcp(){return mcp},call,put,q,TABS,HEAD,setStatus,get D(){return D}};
 let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return setTimeout(wait,150);$("setup").hidden=false;$("noclaude").hidden=false;$("stamp").textContent=""})();
