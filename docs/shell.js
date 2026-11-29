@@ -119,7 +119,7 @@
   // 4. AI jobs (email sweep, statements, price checks) still run in Claude: open the right Claude page for them
   window.LA_openClaude = function(what){
     var em = (ls("la_email")||"").toLowerCase();
-    var url = em === "djayres1@gmail.com" ? DARREN : SHARED;
+    var url = window.LA_CLAUDE_URL || (em === "djayres1@gmail.com" ? DARREN : SHARED);
     var m = document.getElementById("msg");
     if (m) m.textContent = what + " use Claude’s AI, so I’ve opened Life Admin in Claude to do it. Come back here afterwards; it’ll show the results.";
     window.open(url, "_blank");

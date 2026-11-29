@@ -1,0 +1,75 @@
+import shutil,os
+SRC='/home/claude/lifeapp'; OUT='/home/claude/life-admin-app/docs/tla'; INDEX='/home/claude/tla/app/index.html'
+h=open(INDEX).read()
+head='''<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TLA">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#ffb347">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<script src="../config.js"></script><script>window.LA_CLAUDE_URL="https://claude.ai/artifact/WN52CMyUCF3DtJU1JxpdTN";</script>
+<script src="shell.js"></script>
+'''
+assert '</title>' in h
+h=h.replace('</title>','</title>\n'+head,1)
+css='''#gsignin{position:fixed;inset:0;z-index:99;background:linear-gradient(180deg,#ffb347 0%,#ff8a3d 30%,#ff6a6a 62%,#ff8fb1 85%,#ffd0df 100%);color:#0f3d24;display:grid;place-items:center;padding:24px;text-align:center}
+#gsignin .gs-in{max-width:340px}#gsignin img{border-radius:22px;box-shadow:0 12px 30px rgba(120,60,90,.18)}#gsignin h1{font:800 40px "Inter Tight",sans-serif;letter-spacing:-.05em;margin:18px 0 8px}#gsignin p{opacity:.9;line-height:1.5}
+#gsbtn{margin:18px 0 14px;min-height:52px;padding:0 28px;border-radius:26px;border:0;background:#0f3d24;color:#fff;font:800 17px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}#gsignin small{opacity:.75;display:block}#gsbtn{display:block;margin:18px auto 14px}
+#a2hs{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:50;background:#0f3d24;color:#fff;border-radius:14px;padding:12px 44px 12px 14px;font-size:14px;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.3)}#a2hs button.x{position:absolute;right:6px;top:6px;background:none;border:0;color:#fff;font-size:20px;min-width:36px;min-height:36px}
+header{padding-top:max(14px,env(safe-area-inset-top))}
+#splash{position:fixed;inset:0;z-index:98;background:linear-gradient(180deg,#ffb347 0%,#ff8a3d 30%,#ff6a6a 62%,#ff8fb1 85%,#ffd0df 100%);color:#0f3d24;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:24px;transition:opacity .45s}
+#splash.out{opacity:0;pointer-events:none}#splash img{width:min(56vw,230px);height:min(56vw,230px);border-radius:22%;box-shadow:0 16px 40px rgba(180,0,80,.3)}
+#splash h1{margin:0;font:800 34px "Inter Tight",sans-serif;letter-spacing:-.045em}#splash p{margin:0;color:#0f3d24;opacity:.8;font-weight:600}
+@media (prefers-reduced-motion:no-preference){#splash img{animation:sp-pop 1.1s ease-out backwards}#splash h1{animation:sp-fade 1s .35s ease-out backwards}#splash p{animation:sp-fade 1s .6s ease-out backwards}}
+#splash .bar{width:170px;height:6px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(15,61,36,.06)}#splash .bar i{display:block;height:100%;width:0;background:#fff;border-radius:3px;box-shadow:0 0 8px rgba(255,255,255,.9)}
+#splash form{display:flex;flex-direction:column;gap:12px;width:min(300px,100%)}#splash input{min-height:52px;border-radius:14px;border:0;padding:0 16px;font:18px system-ui,sans-serif;text-align:center;color:#064d27}
+#splash button{min-height:52px;border-radius:26px;border:0;background:#fff;color:#064d27;font:700 17px system-ui,sans-serif}
+@keyframes sp-pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}@keyframes sp-fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes sp-load{to{width:100%}}
+#a2hs .inst{display:inline-block;margin-top:8px;background:#4cc13a;color:#04210f;border:0;border-radius:20px;padding:8px 18px;font:700 15px system-ui,sans-serif;position:static;min-height:40px}
+.signout{display:block;margin:24px auto 8px;background:none;border:0;color:var(--muted);text-decoration:underline;font:14px inherit;min-height:44px}
+'''
+h=h.replace('</style>',css+'</style>',1)
+tail='''<script>
+(function(){
+ function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+ var signedOut=!!document.getElementById("gsignin");
+ var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+ var sa=navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;
+ /* opening screen: greeting by name */
+ var greet=function(n){var h=new Date().getHours();var g=h<5?"Up late":h<12?"Good morning":h<17?"Good afternoon":"Good evening";return n?g+", "+n:g};
+ function splash(){var old=document.getElementById("splash");if(old)old.remove();
+  var sp=document.createElement("div");sp.id="splash";document.body.appendChild(sp);
+  var show=function(n){var VIG=['logo-tile.webp'],vi=(+ls('la_vig')||0)%VIG.length;ls('la_vig',String(vi+1));sp.innerHTML='<img src="'+VIG[vi]+'" alt=""><h1>'+greet(n).replace(/[<>&]/g,"")+'</h1><p>Getting your life admin…</p><div class="bar"><i></i></div>';
+  (function(){var f=sp.querySelector('.bar i'),w=0;if(!f)return;clearInterval(window.__laBar);window.__laBar=setInterval(function(){if(!document.body.contains(f)){clearInterval(window.__laBar);return}w+=(100-w)*0.06+0.4;if(w>100)w=100;f.style.width=w+'%';if(w>=100)clearInterval(window.__laBar)},40)})();
+   var gone=false,done=function(){if(gone)return;gone=true;sp.classList.add("out");setTimeout(function(){sp.remove()},500)};
+   setTimeout(done,1900);setTimeout(function(){if(sp.parentNode)sp.remove()},4500);sp.addEventListener("click",done)};
+  var name=ls("la_name");
+  if(name)show(name);else{sp.innerHTML='<img src="logo-tile.webp" alt="">';var shown=false;var go=function(n){if(shown)return;shown=true;show(n)};
+   window.addEventListener("la-name",function(e){go(e.detail)});setTimeout(function(){go(ls("la_name")||"")},1200)}}
+ if(!signedOut){splash();
+  /* greet again whenever the app is reopened after a break (phones keep apps paused in the background) */
+  var hiddenAt=0;document.addEventListener("visibilitychange",function(){if(document.hidden){hiddenAt=Date.now()}else if(hiddenAt&&Date.now()-hiddenAt>20000){splash();try{window.dispatchEvent(new Event("la-resume"))}catch(e){}}});
+  window.addEventListener("pageshow",function(e){if(e.persisted)splash()});
+ }
+ /* install prompt */
+ var deferred=null,bar=null;
+ function banner(html){if(bar||sa)return;bar=document.createElement("div");bar.id="a2hs";bar.innerHTML=html+'<button class="x" aria-label="Close">×</button>';
+  bar.querySelector(".x").onclick=function(){bar.remove();ls("la_a2hs","1")};document.body.appendChild(bar)}
+ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;if(bar)bar.remove(),bar=null;
+  banner('<b>Get the Life Admin app</b><br>Install it on your phone: full screen, with its own icon.<br><button class="inst">Install</button>');
+  bar.querySelector(".inst").onclick=function(){deferred.prompt();deferred.userChoice.then(function(){bar&&bar.remove();bar=null})}});
+ window.addEventListener("appinstalled",function(){if(bar)bar.remove();bar=null});
+ setTimeout(function(){if(!sa&&!deferred&&!ls("la_a2hs"))banner(ios?"<b>Get the Life Admin app</b><br>Tap <b>Share</b> (square with arrow) then <b>Add to Home Screen</b>.":"<b>Get the Life Admin app</b><br>Tap Chrome’s <b>⋮</b> menu then <b>Add to Home screen</b> / <b>Install app</b>.")},2500);
+ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+ var v=document.getElementById("vault");if(v&&window.LA_signOut){var b=document.createElement("button");b.className="signout";b.textContent="Sign out";b.onclick=window.LA_signOut;v.parentNode.appendChild(b)}
+})();
+</script>
+</body>'''
+h=h.replace('</body>',tail,1)
+os.makedirs(OUT,exist_ok=True)
+open(OUT+'/index.html','w').write(h)
+for f in ['shell.js','pdf.min.js','pdf.worker.min.js','family.jpg','sun.svg','family2.webp','pom.webp','logo-tile.webp']: shutil.copy(SRC+'/'+f,OUT+'/'+f)
+open(OUT+'/manifest.json','w').write('{"name":"TLA: Training Life Admin","short_name":"TLA","id":"/life-admin-app/tla/","start_url":"/life-admin-app/tla/","scope":"/life-admin-app/tla/","display":"standalone","background_color":"#ffb347","theme_color":"#ffb347","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}]}')
+open(OUT+'/sw.js','w').write("self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('activate',e=>self.clients.claim());self.addEventListener('fetch',()=>{});\n")
+print("built")
