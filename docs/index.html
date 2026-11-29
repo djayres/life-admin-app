@@ -891,13 +891,13 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
 #onb .ob-env{position:absolute;bottom:-40px;width:46px;height:32px;border-radius:6px;background:#fff;box-shadow:0 6px 16px rgba(0,0,0,.18);opacity:0}
 #onb.ob-s2 .ob-env{animation:ob-rise 7s ease-in-out infinite}
 @keyframes ob-rise{0%{transform:translateY(0) rotate(-8deg);opacity:0}15%{opacity:1}60%{opacity:1}100%{transform:translateY(-24vh) rotate(6deg);opacity:0}}
-#onb .ob-stack{z-index:2;position:absolute;left:50%;top:30%;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;width:296px}
+#onb .ob-stack{z-index:2;position:absolute;left:50%;top:14%;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;width:296px}
 #onb .ob-chip{white-space:nowrap;gap:10px;background:rgba(255,255,255,.94);border-radius:12px;padding:9px 14px;font-size:15px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.12);display:flex;justify-content:space-between;opacity:0;transform:translateY(6px)}
 #onb .ob-chip span{color:#17853d}
 #onb.ob-s2 .ob-chip{animation:ob-in 1.2s ease-out forwards}
 #onb.ob-s2 .ob-chip:nth-child(1){animation-delay:1.4s}#onb.ob-s2 .ob-chip:nth-child(2){animation-delay:2.4s}#onb.ob-s2 .ob-chip:nth-child(3){animation-delay:3.4s}#onb.ob-s2 .ob-chip:nth-child(4){animation-delay:4.4s}
 @keyframes ob-in{to{opacity:1;transform:none}}
-#onb .ob-card{position:absolute;background:#fff;border-radius:16px;padding:13px 15px;width:220px;box-shadow:0 10px 28px rgba(0,0,0,.2);font-size:15px;opacity:0;transform:translateY(8px)}
+#onb .ob-card{z-index:2;position:absolute;background:#fff;border-radius:16px;padding:13px 15px;width:220px;box-shadow:0 10px 28px rgba(0,0,0,.2);font-size:15px;opacity:0;transform:translateY(8px)}
 #onb .ob-card b{display:block;font-size:11px;letter-spacing:.08em;color:#66736c;margin-bottom:6px}
 #onb .ob-r{display:flex;justify-content:space-between;margin:6px 0 3px;font-weight:600}
 #onb .ob-r i{font-style:normal;color:#66736c;font-weight:400}
@@ -932,7 +932,7 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
 #onb .ob-floor{position:absolute;left:-10%;right:-10%;bottom:-40px;height:120px;border-radius:50%;background:#fcefe4}#onb .ob-pom{position:absolute;left:50%;bottom:7%;width:min(62vw,250px);transform:translateX(-50%);transform-origin:50% 100%}
 @media (prefers-reduced-motion:no-preference){#onb.ob-s4 .ob-pom{animation:ob-breath 4.5s ease-in-out infinite}}
 @keyframes ob-breath{0%,100%{transform:translateX(-50%) scaleY(1)}50%{transform:translateX(-50%) scaleY(1.035)}}
-#onb .ob-ai{z-index:2;position:absolute;display:flex;gap:10px;align-items:center;background:#fff;border-radius:18px;padding:12px 14px;box-shadow:0 10px 28px rgba(0,0,0,.18);opacity:0;transform:translateY(8px);max-width:78%}
+#onb .ob-panel{transition:height 1.2s ease}#onb.ob-s2 .ob-panel,#onb.ob-s3 .ob-panel{height:52%}#onb .ob-ai{z-index:2;position:absolute;display:flex;gap:10px;align-items:center;background:#fff;border-radius:18px;padding:12px 14px;box-shadow:0 10px 28px rgba(0,0,0,.18);opacity:0;transform:translateY(8px);max-width:78%}
 #onb .ob-ai b{display:block;font-size:15px;font-weight:800;color:#0f3d24}#onb .ob-ai span{display:block;font-size:13.5px;color:#4f5b54}
 #onb .ob-ai svg{width:34px;height:34px;flex:none}
 #onb .ob-two{font-size:16.5px!important;margin-bottom:8px!important}#onb .ob-two b{color:#0f3d24}#onb .ob-ai1{left:5%;top:7%;flex-direction:column;align-items:flex-start;gap:2px;border-left:5px solid #7fd1ae}
@@ -949,8 +949,8 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
 <svg class="ob-bc" style="left:-30px;top:8%;width:170px" viewBox="0 0 120 60" aria-hidden="true"><path d="M24 54h72a20 20 0 0 0 2-40 26 26 0 0 0-48-6 20 20 0 0 0-26 46z" fill="#fff"/></svg><svg class="ob-bc" style="right:-40px;top:22%;width:150px;animation-delay:-8s" viewBox="0 0 120 60" aria-hidden="true"><path d="M24 54h72a20 20 0 0 0 2-40 26 26 0 0 0-48-6 20 20 0 0 0-26 46z" fill="#fff"/></svg><svg class="ob-bc" style="left:36%;top:2%;width:96px;animation-delay:-14s" viewBox="0 0 120 60" aria-hidden="true"><path d="M24 54h72a20 20 0 0 0 2-40 26 26 0 0 0-48-6 20 20 0 0 0-26 46z" fill="#fff"/></svg></div></div>
   <div class="ob-tint"></div><div class="ob-glow"></div><div class="ob-sky"></div>${FL}
   <div class="ob-ov ob-ov2"><div class="ob-stack"><div class="ob-chip">Car insurance <span>found</span></div><div class="ob-chip">Home insurance <span>found</span></div><div class="ob-chip">MOT <span>found</span></div><div class="ob-chip">Forgotten subscription <span>£9.99</span></div></div><div class="ob-envs"></div></div>
-  <div class="ob-ov ob-ov3"><div class="ob-card ob-c1" style="left:4%;top:27%"><b>CAR</b><div class="ob-r">Insurance <i>23 days</i></div><div class="ob-bar"><u class="am" style="--w:88%"></u></div><div class="ob-r">MOT <i>3 Mar</i></div><div class="ob-bar"><u style="--w:45%"></u></div><div class="ob-r">Tax <i>31 Aug</i></div><div class="ob-bar"><u style="--w:20%"></u></div></div>
-   <div class="ob-card ob-c2" style="right:4%;top:62%"><b>PRICE CHECK</b><div class="ob-r">Last year <i>£612</i></div><div class="ob-r">Renewal quote <i style="color:#b8735a;font-weight:700">£798</i></div><div class="ob-cmp">Compare and save →</div></div></div>
+  <div class="ob-ov ob-ov3"><div class="ob-card ob-c1" style="left:4%;top:13%"><b>CAR</b><div class="ob-r">Insurance <i>23 days</i></div><div class="ob-bar"><u class="am" style="--w:88%"></u></div><div class="ob-r">MOT <i>3 Mar</i></div><div class="ob-bar"><u style="--w:45%"></u></div><div class="ob-r">Tax <i>31 Aug</i></div><div class="ob-bar"><u style="--w:20%"></u></div></div>
+   <div class="ob-card ob-c2" style="right:4%;top:47%"><b>PRICE CHECK</b><div class="ob-r">Last year <i>£612</i></div><div class="ob-r">Renewal quote <i style="color:#b8735a;font-weight:700">£798</i></div><div class="ob-cmp">Compare and save →</div></div></div>
   <div class="ob-ov ob-ov5"><div class="ob-ai ob-ai1"><b>Your AI assistant</b><span>Reading your inbox… 3 renewals found</span></div><div class="ob-ai ob-ai2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z" fill="#fff" stroke="#0f3d24" stroke-width="1.6"/><path d="M15 2v5h5" fill="none" stroke="#0f3d24" stroke-width="1.6"/><rect x="8" y="12" width="10" height="5" rx="1" fill="#ff4d8d"/></svg><div><b>bank-statement.pdf</b><span>Stays private · outgoings mapped</span></div></div><img class="ob-pomimg" src="pom.webp" alt="A Pomeranian asleep next to a houseplant">
 </div>
   <div class="ob-ov ob-ov4"><div class="ob-note">${ICON}<div><div class="ob-nt">Car insurance renews in 23 days</div><div class="ob-nd">We found it in your email. Now's the best time to compare.</div></div><span class="ob-nw">now</span></div></div>
