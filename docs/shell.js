@@ -93,6 +93,7 @@
     },
     "Google Drive": {
       search_files: function(i){return api(DR+"?q="+enc(driveQ(i.query))+"&pageSize="+(i.pageSize||10)+"&fields="+enc("files(id,name,webViewLink)")+"&supportsAllDrives=true").then(function(j){return {files:(j.files||[]).map(function(f){return {id:f.id,title:f.name,viewUrl:f.webViewLink}})}})},
+      trash_file: function(i){return api(DR+"/"+i.fileId+"?supportsAllDrives=true",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({trashed:true})}).then(function(){return {ok:true}})},
       create_file: function(i){
         var meta = {name:i.title, mimeType:i.contentMimeType}; if (i.parentId) meta.parents = [i.parentId];
         var c = i.base64Content;
