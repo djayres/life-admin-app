@@ -1,0 +1,79 @@
+src='/home/claude/lifeapp/index.html'
+s=open(src,encoding='utf-8').read()
+n=0
+def rep(old,new,count=1):
+    global s,n
+    c=s.count(old)
+    assert c==count,(c,old[:90])
+    s=s.replace(old,new);n+=1
+
+rep('<title>Life Admin</title>','<title>TLA: Training Life Admin</title>')
+rep('const GM="Gmail", GD="Google Drive", GS="Google Sheets", TITLE="Life Admin Tracker";',
+    'const GM="Gmail", GD="Google Drive", GS="Google Sheets", TITLE="TLA Demo Tracker";\n/* TLA: training/demo clone. Reads demo emails from Drive folder "TLA Demo Emails", never Gmail, and uses its own TLA Demo Tracker sheet. */')
+# header badge
+rep('<h1>Life admin</h1></div>','<h1>Life admin <span class="tlab">TLA</span></h1></div>')
+rep('</style>\n</head>','.tlab{display:inline-block;vertical-align:middle;margin-left:6px;padding:3px 8px 2px;border-radius:999px;background:#0f3d24;color:#fff;font:800 11px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.06em}\n.tlanote{font-size:13px!important;color:var(--muted);margin:6px 0 0}\n</style>\n</head>')
+# setup text
+rep('<p>I\'ll make a private "Life Admin Tracker" sheet in your Google Drive, then look through your emails for MOTs, insurance renewals, energy and phone contracts and other bills. Anything I find comes to you to check first.</p>',
+    '<p>This is <b>TLA</b>, the training copy of Life Admin. I\'ll make a separate "TLA Demo Tracker" sheet in your Google Drive, then read the sample emails in your <b>TLA Demo &gt; TLA Demo Emails</b> folder, just like a real email sweep. Your real tracker and Gmail aren\'t touched.</p>')
+# sweep card buttons
+rep('<div class="row"><button class="b p" id="sweepBtn">Sweep my emails now</button><label class="b">Drop in a bank statement<input type="file" id="pdf" accept="application/pdf"></label></div>',
+    '<div class="row"><button class="b p" id="sweepBtn">Sweep the demo emails</button><button class="b" id="demoStmt" type="button">Use the demo statement</button><label class="b">Drop in a bank statement<input type="file" id="pdf" accept="application/pdf"></label></div>\n      <p class="tlanote">Training copy: demo emails come from Drive\'s TLA Demo folder, and the demo statement is a sample Harbour Bank PDF (also in TLA Demo Statements). Nothing here touches your real Life Admin.</p>')
+# demo email reader + sweep
+rep('async function sweepEmails(){',
+r'''let DEMO=null;
+async function demoLines(){if(DEMO)return DEMO;
+ const f=await call(GD,"search_files",{query:"title = 'TLA Demo Emails' and mimeType = 'application/vnd.google-apps.folder' and owner = 'me' and trashed = false",pageSize:5,excludeContentSnippets:true});
+ const fid=((f?.files||f?.items||f?.content?.files||[])[0]||{}).id;
+ if(!fid)throw{code:"tool_error",server:GD,message:"couldn't find the TLA Demo Emails folder in your Drive"};
+ const p=await call(GD,"search_files",{query:"'"+fid+"' in parents and trashed = false",pageSize:50,snippetVerbosity:"BRIEF"});
+ const out=[];
+ for(const x of (p?.files||p?.items||p?.content?.files||[])){
+  const sn=String(x.contentSnippet||"").replace(/\\</g,"<").replace(/\\>/g,">");
+  const g=k=>((sn.match(new RegExp("^\\s*"+k+":\\s*(.+)$","mi"))||[])[1]||"").trim();
+  const body=sn.split(/\n/).map(l=>l.trim()).filter(l=>l&&!/^(SAMPLE EMAIL|Date:|From:|To:|Subject:)/i.test(l)).join(" ");
+  out.push([g("Date"),g("From"),g("Subject")||x.title||"",body.slice(0,420)].join(" | "))}
+ out.sort();return DEMO=out}
+async function sweepEmails(){''')
+rep('''  const seen=new Set(),lines=[];
+  for(const [i,qs] of queries.entries()){busy("Reading your emails ("+(i+1)+"/"+queries.length+")…");
+   const p=await call(GM,"search_threads",{query:qs+" newer_than:14m -category:promotions",pageSize:20,view:"THREAD_VIEW_SUMMARY"});
+   for(const t of (p?.threads||p?.content?.threads||[])){if(seen.has(t.id))continue;seen.add(t.id);const m=t.messages?.[0]||{};
+    lines.push([String(m.date||"").slice(0,10),m.sender||"",m.subject||"",(m.snippet||"").replace(/[͏\\s]+/g," ").slice(0,220)].join(" | "))}}''',
+'''  void queries;DEMO=null;busy("Reading the demo emails in TLA Demo Emails…");
+  const lines=await demoLines();''')
+rep('await addFindings(found,"Gmail");\n  await setStatus("Emails","Gmail searched ("+lines.length+" emails); "',
+    'await addFindings(found,"Demo emails");\n  await setStatus("Emails","Demo emails read ("+lines.length+" emails); "')
+rep('''  let stmt="";try{const sp=await call(GM,"search_threads",{query:"from:me has:attachment filename:pdf statement newer_than:10d",pageSize:5,view:"THREAD_VIEW_SUMMARY"});
+   const subj=(sp?.threads||sp?.content?.threads||[]).map(t=>t.messages?.[0]?.subject||"").filter(Boolean);
+   if(subj.length)stmt=" I can see "+(subj.length>1?subj.length+" statements":"a statement")+" you emailed yourself ("+subj[0].slice(0,40)+"…): tap \\u201cDrop in a bank statement\\u201d and pick it to read it now, or Monday's check will read it.";}catch{}''',
+'''  const stmt=" Next: tap \\u201cUse the demo statement\\u201d to read the sample bank statement.";''')
+rep('catch(e){busy("");flash(e?.code?errText(e,GM):"The sweep didn\'t finish: "','catch(e){busy("");flash(e?.code?errText(e,GD):"The sweep didn\'t finish: "')
+# price check
+rep('''  const p=await call(GM,"search_threads",{query:`(${terms}) (renewal OR renew OR quote OR premium OR price OR "your new") newer_than:4m -category:promotions`,pageSize:15,view:"THREAD_VIEW_SUMMARY"});
+  const lines=(p?.threads||p?.content?.threads||[]).map(t=>{const m=t.messages?.[0]||{};return[String(m.date||"").slice(0,10),m.sender||"",m.subject||"",(m.snippet||"").replace(/[͏\\s]+/g," ").slice(0,300)].join(" | ")});''',
+'''  void terms;const keys=[prov,ref].filter(k=>k&&k.length>2).map(k=>k.toLowerCase());
+  const lines=(await demoLines()).filter(l=>keys.some(k=>l.toLowerCase().includes(k)));''')
+rep('say(e?.code?errText(e,GM):"Couldn\'t fetch: "','say(e?.code?errText(e,GD):"Couldn\'t fetch: "')
+rep('say("Searching your emails for "','say("Searching the demo emails for "')
+# docs folder
+rep("title = 'Life Admin Documents'","title = 'TLA Demo Documents'")
+rep('create_file",{title:"Life Admin Documents"','create_file",{title:"TLA Demo Documents"')
+# demo statement button
+rep(' if(t.id==="sweepBtn")return sweepEmails();',
+''' if(t.id==="sweepBtn")return sweepEmails();
+ if(t.id==="demoStmt"){t.disabled=true;busy("Opening the demo statement…");fetch("demo-statement.pdf").then(r=>{if(!r.ok)throw new Error("demo statement missing");return r.blob()}).then(b=>readStatement(new File([b],"TLA_demo_bank_statement_2026-09-01_2026-11-28.pdf",{type:"application/pdf"}))).catch(e=>{busy("");flash("Couldn't open the demo statement: "+(e?.message||e))}).finally(()=>{t.disabled=false});return}''')
+# wipe = full TLA reset
+rep('<b>Delete everything in your tracker?</b>','<b>Delete everything and reset TLA?</b>')
+rep("This empties your Life Admin tracker: every renewal, bill, note, present and date. It can\\'t be undone. Your saved documents stay in your Google Drive folder until you delete them there.",
+    "This empties the TLA Demo Tracker, moves it to your Drive bin and resets TLA, so the welcome screens and Set me up start again for the next demo. Your real Life Admin isn\\'t touched. The demo emails and statement stay in your Drive\\'s TLA Demo folder for next time.")
+rep('''    m.textContent="Done. Your tracker is empty. Reloading…";''',
+'''    try{await a.call("Google Drive","trash_file",{fileId:a.sheet})}catch(e){}
+    try{["la_onboarded","la_ob_day"].forEach(k=>localStorage.removeItem(k))}catch(e){}
+    m.textContent="Done. TLA is reset. Reloading…";''')
+rep("<p class=\"ver\">Life Admin '+VERSION+'</p>","<p class=\"ver\">TLA (training copy of Life Admin '+VERSION+')</p>")
+
+rep('Tap “Sweep my emails now” to fill it from your ema','Tap “Sweep the demo emails” to fill it from the demo ema')
+rep('It\'s been a week since your last email sweep. Tap “Sweep my emails now” to check for anything ne','It\'s been a week since the last demo sweep. Tap “Sweep the demo emails” to check for anything ne')
+open('/home/claude/tla/app/index.html','w',encoding='utf-8').write(s)
+print("edits",n)
