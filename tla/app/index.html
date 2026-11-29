@@ -213,6 +213,7 @@ body{font-size:17px}.what span,.sw small,.nt,.note,.hero span,.sub{font-size:15p
 @media (prefers-reduced-motion:no-preference){.hbtns .heart svg{animation:hb 6s ease-in-out infinite}@keyframes hb{0%,86%,100%{transform:scale(1)}90%{transform:scale(1.12)}94%{transform:scale(1)}}}
 .brand{padding-right:150px!important}
 #setInline .sgrp:first-child{margin-top:4px}
+a.b.cmp{background:linear-gradient(135deg,#ff4d8d,#ec4899)!important;border-color:transparent!important;color:#fff!important;font-weight:800;box-shadow:0 6px 14px rgba(236,72,153,.3)}
 .tlab{display:inline-block;vertical-align:middle;margin-left:6px;padding:3px 8px 2px;border-radius:999px;background:#0f3d24;color:#fff;font:800 11px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.06em}
 .tlanote{font-size:13px!important;color:var(--muted);margin:6px 0 0}
 </style>
@@ -451,7 +452,7 @@ function acctBtn(r){const u=acctLink(r);if(!u)return"";const nm=/gov\.uk/.test(u
 function priceCheck(r,row,c){const links=compareLinks(r[0]);const last=money(r[6]),quote=money(r[11]);
  const isTax=/^tax/i.test(r[0]),isMot=/mot/i.test(r[0]);
  if(!links.length)return"";
- const lk=links.map(l=>`<a class="b sm" href="${l[1]}" target="_blank" rel="noopener">${esc(l[0])} ↗</a>`).join("");
+ const lk=links.map(l=>`<a class="b sm cmp" href="${l[1]}" target="_blank" rel="noopener">${esc(l[0])} ↗</a>`).join("");
  if(isTax||isMot)return`<div class="links">${acctBtn(r)}${links.filter(l=>!/log-in-file-self-assessment/.test(l[1])).map(l=>`<a class="b sm" href="${l[1]}" target="_blank" rel="noopener">${esc(l[0])} ↗</a>`).join("")}</div>`;
  const n=c.d?Math.round((c.d-today())/864e5):null;let line;
  if(last&&quote){const d=quote-last,p=d/last*100;const up=d>0.005;
@@ -460,7 +461,7 @@ function priceCheck(r,row,c){const links=compareLinks(r[0]);const last=money(r[6
  else if(/kWh/.test(r[9]||"")){const el=(r[9].match(/Electricity\s*([\d.]+p\/kWh)[^.]*?([\d.]+p\/day)/i)||[]),gs=(r[9].match(/Gas\s*([\d.]+p\/kWh)[^.]*?([\d.]+p\/day)/i)||[]);
   line=`<div class="pc"><b>Your fixed rates</b><span>${el[1]?"Electric "+el[1]+" + "+el[2]:""}${gs[1]?" · Gas "+gs[1]+" + "+gs[2]:""}${/below the .*cap/i.test(r[9])?". Below the current price cap.":""}</span></div>`}
  else line=`<div class="pc"><span>No price on record yet.</span></div>`;
- return`<div class="pcard">${line}<div class="links">${acctBtn(r)}<button class="b p sm" data-fetch="${row}">🔄 Fetch latest price</button>${lk}<button class="b sm" data-enterq="${row}">✏️ Enter quote</button></div><p class="nt" id="pf${row}"></p>
+ return`<div class="pcard">${line}<div class="links">${lk}${acctBtn(r)}<button class="b sm" data-fetch="${row}">🔄 Fetch latest price</button><button class="b sm" data-enterq="${row}">✏️ Enter quote</button></div><p class="nt" id="pf${row}"></p>
  <div class="qrow" id="qr${row}" ${OPEN.has(row)&&quote?"":"hidden"}><input inputmode="decimal" id="q${row}" placeholder="This year's quote £" value="${quote?quote.toFixed(2):""}" aria-label="This year's quote for ${esc(r[0])}"><button class="b" data-quote="${row}">Save</button></div></div>`}
 function docList(r,row){const items=String(r[12]||"").split("\n").map(s=>s.trim()).filter(Boolean).map(s=>{const i=s.lastIndexOf("|");return i>0?[s.slice(0,i),s.slice(i+1)]:["Document",s]}).filter(d=>/^https:\/\//.test(d[1]));
  return{n:items.length,html:`<div class="docs"><h4>Documents</h4>${items.map(d=>`<a href="${esc(d[1])}" target="_blank" rel="noopener">📄 ${esc(d[0])}</a>`).join("")||`<span class="nt">None yet. Add the policy, certificate or letter.</span>`}
