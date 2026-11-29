@@ -223,6 +223,7 @@ body{font-size:17px}.what span,.sw small,.nt,.note,.hero span,.sub{font-size:15p
 @media (prefers-reduced-motion:no-preference){.hbtns .heart svg{animation:hb 6s ease-in-out infinite}@keyframes hb{0%,86%,100%{transform:scale(1)}90%{transform:scale(1.12)}94%{transform:scale(1)}}}
 .brand{padding-right:150px!important}
 #setInline .sgrp:first-child{margin-top:4px}
+.adpg{text-align:center}.adpg .adlead{font-size:22px;font-weight:700;margin:4px 0 14px}.adpg .adlead i{font-family:Lora,Georgia,serif;font-weight:500;color:#ec4899}.advid{display:block;width:100%;max-width:360px;margin:0 auto 14px;aspect-ratio:9/16;border-radius:22px;background:#ffb347;box-shadow:0 14px 34px rgba(0,0,0,.18)}.adpg .note{max-width:360px;margin:0 auto 14px}.adpg .adshare{background:linear-gradient(135deg,#ff4d8d,#ec4899);color:#fff;border-color:transparent;font-weight:800}
 a.b.cmp{background:#0f6e56!important;border-color:#0f6e56!important;color:#fff!important;font-weight:800;box-shadow:0 6px 14px rgba(15,110,86,.3)}
 #gsignin{position:fixed;inset:0;z-index:99;background:linear-gradient(180deg,#ffb347 0%,#ff8a3d 30%,#ff6a6a 62%,#ff8fb1 85%,#ffd0df 100%);color:#0f3d24;display:grid;place-items:center;padding:24px;text-align:center}
 #gsignin .gs-in{max-width:340px}#gsignin img{border-radius:22px;box-shadow:0 12px 30px rgba(120,60,90,.18)}#gsignin h1{font:800 40px "Inter Tight",sans-serif;letter-spacing:-.05em;margin:18px 0 8px}#gsignin p{opacity:.9;line-height:1.5}
@@ -572,7 +573,10 @@ function buildPeople(){const ps=peopleList();if(ps.join("|")===PEOPLE.join("|")&
  s.innerHTML=`<div class="inner"><h2 class="pname">Add a family member</h2><p class="note">${ps.length?"They get their own page of notes, like everyone else.":"Add yourself and your family. Each person gets their own page of notes: term dates, birthdays, presents, anything."}</p><div class="addbar"><input id="newPerson" placeholder="Name" aria-label="Name"><button class="b p" data-padd="1">Add</button></div><p class="nt" id="paddMsg"></p></div>`;pages.appendChild(s);
  {const sb=document.createElement("button");sb.setAttribute("role","tab");sb.setAttribute("aria-selected","false");sb.dataset.i=BASE.length+ps.length+1;sb.dataset.pt="1";sb.textContent="Settings";nav.appendChild(sb);
   const ss=document.createElement("section");ss.className="page";ss.dataset.pt="1";ss.innerHTML='<div class="inner"><h2 class="pname">Settings</h2><div id="setInline"></div></div>';pages.appendChild(ss);}
- tabs=[...document.querySelectorAll("nav button")];names=BASE.concat(ps.map(p=>p.toLowerCase()),["add","settings"]);
+ {const ab=document.createElement("button");ab.setAttribute("role","tab");ab.setAttribute("aria-selected","false");ab.dataset.i=BASE.length+ps.length+2;ab.dataset.pt="1";ab.textContent="Our ad";nav.appendChild(ab);
+  const as=document.createElement("section");as.className="page";as.dataset.pt="1";as.innerHTML='<div class="inner adpg"><h2 class="pname">Our ad</h2><p class="adlead">Life is chaotic. <i>We\u2019ve got you.</i></p><video class="advid" src="ad.mp4" poster="ad-poster.jpg" controls playsinline preload="none"></video><p class="note">Our very first advert, made in Plymouth for busy families like yours. If it made you smile, pass Life Admin on to someone whose admin is all over the place.</p><button class="b adshare" type="button">Share Life Admin</button></div>';pages.appendChild(as);
+  as.querySelector(".adshare").onclick=()=>{const s=document.getElementById("shareBtn");if(s)s.click()};}
+ tabs=[...document.querySelectorAll("nav button")];names=BASE.concat(ps.map(p=>p.toLowerCase()),["add","settings","ad"]);
  if(window.LA_renderSettings)window.LA_renderSettings();}
 function renderFamily(){buildPeople();
  PEOPLE.forEach((p,i)=>{const N=D.notes.slice(1).map((r,j)=>({r,row:j+2})).filter(x=>x.r[0]===p&&String(x.r[1]||"").trim());N.reverse();
