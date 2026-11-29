@@ -855,7 +855,7 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
 <script>
 /* ONBOARDING (first open only) */
 (function(){
- try{if(localStorage.getItem("la_onboarded"))return}catch(e){return}
+ const FORCE=/[?&]welcome/.test(location.search);try{if(!FORCE&&localStorage.getItem("la_onboarded"))return}catch(e){if(!FORCE)return}
  if(/[?&]noonboard/.test(location.search))return;
  const css=`#onb{position:fixed;inset:0;z-index:200;touch-action:manipulation;background:#ffb066;overflow:hidden;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:#0f3d24;opacity:1;transition:opacity .9s ease}
 #onb.bye{opacity:0}
