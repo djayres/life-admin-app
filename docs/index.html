@@ -185,7 +185,7 @@ body{background:linear-gradient(180deg,#ffb347 0,#ff8a3d 160px,#ff6a6a 340px,#ff
 .sub{opacity:.8}
 .hello .tl{color:var(--deep)}.hello .tl em{color:#fff;text-shadow:0 2px 0 rgba(15,61,36,.12)}
 .hello .sw path{stroke:var(--deep)}
-.sky .lf{position:absolute;bottom:-14px;width:96px;transform-origin:50% 100%}
+.sky .lf{position:absolute;bottom:-14px;width:96px;transform-origin:50% 100%}.sky .sunm,.sky .lf,.sky .cl{animation:none!important}
 .sky .lfl{left:-18px}.sky .lfr{right:-18px;width:86px}
 @media (prefers-reduced-motion:no-preference){.sky .lfl{animation:lf-sway 6s ease-in-out infinite alternate}.sky .lfr{animation:lf-sway 7.5s ease-in-out infinite alternate-reverse}}
 @keyframes lf-sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
@@ -1003,6 +1003,20 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
  }
  if(document.body)mount();else document.addEventListener("DOMContentLoaded",mount);
 })();
+</script>
+<script>
+/* gentle sky motion: sun bobs and sways, rays turn slowly, leaves sway, clouds drift (Web Animations, slow and calm) */
+(function(){function go(){const k=document.querySelector(".hello .sky");if(!k||k.dataset.moving)return;k.dataset.moving="1";
+ const A=(sel,frames,o)=>{const e=k.querySelector(sel);if(e&&e.animate)e.animate(frames,Object.assign({iterations:Infinity,direction:"alternate",easing:"ease-in-out"},o))};
+ A(".sunm",[{transform:"translate(-50%,0) rotate(-4deg)"},{transform:"translate(-50%,-12px) rotate(4deg)"}],{duration:5000});
+ A(".sunm svg>g",[{transform:"rotate(0deg)"},{transform:"rotate(20deg)"}],{duration:7000});
+ A(".lfl",[{transform:"rotate(-9deg)"},{transform:"rotate(7deg)"}],{duration:3800});
+ A(".lfr",[{transform:"rotate(8deg)"},{transform:"rotate(-8deg)"}],{duration:4600});
+ A(".cl1",[{transform:"translateX(-18px)"},{transform:"translateX(30px)"}],{duration:14000});
+ A(".cl2",[{transform:"translateX(22px)"},{transform:"translateX(-26px)"}],{duration:17000});
+ k.querySelectorAll(".tw").forEach((t,i)=>t.animate&&t.animate([{opacity:.3,transform:"scale(.8)"},{opacity:1,transform:"scale(1.1)"}],{duration:2600+i*700,iterations:Infinity,direction:"alternate",easing:"ease-in-out"}));
+ const g=k.querySelector(".sunm svg>g");if(g){g.style.transformOrigin="100px 100px";g.style.transformBox="view-box"}}
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();
 </script>
 <script>
 (function(){
