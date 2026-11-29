@@ -872,7 +872,7 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
 #onb .ob-cam{position:absolute;inset:0;transform-origin:0 0;transition:transform 2.6s cubic-bezier(.45,0,.25,1)}
 #onb .ob-br{position:absolute;inset:0;animation:ob-br 16s ease-in-out infinite alternate}
 @keyframes ob-br{from{transform:scale(1)}to{transform:scale(1.02)}}
-#onb .ob-bg{position:absolute;inset:0;background:linear-gradient(180deg,#ffb347 0%,#ff8a3d 35%,#ff6a6a 70%,#ff8fb1 100%)}#onb .ob-sun{position:absolute;left:50%;top:18%;width:min(58vw,240px);transform:translateX(-50%);transition:opacity 1.6s}#onb.ob-s1 .ob-sun{opacity:0}#onb .ob-fam{position:absolute;left:3%;right:3%;bottom:6%;width:94%;max-height:80%;object-fit:contain;object-position:50% 100%;transition:opacity 1.6s;}#onb:not(.ob-s1) .ob-fam{opacity:0}#onb .ob-cream{position:absolute;inset:0;background:#fcefe4;transition:opacity 1.6s}#onb:not(.ob-s1) .ob-cream{opacity:0}#onb.ob-s1 .ob-bc,#onb.ob-s1 .ob-cloud{filter:drop-shadow(0 6px 14px rgba(200,110,90,.28))}#onb .ob-bc,#onb .ob-flw{transition:opacity 1.4s}#onb .ob-sl h2 em{font-size:.78em;display:inline-block;margin-top:4px}#onb .ob-bc{position:absolute;filter:drop-shadow(0 10px 18px rgba(180,100,140,.18));animation:ob-bd 30s ease-in-out infinite alternate}@keyframes ob-bd{from{transform:translateX(-12px)}to{transform:translateX(16px)}}
+#onb .ob-bg{position:absolute;inset:0;background:linear-gradient(180deg,#ffb347 0%,#ff8a3d 35%,#ff6a6a 70%,#ff8fb1 100%)}#onb .ob-sun{position:absolute;left:50%;top:18%;width:min(58vw,240px);transform:translateX(-50%);transition:opacity 1.6s}#onb.ob-s1 .ob-sun{opacity:0}#onb .ob-fam{position:absolute;left:3%;right:3%;bottom:6%;width:94%;max-height:80%;object-fit:contain;object-position:50% 100%;transition:opacity 1.6s;}#onb:not(.ob-s1) .ob-fam{opacity:0}#onb .ob-cream{position:absolute;inset:0;background:#fcefe4;transition:opacity 1.6s}#onb:not(.ob-s1):not(.ob-s4) .ob-cream{opacity:0}#onb.ob-s4 .ob-cream{background:#fcf7f1}#onb .ob-pomimg{position:absolute;right:0;bottom:0;width:min(92%,420px);max-height:96%;object-fit:contain;object-position:100% 100%}#onb.ob-s4 .ob-sun,#onb.ob-s4 .ob-bc{opacity:0}#onb .ob-bc{transition:opacity 1.4s}#onb.ob-s4 .ob-bc,#onb.ob-s4 .ob-cloud{filter:drop-shadow(0 6px 14px rgba(200,110,90,.28))}#onb.ob-s1 .ob-bc,#onb.ob-s1 .ob-cloud{filter:drop-shadow(0 6px 14px rgba(200,110,90,.28))}#onb .ob-bc,#onb .ob-flw{transition:opacity 1.4s}#onb .ob-sl h2 em{font-size:.78em;display:inline-block;margin-top:4px}#onb .ob-bc{position:absolute;filter:drop-shadow(0 10px 18px rgba(180,100,140,.18));animation:ob-bd 30s ease-in-out infinite alternate}@keyframes ob-bd{from{transform:translateX(-12px)}to{transform:translateX(16px)}}
 #onb .ob-tint{position:absolute;inset:0;opacity:0;transition:opacity 2.6s;background:linear-gradient(180deg,rgba(18,30,82,.78) 0%,rgba(90,60,130,.45) 45%,rgba(255,150,70,.25) 100%);mix-blend-mode:multiply;pointer-events:none}
 #onb .ob-glow{position:absolute;inset:0;opacity:0;transition:opacity 2.6s;background:radial-gradient(circle at 78% 52%,rgba(255,200,90,.55),transparent 30%);pointer-events:none}
 #onb.ob-s5 .ob-tint,#onb.ob-s5 .ob-glow{opacity:1}
@@ -932,11 +932,11 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
 #onb .ob-floor{position:absolute;left:-10%;right:-10%;bottom:-40px;height:120px;border-radius:50%;background:#fcefe4}#onb .ob-pom{position:absolute;left:50%;bottom:7%;width:min(62vw,250px);transform:translateX(-50%);transform-origin:50% 100%}
 @media (prefers-reduced-motion:no-preference){#onb.ob-s4 .ob-pom{animation:ob-breath 4.5s ease-in-out infinite}}
 @keyframes ob-breath{0%,100%{transform:translateX(-50%) scaleY(1)}50%{transform:translateX(-50%) scaleY(1.035)}}
-#onb .ob-ai{position:absolute;display:flex;gap:10px;align-items:center;background:#fff;border-radius:18px;padding:12px 14px;box-shadow:0 10px 28px rgba(0,0,0,.18);opacity:0;transform:translateY(8px);max-width:78%}
+#onb .ob-ai{z-index:2;position:absolute;display:flex;gap:10px;align-items:center;background:#fff;border-radius:18px;padding:12px 14px;box-shadow:0 10px 28px rgba(0,0,0,.18);opacity:0;transform:translateY(8px);max-width:78%}
 #onb .ob-ai b{display:block;font-size:15px;font-weight:800;color:#0f3d24}#onb .ob-ai span{display:block;font-size:13.5px;color:#4f5b54}
 #onb .ob-ai svg{width:34px;height:34px;flex:none}
-#onb .ob-two{font-size:16.5px!important;margin-bottom:8px!important}#onb .ob-two b{color:#0f3d24}#onb .ob-ai1{left:6%;top:14%;flex-direction:column;align-items:flex-start;gap:2px;border-left:5px solid #7fd1ae}
-#onb .ob-ai2{right:6%;top:38%}
+#onb .ob-two{font-size:16.5px!important;margin-bottom:8px!important}#onb .ob-two b{color:#0f3d24}#onb .ob-ai1{left:5%;top:7%;flex-direction:column;align-items:flex-start;gap:2px;border-left:5px solid #7fd1ae}
+#onb .ob-ai2{left:5%;top:30%;max-width:62%}
 #onb.ob-s4 .ob-ai{animation:ob-in 1.4s ease-out forwards}#onb.ob-s4 .ob-ai1{animation-delay:1s}#onb.ob-s4 .ob-ai2{animation-delay:2.2s}
 @media (min-width:520px){#onb{max-width:480px;margin:0 auto;left:0;right:0;box-shadow:0 0 0 100vmax #1b1b1b}}
 @media (prefers-reduced-motion:reduce){#onb *{animation:none!important;transition:none!important}#onb .ob-chip,#onb .ob-card,#onb .ob-ai{opacity:1!important;transform:none!important}#onb .ob-note{opacity:1!important;transform:translate(-50%,0)!important}}`;
@@ -951,23 +951,7 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
   <div class="ob-ov ob-ov2"><div class="ob-stack"><div class="ob-chip">Car insurance <span>found</span></div><div class="ob-chip">Home insurance <span>found</span></div><div class="ob-chip">MOT <span>found</span></div><div class="ob-chip">Forgotten subscription <span>£9.99</span></div></div><div class="ob-envs"></div></div>
   <div class="ob-ov ob-ov3"><div class="ob-card ob-c1" style="left:4%;top:16%"><b>CAR</b><div class="ob-r">Insurance <i>23 days</i></div><div class="ob-bar"><u class="am" style="--w:88%"></u></div><div class="ob-r">MOT <i>3 Mar</i></div><div class="ob-bar"><u style="--w:45%"></u></div><div class="ob-r">Tax <i>31 Aug</i></div><div class="ob-bar"><u style="--w:20%"></u></div></div>
    <div class="ob-card ob-c2" style="right:4%;top:58%"><b>PRICE CHECK</b><div class="ob-r">Last year <i>£612</i></div><div class="ob-r">Renewal quote <i style="color:#b8735a;font-weight:700">£798</i></div><div class="ob-cmp">Compare and save →</div></div></div>
-  <div class="ob-ov ob-ov5"><div class="ob-ai ob-ai1"><b>Your AI assistant</b><span>Reading your inbox… 3 renewals found</span></div><div class="ob-ai ob-ai2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z" fill="#fff" stroke="#0f3d24" stroke-width="1.6"/><path d="M15 2v5h5" fill="none" stroke="#0f3d24" stroke-width="1.6"/><rect x="8" y="12" width="10" height="5" rx="1" fill="#ff4d8d"/></svg><div><b>bank-statement.pdf</b><span>Stays private · outgoings mapped</span></div></div><div class="ob-floor"></div><svg class="ob-pom" aria-hidden="true" viewBox="0 0 260 150">
-<ellipse cx="130" cy="142" rx="118" ry="8" fill="#0f3d24" opacity=".12"/>
-<g fill="#f7902e">
-<path d="M40 140c-18-2-26-20-14-34-10-14 2-32 18-30 2-18 22-26 36-16 10-14 32-14 42 0 14-10 34-4 38 12 14-4 28 8 24 22 14 6 16 26 2 34 4 10-4 16-12 12z"/>
-</g>
-<path d="M60 134c-8-4-10-14-4-20M90 92c6-6 16-6 22 0M150 96c8-4 18 0 20 8" stroke="#ffb35c" stroke-width="5" fill="none" stroke-linecap="round"/>
-<g>
-<path d="M150 70l10-34 22 24z" fill="#f7902e"/><path d="M156 64l6-18 12 13z" fill="#ffc9a0"/>
-<path d="M196 62l18-30 10 32z" fill="#f7902e"/><path d="M203 59l10-16 5 17z" fill="#ffc9a0"/>
-<path d="M146 108c-10-12-6-34 10-44 12-10 36-12 52-2 18 10 22 32 12 46-10 14-60 16-74 0z" fill="#f7902e"/>
-<path d="M160 116c4-14 20-20 34-18 12 2 22 8 24 18-14 10-44 12-58 0z" fill="#ffe2c2"/>
-<path d="M164 92q7 6 14 0M196 90q7 6 14 0" stroke="#0f3d24" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-<ellipse cx="187" cy="104" rx="6" ry="4.5" fill="#0f3d24"/>
-<path d="M181 110q6 5 12 0" stroke="#0f3d24" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-</g>
-<path d="M120 140c4-10 16-10 22-2M150 140c4-8 14-8 18 0" stroke="#ffe2c2" stroke-width="10" fill="none" stroke-linecap="round"/>
-</svg>
+  <div class="ob-ov ob-ov5"><div class="ob-ai ob-ai1"><b>Your AI assistant</b><span>Reading your inbox… 3 renewals found</span></div><div class="ob-ai ob-ai2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z" fill="#fff" stroke="#0f3d24" stroke-width="1.6"/><path d="M15 2v5h5" fill="none" stroke="#0f3d24" stroke-width="1.6"/><rect x="8" y="12" width="10" height="5" rx="1" fill="#ff4d8d"/></svg><div><b>bank-statement.pdf</b><span>Stays private · outgoings mapped</span></div></div><img class="ob-pomimg" src="pom.webp" alt="A Pomeranian asleep next to a houseplant">
 </div>
   <div class="ob-ov ob-ov4"><div class="ob-note">${ICON}<div><div class="ob-nt">Car insurance renews in 23 days</div><div class="ob-nd">We found it in your email. Now's the best time to compare.</div></div><span class="ob-nw">now</span></div></div>
  </div>
