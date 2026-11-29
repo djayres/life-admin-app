@@ -13,12 +13,12 @@ head='''<meta name="apple-mobile-web-app-capable" content="yes">
 '''
 assert '</title>' in h
 h=h.replace('</title>','</title>\n'+head,1)
-css='''#gsignin{position:fixed;inset:0;z-index:99;background:linear-gradient(180deg,#ffc77a 0%,#ffac71 30%,#ff9891 62%,#ffb1c6 85%,#ffdae3 100%);color:#0f3d24;display:grid;place-items:center;padding:24px;text-align:center}
+css='''#gsignin{position:fixed;inset:0;z-index:99;background:linear-gradient(180deg,#ffc77a 0%,#ffb982 30%,#f8c9b0 55%,#c6dcef 85%,#e2eef8 100%);color:#0f3d24;display:grid;place-items:center;padding:24px;text-align:center}
 #gsignin .gs-in{max-width:340px}#gsignin img{border-radius:22px;box-shadow:0 12px 30px rgba(120,60,90,.18)}#gsignin h1{font:800 40px "Inter Tight",sans-serif;letter-spacing:-.05em;margin:18px 0 8px}#gsignin p{opacity:.9;line-height:1.5}
 #gsbtn{margin:18px 0 14px;min-height:52px;padding:0 28px;border-radius:26px;border:0;background:#0f3d24;color:#fff;font:800 17px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}#gsignin small{opacity:.75;display:block}#gsbtn{display:block;margin:18px auto 14px}
 #a2hs{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:50;background:#0f3d24;color:#fff;border-radius:14px;padding:12px 44px 12px 14px;font-size:14px;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.3)}#a2hs button.x{position:absolute;right:6px;top:6px;background:none;border:0;color:#fff;font-size:20px;min-width:36px;min-height:36px}
 header{padding-top:max(14px,env(safe-area-inset-top))}
-#splash{position:fixed;inset:0;z-index:98;background:linear-gradient(180deg,#ffc77a 0%,#ffac71 30%,#ff9891 62%,#ffb1c6 85%,#ffdae3 100%);color:#0f3d24;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:24px;transition:opacity .45s}
+#splash{position:fixed;inset:0;z-index:98;background:linear-gradient(180deg,#ffc77a 0%,#ffb982 30%,#f8c9b0 55%,#c6dcef 85%,#e2eef8 100%);color:#0f3d24;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:24px;transition:opacity .45s}
 #splash.out{opacity:0;pointer-events:none}#splash img{width:min(56vw,230px);height:min(56vw,230px);border-radius:22%;box-shadow:0 16px 40px rgba(180,0,80,.3)}
 #splash h1{margin:0;font:800 34px "Inter Tight",sans-serif;letter-spacing:-.045em}#splash p{margin:0;color:#0f3d24;opacity:.8;font-weight:600}
 @media (prefers-reduced-motion:no-preference){#splash img{animation:sp-pop 1.1s ease-out backwards}#splash h1{animation:sp-fade 1s .35s ease-out backwards}#splash p{animation:sp-fade 1s .6s ease-out backwards}}
