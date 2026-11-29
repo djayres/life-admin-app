@@ -796,7 +796,7 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
 (function(){
  try{if(localStorage.getItem("la_onboarded"))return}catch(e){return}
  if(/[?&]noonboard/.test(location.search))return;
- const css=`#onb{position:fixed;inset:0;z-index:200;background:#cfe9f7;overflow:hidden;font-family:"Hanken Grotesk",system-ui,sans-serif;color:#24413a;touch-action:pan-y;opacity:1;transition:opacity .9s ease}
+ const css=`#onb{position:fixed;inset:0;z-index:200;touch-action:manipulation;background:#cfe9f7;overflow:hidden;font-family:"Hanken Grotesk",system-ui,sans-serif;color:#24413a;opacity:1;transition:opacity .9s ease}
 #onb.bye{opacity:0}
 #onb *{box-sizing:border-box}
 #onb .ob-scene{position:absolute;inset:0 0 34% 0;overflow:hidden}
@@ -882,7 +882,9 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
   <div class="ob-sl"><h2>Peace of mind. Private to you.</h2><p>It all stays in your own Google Drive. Nobody else sees it, not even us.</p><div class="ob-cta"><button class="ob-go" type="button">Get started</button><button class="ob-ac" type="button">I already have an account</button></div></div>
  </div><div class="ob-foot"><div class="ob-dots"><i class="on"></i><i></i><i></i><i></i></div></div>
  <button class="ob-next" type="button" aria-label="Next">→</button></div>`;
+ const vm=document.querySelector('meta[name="viewport"]'),vOld=vm&&vm.content;
  function mount(){
+  if(vm)vm.content="width=device-width,initial-scale=1,maximum-scale=1";
   document.body.appendChild(el);
   const cam=el.querySelector(".ob-cam"),sl=[...el.querySelectorAll(".ob-sl")],dots=[...el.querySelectorAll(".ob-dots i")];
   const CAM=["translate(0,0) scale(1)","translate(-14%,0) scale(1.6)","translate(-80%,0) scale(1.6)","translate(-1.5%,-1.5%) scale(1.03)"];
@@ -891,7 +893,7 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
    sl.forEach((s,k)=>s.classList.toggle("on",k===i));dots.forEach((d,k)=>d.classList.toggle("on",k===i));
    el.querySelectorAll(".ob-chip,.ob-card,.ob-note").forEach(e=>{e.style.animation="none";e.offsetWidth;e.style.animation=""})};
   const done=()=>{try{localStorage.setItem("la_onboarded","1")}catch(e){}el.classList.add("bye");
-   setTimeout(()=>{el.remove();const b=document.getElementById("gsbtn");if(b)b.click()},850)};
+   setTimeout(()=>{el.remove();if(vm&&vOld)vm.content=vOld;const b=document.getElementById("gsbtn");if(b)b.click()},850)};
   el.querySelector(".ob-next").onclick=()=>go(i+1);
   el.querySelector(".ob-skip").onclick=()=>go(3);
   el.querySelector(".ob-go").onclick=done;el.querySelector(".ob-ac").onclick=done;
