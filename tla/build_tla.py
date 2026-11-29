@@ -22,7 +22,7 @@ header{padding-top:max(14px,env(safe-area-inset-top))}
 #splash.out{opacity:0;pointer-events:none}#splash img{width:min(56vw,230px);height:min(56vw,230px);border-radius:22%;box-shadow:0 16px 40px rgba(180,0,80,.3)}
 #splash h1{margin:0;font:800 34px "Inter Tight",sans-serif;letter-spacing:-.045em}#splash p{margin:0;color:#0f3d24;opacity:.8;font-weight:600}
 @media (prefers-reduced-motion:no-preference){#splash img{animation:sp-pop 1.1s ease-out backwards}#splash h1{animation:sp-fade 1s .35s ease-out backwards}#splash p{animation:sp-fade 1s .6s ease-out backwards}}
-#splash .bar{width:170px;height:6px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(15,61,36,.06)}#splash .bar i{display:block;height:100%;width:0;background:#fff;border-radius:3px;box-shadow:0 0 8px rgba(255,255,255,.9)}
+#splash .bar{display:block;width:210px;height:8px;border-radius:4px;background:rgba(120,20,50,.18);overflow:hidden}#splash .bar i{display:block;height:8px;width:0;background:#fff;border-radius:4px;box-shadow:0 0 10px rgba(255,255,255,.95)}
 #splash form{display:flex;flex-direction:column;gap:12px;width:min(300px,100%)}#splash input{min-height:52px;border-radius:14px;border:0;padding:0 16px;font:18px system-ui,sans-serif;text-align:center;color:#064d27}
 #splash button{min-height:52px;border-radius:26px;border:0;background:#fff;color:#064d27;font:700 17px system-ui,sans-serif}
 @keyframes sp-pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}@keyframes sp-fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes sp-load{to{width:100%}}
@@ -40,10 +40,10 @@ tail='''<script>
  var greet=function(n){var h=new Date().getHours();var g=h<5?"Up late":h<12?"Good morning":h<17?"Good afternoon":"Good evening";return n?g+", "+n:g};
  function splash(){var old=document.getElementById("splash");if(old)old.remove();
   var sp=document.createElement("div");sp.id="splash";document.body.appendChild(sp);
-  var show=function(n){var VIG=['icon-512.png'],vi=(+ls('la_vig')||0)%VIG.length;ls('la_vig',String(vi+1));sp.innerHTML='<img src="'+VIG[vi]+'" alt=""><h1>'+greet(n).replace(/[<>&]/g,"")+'</h1><p>TLA demo · getting the Morgans' life admin…</p><div class="bar"><i></i></div>';
-  (function(){var f=sp.querySelector('.bar i'),w=0;if(!f)return;clearInterval(window.__laBar);window.__laBar=setInterval(function(){if(!document.body.contains(f)){clearInterval(window.__laBar);return}w+=(100-w)*0.06+0.4;if(w>100)w=100;f.style.width=w+'%';if(w>=100)clearInterval(window.__laBar)},40)})();
+  var show=function(n){var VIG=['icon-512.png'],vi=(+ls('la_vig')||0)%VIG.length;ls('la_vig',String(vi+1));sp.innerHTML='<img src="'+VIG[vi]+'" alt=""><h1>'+greet(n).replace(/[<>&]/g,"")+'</h1><p>TLA demo · loading the Morgan family…</p><div class="bar"><i></i></div>';
+  (function(){var f=sp.querySelector('.bar i'),w=0;if(!f)return;clearInterval(window.__laBar);window.__laBar=setInterval(function(){if(!document.body.contains(f)){clearInterval(window.__laBar);return}w+=2;if(w>100)w=100;f.style.width=w+'%';if(w>=100)clearInterval(window.__laBar)},40)})();
    var gone=false,done=function(){if(gone)return;gone=true;sp.classList.add("out");setTimeout(function(){sp.remove()},500)};
-   setTimeout(done,1900);setTimeout(function(){if(sp.parentNode)sp.remove()},4500);sp.addEventListener("click",done)};
+   setTimeout(done,2400);setTimeout(function(){if(sp.parentNode)sp.remove()},4500);sp.addEventListener("click",done)};
   var name=ls("la_name");
   if(name)show(name);else{sp.innerHTML='<img src="icon-512.png" alt="">';var shown=false;var go=function(n){if(shown)return;shown=true;show(n)};
    window.addEventListener("la-name",function(e){go(e.detail)});setTimeout(function(){go(ls("la_name")||"")},1200)}}
@@ -70,6 +70,7 @@ h=h.replace('</body>',tail,1)
 os.makedirs(OUT,exist_ok=True)
 open(OUT+'/index.html','w').write(h)
 for f in ['shell.js','pdf.min.js','pdf.worker.min.js','family.jpg','sun.svg','family2.webp','pom.webp','logo-tile.webp']: shutil.copy(SRC+'/'+f,OUT+'/'+f)
+if not os.path.exists(OUT+'/config.js'): open(OUT+'/config.js','w').write('window.LA_CLIENT_ID="";\n')
 open(OUT+'/manifest.json','w').write('{"name":"TLA: Training Life Admin","short_name":"TLA","id":"/TLA/","start_url":"/TLA/","scope":"/TLA/","display":"standalone","background_color":"#ffb347","theme_color":"#ffb347","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}]}')
 open(OUT+'/sw.js','w').write("self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('activate',e=>self.clients.claim());self.addEventListener('fetch',e=>{if(e.request.mode==='navigate')e.respondWith(fetch(e.request,{cache:'no-cache'}).catch(()=>fetch(e.request)))});\n")
 print("built")
