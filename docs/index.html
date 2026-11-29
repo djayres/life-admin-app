@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Life Admin">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#fff3c4">
+<meta name="theme-color" content="#ffb347">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <script src="config.js"></script>
@@ -177,16 +177,51 @@ a.b{border-radius:999px;background:var(--sand);border-color:var(--sand)}
 #setp .top{background:var(--deep)!important}.tgl:checked{background:var(--lime)!important}
 #nudge .yes{background:var(--lime)!important;color:var(--deep)!important}#nudge .alt{background:var(--sand)!important;color:var(--deep)!important}
 #nudge h3{font-family:"Inter Tight",sans-serif;letter-spacing:-.03em}
-#gsignin{position:fixed;inset:0;z-index:99;background:linear-gradient(180deg,#fff3c4 0%,#ffe9b0 22%,#fde3d3 52%,#fbe7ef 76%,#f6f3ea 100%);color:#0f3d24;display:grid;place-items:center;padding:24px;text-align:center}
+
+/* ===== HOTTER (v5) ===== */
+:root{--orange:#ff7a1a;--hot:#ff4d8d;--mint:#7fd1ae;--deep:#0f3d24;--butter:#ffd36b}
+body{background:linear-gradient(180deg,#ffb347 0,#ff8a3d 160px,#ff6a6a 340px,#ff8fb1 520px,#ffd0df 720px,#fff1e8 960px,#fbf6ea 1200px) no-repeat,#fbf6ea!important}
+.brand h1,.sub{color:var(--deep)!important}
+.sub{opacity:.8}
+.hello .tl{color:var(--deep)}.hello .tl em{color:#fff;text-shadow:0 2px 0 rgba(15,61,36,.12)}
+.hello .sw path{stroke:var(--deep)}
+.sky .lf{position:absolute;bottom:-14px;width:96px;transform-origin:50% 100%}
+.sky .lfl{left:-18px}.sky .lfr{right:-18px;width:86px}
+@media (prefers-reduced-motion:no-preference){.sky .lfl{animation:lf-sway 6s ease-in-out infinite alternate}.sky .lfr{animation:lf-sway 7.5s ease-in-out infinite alternate-reverse}}
+@keyframes lf-sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+nav button{background:rgba(255,255,255,.7)!important}
+.card.hero{background:#fff6e0}
+.item{background:#fff}
+.item.ok{background:#e4f6ec}.item.soon{background:#ffe4ee}.item.late{background:#ffe2d3}.item.none{background:#fff6e0}
+.item .date{background:#fff}
+.ok .tag{background:#fff;color:#17853d}.soon .tag{background:#fff;color:#d12f6e}.late .tag{background:#fff;color:#c2391b}
+.due{background:rgba(255,255,255,.8)}
+.due i{background:linear-gradient(90deg,#7fd1ae,#1f9a5b)}
+.item.soon .due i{background:linear-gradient(90deg,#ff7a1a,#ff4d8d)}.item.late .due i{background:linear-gradient(90deg,#ff4d8d,#e04e2e)}
+.pc{background:#fff}
+a.b,.b.acct{background:#fff!important;border-color:#fff!important}
+button.b{background:#fff;border-color:#fff}
+button.b.p,:root:not([data-theme=light]) button.b.p,:root[data-theme=dark] button.b.p{background:var(--deep)!important;border-color:var(--deep)!important;color:#fff!important}
+.sw .ic{background:#1f9a5b}
+.famcard{background:linear-gradient(135deg,#7fd1ae,#c8f0dc)!important}
+.famcard .fs{right:auto;left:auto;right:-14px}
+.famcard::after{content:"";position:absolute;left:-30px;bottom:-40px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.25)}
+.famcard>*{position:relative;z-index:1}.famcard .fs{position:absolute}
+.tell{background:linear-gradient(135deg,#ff7a1a,#ff4d8d)!important}.tell button{background:#fff!important;color:#d12f6e!important}
+.tell h2{color:#fff}
+#nudge .yes{background:var(--deep)!important;color:#fff!important}
+.tgl:checked{background:#1f9a5b!important}
+.mic{background:linear-gradient(145deg,#ff7a1a,#ff4d8d)!important}
+#gsignin{position:fixed;inset:0;z-index:99;background:linear-gradient(180deg,#ffb347 0%,#ff8a3d 30%,#ff6a6a 62%,#ff8fb1 85%,#ffd0df 100%);color:#0f3d24;display:grid;place-items:center;padding:24px;text-align:center}
 #gsignin .gs-in{max-width:340px}#gsignin img{border-radius:22px;box-shadow:0 12px 30px rgba(120,60,90,.18)}#gsignin h1{font:800 40px "Inter Tight",sans-serif;letter-spacing:-.05em;margin:18px 0 8px}#gsignin p{opacity:.9;line-height:1.5}
-#gsbtn{margin:18px 0 14px;min-height:52px;padding:0 28px;border-radius:26px;border:0;background:#4cc13a;color:#0f3d24;font:800 17px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}#gsignin small{opacity:.75;display:block}#gsbtn{display:block;margin:18px auto 14px}
+#gsbtn{margin:18px 0 14px;min-height:52px;padding:0 28px;border-radius:26px;border:0;background:#0f3d24;color:#fff;font:800 17px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}#gsignin small{opacity:.75;display:block}#gsbtn{display:block;margin:18px auto 14px}
 #a2hs{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:50;background:#0f3d24;color:#fff;border-radius:14px;padding:12px 44px 12px 14px;font-size:14px;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.3)}#a2hs button.x{position:absolute;right:6px;top:6px;background:none;border:0;color:#fff;font-size:20px;min-width:36px;min-height:36px}
 header{padding-top:max(14px,env(safe-area-inset-top))}
-#splash{position:fixed;inset:0;z-index:98;background:linear-gradient(180deg,#fff3c4 0%,#ffe9b0 22%,#fde3d3 52%,#fbe7ef 76%,#f6f3ea 100%);color:#0f3d24;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:24px;transition:opacity .45s}
+#splash{position:fixed;inset:0;z-index:98;background:linear-gradient(180deg,#ffb347 0%,#ff8a3d 30%,#ff6a6a 62%,#ff8fb1 85%,#ffd0df 100%);color:#0f3d24;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:24px;transition:opacity .45s}
 #splash.out{opacity:0;pointer-events:none}#splash img{width:min(52vw,210px);height:min(52vw,210px)}
-#splash h1{margin:0;font:800 34px "Inter Tight",sans-serif;letter-spacing:-.045em}#splash p{margin:0;color:#5f6b62;font-weight:600}
+#splash h1{margin:0;font:800 34px "Inter Tight",sans-serif;letter-spacing:-.045em}#splash p{margin:0;color:#0f3d24;opacity:.8;font-weight:600}
 @media (prefers-reduced-motion:no-preference){#splash img{animation:sp-pop 1.1s ease-out backwards}#splash h1{animation:sp-fade 1s .35s ease-out backwards}#splash p{animation:sp-fade 1s .6s ease-out backwards}}
-#splash .bar{width:170px;height:6px;border-radius:3px;background:rgba(255,255,255,.75);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(15,61,36,.06)}#splash .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4cc13a,#17853d);border-radius:3px}
+#splash .bar{width:170px;height:6px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(15,61,36,.06)}#splash .bar i{display:block;height:100%;width:0;background:#fff;border-radius:3px;box-shadow:0 0 8px rgba(255,255,255,.9)}
 #splash form{display:flex;flex-direction:column;gap:12px;width:min(300px,100%)}#splash input{min-height:52px;border-radius:14px;border:0;padding:0 16px;font:18px system-ui,sans-serif;text-align:center;color:#064d27}
 #splash button{min-height:52px;border-radius:26px;border:0;background:#fff;color:#064d27;font:700 17px system-ui,sans-serif}
 @keyframes sp-pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}@keyframes sp-fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes sp-load{to{width:100%}}
@@ -232,7 +267,7 @@ header{padding-top:max(14px,env(safe-area-inset-top))}
 
 <div class="pages" id="pages" hidden>
   <section class="page"><div class="inner">
-    <div class="hello"><p class="tl">Less admin.<em>More life.</em></p><svg class="sw" viewBox="0 0 120 14" aria-hidden="true"><path d="M4 10C40 4 80 2 116 4" fill="none" stroke="#ec4899" stroke-width="5" stroke-linecap="round"/></svg><div class="sky" aria-hidden="true"><div class="sunm"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="sunG" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#ffd25a"/><stop offset="1" stop-color="#f2b33d"/></radialGradient></defs><g stroke="#f2b33d" stroke-width="7" stroke-linecap="round" opacity=".9"><path d="M100 6v18M100 176v18M6 100h18M176 100h18M33 33l13 13M154 154l13 13M33 167l13-13M154 46l13-13"/></g><circle cx="100" cy="100" r="64" fill="url(#sunG)"/><path d="M80 96q6-8 12 0M108 96q6-8 12 0" fill="none" stroke="#0f3d24" stroke-width="5" stroke-linecap="round"/><path d="M82 116q18 18 36 0" fill="none" stroke="#0f3d24" stroke-width="5" stroke-linecap="round"/></svg></div><div class="cl cl1"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M24 54h72a20 20 0 0 0 2-40 26 26 0 0 0-48-6 20 20 0 0 0-26 46z" fill="#fff"/></svg></div><div class="cl cl2"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M24 54h72a20 20 0 0 0 2-40 26 26 0 0 0-48-6 20 20 0 0 0-26 46z" fill="#fff"/></svg></div><svg class="tw" viewBox="0 0 20 20" style="left:24%;top:14px"><path d="M10 0l2.5 7.5L20 10l-7.5 2.5L10 20l-2.5-7.5L0 10l7.5-2.5z" fill="#fff"/></svg><svg class="tw" viewBox="0 0 20 20" style="right:26%;top:132px;animation-delay:-2s"><path d="M10 0l2.5 7.5L20 10l-7.5 2.5L10 20l-2.5-7.5L0 10l7.5-2.5z" fill="#fff"/></svg></div></div>
+    <div class="hello"><p class="tl">Less admin.<em>More life.</em></p><svg class="sw" viewBox="0 0 120 14" aria-hidden="true"><path d="M4 10C40 4 80 2 116 4" fill="none" stroke="#ec4899" stroke-width="5" stroke-linecap="round"/></svg><div class="sky" aria-hidden="true"><svg class="lf lfl" viewBox="0 0 120 160" aria-hidden="true"><path d="M60 158C58 120 50 80 24 40" stroke="#0f3d24" stroke-width="4" fill="none"/><path d="M40 70C8 64-6 36 4 10c26 6 42 30 36 60z" fill="#2e9e6b"/><path d="M54 112C28 116 4 100 0 76c22-4 46 8 54 36z" fill="#7fd1ae"/><path d="M48 92c18-22 44-30 66-22-10 22-38 32-66 22z" fill="#1f7a4f"/></svg><svg class="lf lfr" viewBox="0 0 120 160" aria-hidden="true"><path d="M60 158C62 118 72 80 98 44" stroke="#0f3d24" stroke-width="4" fill="none"/><path d="M80 76c30-8 42-36 30-60-24 8-38 32-30 60z" fill="#7fd1ae"/><path d="M66 112c26 2 48-16 50-40-22-2-44 12-50 40z" fill="#2e9e6b"/><path d="M70 96C50 76 24 72 4 82c12 20 40 26 66 14z" fill="#1f7a4f"/></svg><div class="sunm"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="sunG" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#ffd25a"/><stop offset="1" stop-color="#f2b33d"/></radialGradient></defs><g stroke="#f2b33d" stroke-width="7" stroke-linecap="round" opacity=".9"><path d="M100 6v18M100 176v18M6 100h18M176 100h18M33 33l13 13M154 154l13 13M33 167l13-13M154 46l13-13"/></g><circle cx="100" cy="100" r="64" fill="url(#sunG)"/><path d="M80 96q6-8 12 0M108 96q6-8 12 0" fill="none" stroke="#0f3d24" stroke-width="5" stroke-linecap="round"/><path d="M82 116q18 18 36 0" fill="none" stroke="#0f3d24" stroke-width="5" stroke-linecap="round"/></svg></div><div class="cl cl1"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M24 54h72a20 20 0 0 0 2-40 26 26 0 0 0-48-6 20 20 0 0 0-26 46z" fill="#fff"/></svg></div><div class="cl cl2"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M24 54h72a20 20 0 0 0 2-40 26 26 0 0 0-48-6 20 20 0 0 0-26 46z" fill="#fff"/></svg></div><svg class="tw" viewBox="0 0 20 20" style="left:24%;top:14px"><path d="M10 0l2.5 7.5L20 10l-7.5 2.5L10 20l-2.5-7.5L0 10l7.5-2.5z" fill="#fff"/></svg><svg class="tw" viewBox="0 0 20 20" style="right:26%;top:132px;animation-delay:-2s"><path d="M10 0l2.5 7.5L20 10l-7.5 2.5L10 20l-2.5-7.5L0 10l7.5-2.5z" fill="#fff"/></svg></div></div>
     <div class="msg" id="msg"></div>
     <div class="card hero">
       <svg class="dial" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--line)" stroke-width="12"/><circle id="arc" cx="50" cy="50" r="42" fill="none" stroke="var(--ok)" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 264" transform="rotate(-90 50 50)"/><text id="dialtxt" x="50" y="57" text-anchor="middle" font-size="24" font-weight="700" fill="currentColor"></text></svg>
@@ -824,7 +859,7 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
 (function(){
  try{if(localStorage.getItem("la_onboarded"))return}catch(e){return}
  if(/[?&]noonboard/.test(location.search))return;
- const css=`#onb{position:fixed;inset:0;z-index:200;touch-action:manipulation;background:#fff3c4;overflow:hidden;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:#0f3d24;opacity:1;transition:opacity .9s ease}
+ const css=`#onb{position:fixed;inset:0;z-index:200;touch-action:manipulation;background:#ffb347;overflow:hidden;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:#0f3d24;opacity:1;transition:opacity .9s ease}
 #onb.bye{opacity:0}
 #onb *{box-sizing:border-box}
 #onb .ob-scene{position:absolute;inset:0 0 34% 0;overflow:hidden}
@@ -832,7 +867,7 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
 #onb .ob-cam{position:absolute;inset:0;transform-origin:0 0;transition:transform 2.6s cubic-bezier(.45,0,.25,1)}
 #onb .ob-br{position:absolute;inset:0;animation:ob-br 16s ease-in-out infinite alternate}
 @keyframes ob-br{from{transform:scale(1)}to{transform:scale(1.02)}}
-#onb .ob-bg{position:absolute;inset:0;background:linear-gradient(180deg,#fff3c4 0%,#ffe9b0 30%,#fde3d3 65%,#fbe7ef 100%)}#onb .ob-sun{position:absolute;left:50%;top:18%;width:min(58vw,240px);transform:translateX(-50%)}#onb .ob-bc{position:absolute;filter:drop-shadow(0 10px 18px rgba(180,100,140,.18));animation:ob-bd 30s ease-in-out infinite alternate}@keyframes ob-bd{from{transform:translateX(-12px)}to{transform:translateX(16px)}}
+#onb .ob-bg{position:absolute;inset:0;background:linear-gradient(180deg,#ffb347 0%,#ff8a3d 35%,#ff6a6a 70%,#ff8fb1 100%)}#onb .ob-sun{position:absolute;left:50%;top:18%;width:min(58vw,240px);transform:translateX(-50%)}#onb .ob-bc{position:absolute;filter:drop-shadow(0 10px 18px rgba(180,100,140,.18));animation:ob-bd 30s ease-in-out infinite alternate}@keyframes ob-bd{from{transform:translateX(-12px)}to{transform:translateX(16px)}}
 #onb .ob-tint{position:absolute;inset:0;opacity:0;transition:opacity 2.6s;background:linear-gradient(180deg,rgba(18,30,82,.78) 0%,rgba(90,60,130,.45) 45%,rgba(255,150,70,.25) 100%);mix-blend-mode:multiply;pointer-events:none}
 #onb .ob-glow{position:absolute;inset:0;opacity:0;transition:opacity 2.6s;background:radial-gradient(circle at 78% 52%,rgba(255,200,90,.55),transparent 30%);pointer-events:none}
 #onb.ob-s4 .ob-tint,#onb.ob-s4 .ob-glow{opacity:1}
@@ -888,7 +923,7 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
 #onb.ob-last .ob-skip{display:none}
 #onb .ob-cta{display:flex;flex-direction:column;gap:6px;margin-top:12px}
 #onb .ob-cta button{min-height:52px;border-radius:26px;border:0;font:700 17px "Hanken Grotesk",sans-serif;cursor:pointer}
-#onb .ob-go{background:#4cc13a;color:#0f3d24;font-weight:800!important}#onb .ob-ac{background:none;color:#24413a;font-weight:600;font-size:15px;min-height:40px!important}
+#onb .ob-go{background:#0f3d24;color:#fff;font-weight:800!important}#onb .ob-ac{background:none;color:#24413a;font-weight:600;font-size:15px;min-height:40px!important}
 @media (min-width:520px){#onb{max-width:480px;margin:0 auto;left:0;right:0;box-shadow:0 0 0 100vmax #1b1b1b}}
 @media (prefers-reduced-motion:reduce){#onb *{animation:none!important;transition:none!important}#onb .ob-chip,#onb .ob-card{opacity:1!important;transform:none!important}#onb .ob-note{opacity:1!important;transform:translate(-50%,0)!important}}`;
  const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
@@ -905,7 +940,7 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
   <div class="ob-ov ob-ov4"><div class="ob-note">${ICON}<div><div class="ob-nt">Car insurance renews in 23 days</div><div class="ob-nd">We found it in your email. Now's the best time to compare.</div></div><span class="ob-nw">now</span></div></div>
  </div>
  <div class="ob-panel"><div class="ob-slides">
-  <div class="ob-sl on"><h2>Less admin.<br><em style="color:#17853d">More life.</em></h2><p>Insurance, bills, MOT, subscriptions and renewals, all in one calm place.</p></div>
+  <div class="ob-sl on"><h2>Less admin.<br><em style="color:#ff4d8d">More life.</em></h2><p>Insurance, bills, MOT, subscriptions and renewals, all in one calm place.</p></div>
   <div class="ob-sl"><h2>It reads your email and statements for you.</h2><p>Connect once. We find every policy with its details (cover, price, renewal date), plus bills and forgotten subscriptions. No typing.</p></div>
   <div class="ob-sl"><h2>Never overpay on a renewal again.</h2><p>We nudge you at the best time to compare, with last year's price next to this year's quote.</p></div>
   <div class="ob-sl"><h2>Peace of mind. Private to you.</h2><p>It all stays in your own Google Drive. Nobody else sees it, not even us.</p><div class="ob-cta"><button class="ob-go" type="button">Get started</button><button class="ob-ac" type="button">I already have an account</button></div></div>
