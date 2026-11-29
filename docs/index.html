@@ -819,7 +819,7 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
  '<h3>Contact</h3><p>Questions about your privacy: '+FEEDBACK+'</p></div>';
 
  // ---------- Nudges by number of opens ----------
- function nudge(title,text,acts){
+ let nudge=function(title,text,acts){
   if($("nudge"))return;const n=document.createElement("div");n.id="nudge";n.setAttribute("role","dialog");
   n.innerHTML='<h3>'+esc(title)+'</h3><p>'+esc(text)+'</p><div class="acts"></div>';
   const box=n.querySelector(".acts");
@@ -827,18 +827,21 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
   document.body.appendChild(n);
  }
  function nudges(){
-  const opens=+ls("la_opens")||0;
-  if(opens>=2&&!ls("la_p_rem")){
+  const opens=+ls("la_opens")||0,last=+ls("la_nlast")||0,day=new Date().toDateString();
+  if(opens-last<6||ls("la_nday")===day)return;
+  const shown=()=>{ls("la_nlast",String(opens));ls("la_nday",day)};
+  const _n=nudge;nudge=function(){shown();return _n.apply(null,arguments)};
+  if(opens>=6&&!ls("la_p_rem")){
    return nudge("Want a heads-up by email?","Can we email you when a renewal or life moment is getting close? We'll give you time to get the best price.",[
     ["Yes, remind me","yes",async()=>{ls("la_p_rem","1");await remSet(true,23)}],
     ["Skip for now","no",()=>ls("la_p_rem","1")]]);
   }
-  if(opens>=4&&!ls("la_p_ref")){
+  if(opens>=12&&!ls("la_p_ref")){
    return nudge("Know someone who'd love this?","If Life Admin is saving you hassle, send it to a friend or family member. It takes them two minutes to set up.",[
     ["Share with a friend","yes",async()=>{ls("la_p_ref","1");await share()}],
     ["Not now","no",()=>ls("la_p_ref","1")]]);
   }
-  if(opens>=8&&!ls("la_p_rev")){
+  if(opens>=18&&!ls("la_p_rev")){
    return nudge("Hope you're enjoying Life Admin","A quick review helps other people find us. Or tell us what would make it better.",
     (REVIEW_URL?[["Leave a review","yes",()=>{ls("la_p_rev","1");review()}]]:[]).concat([
     ["Suggest an improvement",REVIEW_URL?"alt":"yes",()=>{ls("la_p_rev","1");suggest()}],
