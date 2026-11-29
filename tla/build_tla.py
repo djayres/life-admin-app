@@ -1,5 +1,5 @@
 import shutil,os
-SRC='/home/claude/lifeapp'; OUT='/home/claude/life-admin-app/docs/tla'; INDEX='/home/claude/tla/app/index.html'
+SRC='/home/claude/lifeapp'; OUT='/home/claude/tla-repo'; INDEX='/home/claude/tla/app/index.html'
 h=open(INDEX).read()
 head='''<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -8,7 +8,7 @@ head='''<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#ffb347">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
-<script src="../config.js"></script><script>window.LA_CLAUDE_URL="https://claude.ai/artifact/WN52CMyUCF3DtJU1JxpdTN";</script>
+<script src="config.js"></script><script>window.LA_CLAUDE_URL="https://claude.ai/artifact/WN52CMyUCF3DtJU1JxpdTN";</script>
 <script src="shell.js"></script>
 '''
 assert '</title>' in h
@@ -70,6 +70,6 @@ h=h.replace('</body>',tail,1)
 os.makedirs(OUT,exist_ok=True)
 open(OUT+'/index.html','w').write(h)
 for f in ['shell.js','pdf.min.js','pdf.worker.min.js','family.jpg','sun.svg','family2.webp','pom.webp','logo-tile.webp']: shutil.copy(SRC+'/'+f,OUT+'/'+f)
-open(OUT+'/manifest.json','w').write('{"name":"TLA: Training Life Admin","short_name":"TLA","id":"/life-admin-app/tla/","start_url":"/life-admin-app/tla/","scope":"/life-admin-app/tla/","display":"standalone","background_color":"#ffb347","theme_color":"#ffb347","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}]}')
+open(OUT+'/manifest.json','w').write('{"name":"TLA: Training Life Admin","short_name":"TLA","id":"/TLA/","start_url":"/TLA/","scope":"/TLA/","display":"standalone","background_color":"#ffb347","theme_color":"#ffb347","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}]}')
 open(OUT+'/sw.js','w').write("self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('activate',e=>self.clients.claim());self.addEventListener('fetch',()=>{});\n")
 print("built")
