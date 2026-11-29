@@ -205,6 +205,14 @@ button.b.p,:root:not([data-theme=light]) button.b.p,:root[data-theme=dark] butto
 .pages{position:relative}.page{position:relative}label.b,label.up{position:relative}html{overflow-x:hidden}
 body{font-size:17px}.what span,.sw small,.nt,.note,.hero span,.sub{font-size:15px!important}.sw b,.what b{font-size:18px}
 .brand .logo{border-radius:11px;box-shadow:0 3px 10px rgba(200,0,90,.25)}
+
+/* header: loud share + heart (v5) */
+.hbtns .sharebtn#shareBtn{background:#ec4899!important;color:#fff!important;padding:0 16px!important;width:auto!important;box-shadow:0 6px 16px rgba(236,72,153,.35);font-weight:800}
+.hbtns .sharebtn#shareBtn .lbl{display:inline!important}
+.hbtns .heart{padding:0!important;width:42px;justify-content:center;background:#fff!important}.hbtns .heart svg{width:22px!important;height:22px!important}
+@media (prefers-reduced-motion:no-preference){.hbtns .heart svg{animation:hb 6s ease-in-out infinite}@keyframes hb{0%,86%,100%{transform:scale(1)}90%{transform:scale(1.12)}94%{transform:scale(1)}}}
+.brand{padding-right:150px!important}
+#setInline .sgrp:first-child{margin-top:4px}
 .tlab{display:inline-block;vertical-align:middle;margin-left:6px;padding:3px 8px 2px;border-radius:999px;background:#0f3d24;color:#fff;font:800 11px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.06em}
 .tlanote{font-size:13px!important;color:var(--muted);margin:6px 0 0}
 </style>
@@ -212,7 +220,7 @@ body{font-size:17px}.what span,.sw small,.nt,.note,.hero span,.sub{font-size:15p
 <body>
 <header>
   <div class="brand"><img class="logo" src="logo-tile.webp" alt=""><h1>Life admin <span class="tlab">TLA</span></h1></div>
-  <div class="hbtns"><button class="sharebtn" id="shareBtn" type="button" aria-label="Tell a friend about Life Admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span class="lbl">Share</span></button><button class="sharebtn gear" id="setBtn" type="button" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
+  <div class="hbtns"><button class="sharebtn" id="shareBtn" type="button" aria-label="Tell a friend about Life Admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span class="lbl">Share</span></button><button class="sharebtn heart" id="loveBtn" type="button" aria-label="Love Life Admin? Leave a review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.2 5.2 3 1.6-1.8 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z" fill="#ec4899"/></svg></button></div>
   <p class="sub" id="stamp">Opening…</p>
   <nav role="tablist" id="nav" hidden>
     <button role="tab" aria-selected="true" data-i="0">Next up</button>
@@ -548,7 +556,10 @@ function buildPeople(){const ps=peopleList();if(ps.join("|")===PEOPLE.join("|")&
  const b=document.createElement("button");b.setAttribute("role","tab");b.setAttribute("aria-selected","false");b.dataset.i=BASE.length+ps.length;b.dataset.pt="1";b.textContent="＋";b.setAttribute("aria-label","Add a family member");nav.appendChild(b);
  const s=document.createElement("section");s.className="page";s.dataset.pt="1";
  s.innerHTML=`<div class="inner"><h2 class="pname">Add a family member</h2><p class="note">${ps.length?"They get their own page of notes, like everyone else.":"Add yourself and your family. Each person gets their own page of notes: term dates, birthdays, presents, anything."}</p><div class="addbar"><input id="newPerson" placeholder="Name" aria-label="Name"><button class="b p" data-padd="1">Add</button></div><p class="nt" id="paddMsg"></p></div>`;pages.appendChild(s);
- tabs=[...document.querySelectorAll("nav button")];names=BASE.concat(ps.map(p=>p.toLowerCase()),["add"]);}
+ {const sb=document.createElement("button");sb.setAttribute("role","tab");sb.setAttribute("aria-selected","false");sb.dataset.i=BASE.length+ps.length+1;sb.dataset.pt="1";sb.textContent="Settings";nav.appendChild(sb);
+  const ss=document.createElement("section");ss.className="page";ss.dataset.pt="1";ss.innerHTML='<div class="inner"><h2 class="pname">Settings</h2><div id="setInline"></div></div>';pages.appendChild(ss);}
+ tabs=[...document.querySelectorAll("nav button")];names=BASE.concat(ps.map(p=>p.toLowerCase()),["add","settings"]);
+ if(window.LA_renderSettings)window.LA_renderSettings();}
 function renderFamily(){buildPeople();
  PEOPLE.forEach((p,i)=>{const N=D.notes.slice(1).map((r,j)=>({r,row:j+2})).filter(x=>x.r[0]===p&&String(x.r[1]||"").trim());N.reverse();
   $("pnotes"+i).innerHTML=N.map(x=>{const open=NOPEN.has(x.row),ed=NEDIT.has(x.row),body=String(x.r[2]||"");
@@ -728,6 +739,7 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
 
  // ---------- Settings page ----------
  function page(title,html,back){
+  if(title==="Settings"&&$("setInline")){closeSet();$("setInline").innerHTML=html;return $("setInline")}
   let p=$("setp");if(!p){p=document.createElement("div");p.id="setp";p.setAttribute("role","dialog");p.setAttribute("aria-modal","true");document.body.appendChild(p)}
   p.innerHTML='<div class="top"><button type="button" id="setBack" aria-label="Back">←</button><h2>'+esc(title)+'</h2></div>'+html;
   p.scrollTop=0;$("setBack").onclick=back||closeSet;document.body.style.overflow="hidden";return p;
@@ -834,7 +846,11 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
  }
 
  $("shareBtn").addEventListener("click",share);
- $("setBtn").addEventListener("click",openSet);
+ if($("setBtn"))$("setBtn").addEventListener("click",openSet);
+ window.LA_renderSettings=function(){if($("setInline"))openSet()};window.LA_renderSettings();
+ $("loveBtn").addEventListener("click",()=>{if(REVIEW_URL)return review();
+  nudge("Love Life Admin?","Thank you! App store reviews open when we launch. Until then, the best help is telling a friend, or telling us what would make it even better.",[
+   ["Share with a friend","yes",share],["Suggest an improvement","alt",suggest],["Close","no",()=>{}]])});
  const tb=$("tellBtn");if(tb)tb.addEventListener("click",share);
  window.LA_openSettings=openSet;
  const fg=$("famGo");if(fg)fg.addEventListener("click",()=>{const b=document.querySelector("nav button[data-pt]");if(b)b.click()});
