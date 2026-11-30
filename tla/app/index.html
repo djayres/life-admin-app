@@ -885,6 +885,7 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
 
  // reminder preference (saved on the phone and in the tracker so the reminder service can read it)
  function remGet(){try{return JSON.parse(ls("la_rem")||"null")}catch(e){return null}}
+ if(!remGet())ls("la_rem",JSON.stringify({on:true,days:14,dates:false,fam:false}));
  async function remSet(on,days,dates,fam){
   const o=remGet()||{};const r={on:!!on,days:14,dates:dates===undefined?!!o.dates:!!dates,fam:fam===undefined?!!o.fam:!!fam};ls("la_rem",JSON.stringify(r));
   const kinds=[r.on&&"Next up",r.dates&&"Dates",r.fam&&"Family"].filter(Boolean);
