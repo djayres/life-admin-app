@@ -4,6 +4,7 @@ Updated 30 Nov 2026. Backup point: `version-7/` (v1.7). Every hard save bumps th
 
 ## First job, Tue 1 Dec
 - Clickbait: attention-grabbing hooks for Life Admin ads and posts (no affiliate links in ads)
+- Then: **"5 steps and you're away" walkthrough** after Let's get started: sign in, add a bank statement PDF, review To check, turn on reminders, quick tour of each tab (TLA too)
 
 ## To discuss (1 Dec)
 - **Voice reminders (important):** hold down a mic button anywhere in the app and say e.g. "remind me to book an MOT for my wife's car"; it becomes a reminder/to-do (who, what, when), filed in the right place. Build in TLA too.
