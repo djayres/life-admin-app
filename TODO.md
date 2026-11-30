@@ -1,0 +1,33 @@
+# Life Admin: to-do list
+
+Updated 30 Nov 2026. Backup point: `version-6/`.
+
+## Next up (in order)
+1. **Privacy policy and "Keep your AI private" page.** Every app store needs its web address, and so do Google's verification and Jo's GDPR question.
+2. **Google sign-in verification, with narrower permissions.** Removes the "unverified app" warning. Include the Calendar permission (`calendar.events`).
+3. **Microsoft Store (Windows).** Free individual developer account (ID and selfie check). Package the existing app with PWABuilder ("Package For Stores"). Our first live store launch.
+4. **Google Play (Android).** One-off $25 developer fee. Same PWABuilder route (Android package).
+5. **App Store (iPhone): version 2.** $99 a year. Proper iPhone app (see `PLAN-v2-iPhone.md`): Siri, phone notifications for reminders, iCloud Mail.
+
+Store listings for each: screenshots, short description, icon.
+
+## Waiting on Darren
+- **Turn on Google Calendar for email reminders:** enable the Google Calendar API in Cloud project `life-admin-516013`, and add the `calendar.events` scope under Google Auth Platform > Data access. Then test it on Mum's birthday.
+- **Cloudflare:** free account and token (needed for click tracking).
+- **ICO registration:** Darren pays the fee; Claude prepares the answers.
+
+## Then
+- **Click tracking and ad attribution:** which ads bring people who actually tap Compare (needs Cloudflare).
+- **Number-plate lookup:** type a reg and MOT and tax dates fill themselves in.
+- **GOAT campaign and tagline tests**, led by "Mental load, gone."
+- **Vignettes** once the artwork arrives (Pom walk-on cameo, header art).
+
+## Loose ends
+- Test reading emailed statements in Claude (Sweep, then Always allow).
+- Add pretend birthday emails to TLA's demo folder so the training sweep finds dates.
+- Re-record the ads in the new look.
+- Make the install banner clearer ("Already installed? Open Life Admin from your home screen").
+
+## Business notes
+- Referral fees are mostly paid per completed sale, not per click. Rough rates seen: MoneySuperMarket car £4.20 and home £3.50; Compare the Market car £25 per policy; GoCompare about £3 per click-out.
+- A direct deal with one comparison site is worth far more than open affiliate links. See `marketing/AD-RULES.md`: no affiliate links in ads or reminder emails.
