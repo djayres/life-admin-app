@@ -250,7 +250,7 @@ a.b.cmp{background:#0f6e56!important;border-color:#0f6e56!important;color:#fff!i
 .dh{margin:4px 0 10px;line-height:1.05}.dh em{display:block;font-family:Lora,Georgia,serif;font-style:italic;font-weight:500;letter-spacing:0;font-size:34px;color:var(--deep)}.dh span{display:block;font-family:Inter,sans-serif;font-weight:700;font-size:26px;letter-spacing:-.02em;color:#fff;text-shadow:0 2px 0 rgba(15,61,36,.12)}
 .fi.dt{position:relative;padding-right:46px}.fi.dt .dx{position:absolute;right:8px;top:50%;transform:translateY(-50%);min-height:34px;min-width:34px;padding:0;opacity:.55}
 .fi.dt.ed{display:block;padding-right:0}.dform{display:grid;gap:8px;padding:6px 0}.dform input{min-height:44px;border-radius:12px;border:1px solid var(--line);padding:0 12px;font:inherit;background:#fff}.dform .row{display:flex;gap:8px;flex-wrap:wrap}.dform .del{color:#b42318;margin-left:auto}
-.done{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.done .redo{margin-left:auto;min-height:32px}
+.dti .ed1{display:inline-flex;align-items:center;justify-content:center;margin-top:8px;min-height:32px;padding:0 14px;align-self:flex-start;line-height:1}.dti .what{display:flex;flex-direction:column;align-items:flex-start}.done{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.done .redo{margin-left:auto;min-height:32px}
 .tlab{display:inline-block;vertical-align:middle;margin-left:6px;padding:3px 8px 2px;border-radius:999px;background:#0f3d24;color:#fff;font:800 11px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.06em}
 .tlanote{font-size:13px!important;color:var(--muted);margin:6px 0 0}
 </style>
@@ -729,7 +729,10 @@ function renderDates(){const el=$("dlist");if(!el)return;const qv=String($("date
   const age=o.age&&/birthday/i.test(r[5]||"")&&o.born>1900?` (${o.age})`:"";
   if(DEDIT.has(x.row))return`<div class="fi dt ed"><div class="dform"><input id="dn${x.row}" value="${esc(r[0])}" aria-label="Name" placeholder="Name"><input id="dw${x.row}" value="${esc(r[1])}" aria-label="What" placeholder="Birthday, anniversary…"><input id="dd${x.row}" value="${esc(r[2])}" aria-label="Date" placeholder="12 Feb 1960"><input id="dno${x.row}" value="${esc(r[6])}" aria-label="Notes" placeholder="Notes (optional)">
    <div class="row"><button class="b p sm" data-dsave="${x.row}">Save</button><button class="b sm" data-dcancel="${x.row}">Cancel</button><button class="b sm del" data-ddel="${x.row}">Delete</button></div><p class="nt" id="dm${x.row}"></p></div></div>`;
-  return`<div class="fi dt ${n<=14?"near":""}"><span class="ic">${kicon(r[5])}</span><div><b>${esc(r[0])}${r[1]?" · "+esc(r[1]):""}${age}</b><span>${fmtD(o.d)} · ${inDays(o.d)}</span>${r[6]?`<small>${esc(r[6])}</small>`:""}</div><button class="b sm dx" data-dedit="${x.row}" aria-label="Edit ${esc(r[0])}">Edit</button></div>`}).join("")
+  const ttl=r[1]?(/birthday|anniversary/i.test(r[1])?r[0]+"’s "+String(r[1]).toLowerCase():r[0]+" · "+r[1]):r[0];
+  const sub=[o.age&&/birthday/i.test(r[5]||"")&&o.born>1900?"Turns "+o.age:o.age&&/anniversary/i.test(r[5]||"")&&o.born>1900?o.age+" years":"",r[6]||""].filter(Boolean).join(" · ");
+  const tag=n===0?"Today":n===1?"Tomorrow":n+" days";
+  return`<div class="item ok dti"><div class="date"><b>${o.d.getDate()}</b><i>${MON[o.d.getMonth()]} ${String(o.d.getFullYear()).slice(2)}</i></div><div class="what"><b>${esc(ttl)}</b>${sub?`<span>${esc(sub)}</span>`:""}<button class="b sm ed1" data-dedit="${x.row}" aria-label="Edit ${esc(r[0])}">Edit</button></div><span class="tag">${tag}</span></div>`}).join("")
   ||`<div class="empty">${parseDate(qv)?"Tap Add to save it.":qq&&all.length?"No dates match “"+esc(qq)+"”. Add it with a date, e.g. "+esc(qq)+" 12 Feb.":"No dates yet. Add birthdays and anniversaries above, or run an email sweep to find them."}</div>`}
 async function addDate(btn){const inp=$("dateIn"),t=String(inp.value||"").trim(),say=x=>{$("dateMsg").textContent=x};
  if(!t){say("Type a name and a date, e.g. Mum's birthday 12 Feb.");return}
