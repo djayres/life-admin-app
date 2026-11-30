@@ -1,6 +1,6 @@
 # Life Admin: to-do list
 
-Updated 30 Nov 2026. Backup point: `version-6/`.
+Updated 30 Nov 2026. Backup point: `version-7/` (v1.7). Every hard save bumps the Settings version number by one (v1.8 next).
 
 ## To discuss (1 Dec)
 - New tabs for the Life Admin automation project: a Family tab, a Clubs tab, and a Holidays tab (or call it Travel)
