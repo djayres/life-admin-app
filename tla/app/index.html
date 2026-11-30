@@ -1143,7 +1143,7 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
    s.style.cssText="width:"+R(45,77)+"px;top:"+R(1,9)+"%;animation-duration:"+R(90,140)+"s;animation-delay:-"+R(0,120)+"s;opacity:"+R(.52,.71);sky.appendChild(s)}
   const cols=["#5f8f6e","#7fa27a","#4f7d6a","#c99a4a","#b8735a","#8fae7e"];
   for(let k=0;k<6;k++){const l=document.createElementNS("http://www.w3.org/2000/svg","svg");l.setAttribute("viewBox","0 0 20 20");l.setAttribute("class","ob-leaf");l.innerHTML='<path d="M10 1C16 5 18 12 10 19 2 12 4 5 10 1z" fill="'+cols[k]+'"/>';
-   const z=R(12,20);l.style.cssText="left:"+R(0,95)+"%;width:"+z+"px;height:"+z+"px;animation-duration:"+R(16,24)+"s;animation-delay:-"+R(0,24)+"s";sky.appendChild(l)}
+   const z=R(12,20);l.style.cssText="left:"+R(0,95)+"%;width:"+z+"px;height:"+z+"px;animation-duration:"+R(16,24)+"s;animation-delay:-"+R(0,24)+"s";{const fm=el.querySelector(".ob-fam");if(fm)fm.parentNode.insertBefore(l,fm);else sky.appendChild(l)}}
   for(let k=0;k<22;k++){const s=document.createElement("i");s.className="ob-star";s.style.cssText="left:"+R(2,98)+"%;top:"+R(2,30)+"%;animation-delay:-"+R(0,5)+"s";sky.appendChild(s)}
   const envs=el.querySelector(".ob-envs");for(let k=0;k<4;k++){const e=document.createElement("i");e.className="ob-env";e.style.cssText="left:"+(18+k*18)+"%;animation-delay:"+(k*1.6)+"s";envs.appendChild(e)}
   if(BACK){const g=el.querySelector(".ob-go");g.textContent="Let's go";el.querySelector(".ob-ac").remove()}
