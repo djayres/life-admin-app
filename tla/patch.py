@@ -17,8 +17,8 @@ rep('</style>\n</head>','.tlab{display:inline-block;vertical-align:middle;margin
 rep('<p>I\'ll make a private "Life Admin Tracker" sheet in your Google Drive, then look through your emails for MOTs, insurance renewals, energy and phone contracts and other bills. Anything I find comes to you to check first.</p>',
     '<p>This is <b>TLA</b>, the training copy of Life Admin. I\'ll make a separate "TLA Demo Tracker" sheet in your Google Drive, then read the sample emails in your <b>TLA Demo &gt; TLA Demo Emails</b> folder, just like a real email sweep. Your real tracker and Gmail aren\'t touched.</p>')
 # sweep card buttons
-rep('<div class="row"><button class="b p" id="sweepBtn">Sweep my emails now</button><label class="b">Drop in a bank statement<input type="file" id="pdf" accept="application/pdf"></label></div>',
-    '<div class="row"><button class="b p" id="sweepBtn">Sweep the demo emails</button><button class="b" id="demoStmt" type="button">Use the demo statement</button><label class="b">Drop in a bank statement<input type="file" id="pdf" accept="application/pdf"></label></div>\n      <p class="tlanote">Training copy: demo emails come from Drive\'s TLA Demo folder, and the demo statement is a sample Harbour Bank PDF (also in TLA Demo Statements). Nothing here touches your real Life Admin.</p>')
+rep('<div class="row"><button class="b p" id="sweepBtn">Sweep my emails now</button></div>',
+    '<div class="row"><button class="b p" id="sweepBtn">Sweep the demo emails</button><button class="b" id="demoStmt" type="button">Use the demo statement</button></div>\n      <p class="tlanote">Training copy: demo emails come from Drive\'s TLA Demo folder, and the demo statement is a sample Harbour Bank PDF (also in TLA Demo Statements). Nothing here touches your real Life Admin.</p>')
 # demo email reader + sweep
 rep('async function sweepEmails(){',
 r'''let DEMO=null;
@@ -46,7 +46,7 @@ rep('await addFindings(found,"Gmail");\n  await setStatus("Emails","Gmail search
     'await addFindings(found,"Demo emails");\n  await setStatus("Emails","Demo emails read ("+lines.length+" emails); "')
 rep('''  let stmt="";try{const sp=await call(GM,"search_threads",{query:"from:me has:attachment filename:pdf statement newer_than:10d",pageSize:5,view:"THREAD_VIEW_SUMMARY"});
    const subj=(sp?.threads||sp?.content?.threads||[]).map(t=>t.messages?.[0]?.subject||"").filter(Boolean);
-   if(subj.length)stmt=" I can see "+(subj.length>1?subj.length+" statements":"a statement")+" you emailed yourself ("+subj[0].slice(0,40)+"…): tap \\u201cDrop in a bank statement\\u201d and pick it to read it now, or Monday's check will read it.";}catch{}''',
+   if(subj.length)stmt=" I can see "+(subj.length>1?subj.length+" statements":"a statement")+" you emailed yourself ("+subj[0].slice(0,40)+"…): tap the statement drop box and pick it to read it now, or Monday's check will read it.";}catch{}''',
 '''  const stmt=" Next: tap \\u201cUse the demo statement\\u201d to read the sample bank statement.";''')
 rep('catch(e){busy("");flash(e?.code?errText(e,GM):"The sweep didn\'t finish: "','catch(e){busy("");flash(e?.code?errText(e,GD):"The sweep didn\'t finish: "')
 # price check

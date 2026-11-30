@@ -206,6 +206,18 @@ button.b.p,:root:not([data-theme=light]) button.b.p,:root[data-theme=dark] butto
 body{font-size:16px}.what span,.sw small,.nt,.note,.hero span,.sub{font-size:14px!important}.sw b,.what b{font-size:17px}
 .brand .logo{border-radius:11px;box-shadow:0 3px 10px rgba(200,0,90,.25)}
 
+
+.dropz{position:relative;display:block;margin:14px 0 6px;padding:18px 14px 16px;text-align:center;border:2px dashed #e0609b;border-radius:18px;background:rgba(255,240,226,.6);cursor:pointer;transition:background .2s,border-color .2s}
+.dropz.on{background:#ffe4ee;border-color:#c2185b}
+.dropz input{position:absolute;opacity:0;width:1px;height:1px}
+.dz-ic{display:grid;place-items:center;width:48px;height:48px;margin:0 auto 8px;border-radius:14px;background:#fff;color:#e0609b;box-shadow:0 4px 12px rgba(0,0,0,.06)}
+.dz-t1{display:block;font-family:Lora,Georgia,serif;font-style:italic;font-weight:500;font-size:20px;color:#d6457f}
+.dz-t2{display:block;color:#0f3d24;font-size:15px;margin:2px 0 6px}
+.dz-t3{display:block;color:#5b6660;font-size:12.5px;line-height:1.45;margin:0 auto 12px;max-width:300px}
+.dz-bt{display:inline-block;background:#0f3d24;color:#fff;border-radius:999px;padding:8px 18px;font-size:13.5px;font-weight:600}
+.dz-help{margin:6px 2px 0;font-size:13px;color:#33433b}.dz-help summary{cursor:pointer;color:#0f3d24;text-decoration:underline;font-weight:600;list-style:none;text-align:center}.dz-help summary::-webkit-details-marker{display:none}
+.dz-help p{margin:8px 0}.dz-help ul{margin:6px 0;padding-left:18px}.dz-help li{margin:3px 0}
+.dz-priv{text-align:center;font-size:12px;color:#5b6660;margin:8px 0 0}
 /* compact, more grown-up sizing (v6) */
 body>header,#setup,#pages{zoom:.86}
 #nudge{zoom:.9}
@@ -260,8 +272,11 @@ a.b.cmp{background:#0f6e56!important;border-color:#0f6e56!important;color:#fff!i
       <div><b id="headline">Checking…</b><span id="heroSub"></span></div>
     </div>
     <div class="card sweep"><h3>This week's sweep</h3><div id="sweep"></div>
-      <div class="row"><button class="b p" id="sweepBtn">Sweep the demo emails</button><button class="b" id="demoStmt" type="button">Use the demo statement</button><label class="b">Drop in a bank statement<input type="file" id="pdf" accept="application/pdf"></label></div>
+      <div class="row"><button class="b p" id="sweepBtn">Sweep the demo emails</button><button class="b" id="demoStmt" type="button">Use the demo statement</button></div>
       <p class="tlanote">Training copy: demo emails come from Drive's TLA Demo folder, and the demo statement is a sample Harbour Bank PDF (also in TLA Demo Statements). Nothing here touches your real Life Admin.</p>
+      <label class="dropz" id="dropz"><input type="file" id="pdf" accept="application/pdf"><span class="dz-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M12 11v6"/><path d="M9.5 13.5 12 11l2.5 2.5"/></svg></span><em class="dz-t1">Drop in your bank statement</em><span class="dz-t2">Slide a PDF here, or tap to choose one</span><span class="dz-t3">We find your bills, subscriptions and renewals from it. Any UK bank, no bank login needed.</span><span class="dz-bt">Choose a PDF</span></label>
+      <details class="dz-help"><summary>How do I get my statement?</summary><p>In your banking app, open your current account and look for <b>Statements</b> (often under <b>⋯</b> or <b>More</b>). Pick the last 3 months, then <b>Download</b> or <b>Share as PDF</b>.</p><ul><li><b>Monzo:</b> account, then ⋯, then Statements</li><li><b>Starling:</b> account, then Statements</li><li><b>Barclays:</b> account, then Statements and documents</li><li><b>HSBC:</b> account, then Statements</li><li><b>Lloyds / Halifax:</b> account, then More, then Statements</li><li><b>Nationwide:</b> account, then Statements</li><li><b>Santander:</b> Statements and documents</li></ul><p>Menus move around between app updates. If you can't see it, search your banking app for "statement".</p></details>
+      <p class="dz-priv">🔒 Stays on your phone and in your own Google Drive.</p>
       <p class="busy" id="busy"></p>
     </div>
     <div class="card" id="bankCard"><h3>Bank</h3>
@@ -640,6 +655,7 @@ document.addEventListener("click",ev=>{const t=ev.target.closest("button");if(!t
  if(t.id==="demoStmt"){t.disabled=true;busy("Opening the demo statement…");fetch("demo-statement.pdf").then(r=>{if(!r.ok)throw new Error("demo statement missing");return r.blob()}).then(b=>readStatement(new File([b],"TLA_demo_bank_statement_2026-09-01_2026-11-28.pdf",{type:"application/pdf"}))).catch(e=>{busy("");flash("Couldn't open the demo statement: "+(e?.message||e))}).finally(()=>{t.disabled=false});return}
  if(t.id==="go")return setup(t)});
 $("pdf").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";if(f)readStatement(f)});
+{const dz=$("dropz");if(dz){["dragenter","dragover"].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add("on")}));["dragleave","dragend"].forEach(t=>dz.addEventListener(t,()=>dz.classList.remove("on")));dz.addEventListener("drop",e=>{e.preventDefault();dz.classList.remove("on");const f=[...(e.dataTransfer&&e.dataTransfer.files||[])].find(x=>/pdf$/i.test(x.type)||/\.pdf$/i.test(x.name));if(f)readStatement(f);else flash("That doesn\u2019t look like a PDF. Drop in the PDF version of your statement.")})}}
 
 
 async function fetchPrice(row,btn){const r=D.ren[row-1];const say=t=>{const s=$("pf"+row);if(s)s.textContent=t};
