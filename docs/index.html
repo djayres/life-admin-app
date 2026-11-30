@@ -778,7 +778,7 @@ async function boot(){
  try{await loadAll()}catch(e){flash(errText(e,GS))}
  const em=D.stamp.find(r=>r[0]==="Emails");const d=em&&pdate(em[1]);
  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&SHEET)loadAll().catch(()=>{})});
- let awayAt=0;document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){awayAt=Date.now();return}if(awayAt&&Date.now()-awayAt>=60000){try{go(0,true);window.scrollTo({top:0})}catch{}}awayAt=0});
+ let awayAt=0;document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){awayAt=Date.now();return}if(awayAt&&Date.now()-awayAt>=30000){try{go(0,true);window.scrollTo({top:0})}catch{}}awayAt=0});
  if(!d||(today()-d)/864e5>=7)flash("It's been a week since your last email sweep. Tap “Sweep my emails now” to check for anything new.");
 }
 window.LA_api={get sheet(){return SHEET},get mcp(){return mcp},call,put,q,TABS,HEAD,setStatus,get D(){return D}};
