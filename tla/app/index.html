@@ -348,14 +348,14 @@ document.addEventListener("scroll",function(){clearTimeout(window.__hsT);window.
 <script src="pdf.min.js"></script>
 <script>
 {
-const GM="Gmail", GD="Google Drive", GS="Google Sheets", TITLE="TLA Demo Tracker";
+const GM="Gmail", GD="Google Drive", GS="Google Sheets", GC="Google Calendar", TITLE="TLA Demo Tracker";
 /* TLA: training/demo clone. Reads demo emails from Drive folder "TLA Demo Emails", never Gmail, and uses its own TLA Demo Tracker sheet. */
 const TABS={ren:"Renewals",bills:"Monthly bills",rev:"To review",log:"Change log",stamp:"Status",fam:"Family",gifts:"Presents",notes:"Notes"};
-const HEAD={ren:["Item","Who","Provider","Policy / reference","Due / renewal date","Days left","Last price (£)","How it's paid","Status","Notes","Source","Renewal quote (£)","Documents","Account link"],
+const HEAD={ren:["Item","Who","Provider","Policy / reference","Due / renewal date","Days left","Last price (£)","How it's paid","Status","Notes","Source","Renewal quote (£)","Documents","Account link","Calendar"],
  bills:["Bill","Provider","Reference","Day of month","Latest amount (£)","Contract end / type","Notes"],
  rev:["Found on","Payee","Amount (£)","How often","Last seen","Question","Decision","Decided on","Kind","Due date","Provider"],
  log:["Date","Change","Detail"],stamp:["Check","When","Detail"],
- fam:["Person","What","Date","End date","Repeats","Kind","Notes","Reminder"],gifts:["For","Present","Occasion","Price (£)","Status","Where from","Added","Notes"],notes:["Person","Title","Body","Updated"]};
+ fam:["Person","What","Date","End date","Repeats","Kind","Notes","Reminder","Calendar"],gifts:["For","Present","Occasion","Price (£)","Status","Where from","Added","Notes"],notes:["Person","Title","Body","Updated"]};
 const D={ren:[],bills:[],rev:[],stamp:[],log:[],fam:[],gifts:[],notes:[]};const MISSING=new Set();
 let mcp=null,sample=null,SHEET=null;
 const $=id=>document.getElementById(id);
@@ -387,7 +387,7 @@ async function findSheet(){
  const p=await call(GD,"search_files",{query:"title = "+q(TITLE)+" and mimeType = 'application/vnd.google-apps.spreadsheet' and owner = 'me' and trashed = false",pageSize:5,excludeContentSnippets:true});
  const f=(p?.files||p?.items||p?.content?.files||[])[0];return f?.id||null}
 async function loadAll(){
- await Promise.all(Object.keys(TABS).map(async k=>{try{D[k]=vals(await call(GS,"get_values",{spreadsheetId:SHEET,range:q(TABS[k])+"!A1:N300"}));if(!D[k].length)D[k]=[HEAD[k]]}catch(e){D[k]=[HEAD[k]];if(k==="fam"||k==="gifts"||k==="notes")MISSING.add(k)}}));
+ await Promise.all(Object.keys(TABS).map(async k=>{try{D[k]=vals(await call(GS,"get_values",{spreadsheetId:SHEET,range:q(TABS[k])+"!A1:O300"}));if(!D[k].length)D[k]=[HEAD[k]]}catch(e){D[k]=[HEAD[k]];if(k==="fam"||k==="gifts"||k==="notes")MISSING.add(k)}}));
  render()}
 async function put(range,values){return call(GS,"update_values",{spreadsheetId:SHEET,range,values})}
 async function ensureTab(k){if(!MISSING.has(k))return;try{await call(GS,"update_spreadsheet",{spreadsheetId:SHEET,requests:[{addSheet:{properties:{title:TABS[k],gridProperties:{frozenRowCount:1}}}}]})}catch(e){}
@@ -697,7 +697,30 @@ async function noteAct(t){const d=t.dataset;
  if(d.padd){const n=$("newPerson").value.trim();if(!n)return;if(PEOPLE.some(p=>p.toLowerCase()===n.toLowerCase())){$("paddMsg").textContent=n+" already has a page.";return}
   t.disabled=true;try{if(!D.fam.slice(1).some(r=>/^profile$/i.test(r[5]||"")))await append("fam",PEOPLE.map(p=>[p,"","","","","Profile",""]));
    await append("fam",[[n,"","","","","Profile",""]]);$("newPerson").value="";renderFamily();go(BASE.length+PEOPLE.indexOf(n))}catch(e){flash(errText(e,GS))}t.disabled=false;return}}
-function render(){renderNext();renderCosts();renderReview();renderExtras();renderFamily();renderDates()}
+function render(){renderNext();renderCosts();renderReview();renderExtras();renderFamily();renderDates();calSoon()}
+/* ---------- Google Calendar reminders: Google emails 14 days before ---------- */
+let CALBUSY=false,CALT=0;
+window.LA_NOCAL=1;function calOn(){return false}
+function remPrefs(){try{return JSON.parse(localStorage.getItem("la_rem")||"null")||{on:true}}catch(e){return{on:true}}}
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+function calTargets(){const p=remPrefs(),T=[];
+ if(p.on)D.ren.slice(1).forEach((r,i)=>{if(!r[0]||/^(sorted|ended)/i.test(r[8]||""))return;const d=pdate(r[4]);if(!d||d<today())return;
+  T.push({k:"ren",row:i+2,col:"O",ix:14,cur:r[14]||"",date:d,key:ymd(d),yearly:false,title:"Renewal: "+r[0]+(r[2]?" ("+r[2]+")":"")})});
+ D.fam.slice(1).forEach((r,i)=>{if(!r[0]||/^profile$/i.test(r[5]||""))return;const isDate=/birthday|anniversary/i.test(r[5]||"");if(!(r[7]||(isDate?p.dates:p.fam)))return;
+  const o=nextOcc(r);if(!o)return;const yearly=/year/i.test(r[4]||"");if(!yearly&&o.d<today())return;
+  T.push({k:"fam",row:i+2,col:"I",ix:8,cur:r[8]||"",date:o.d,key:yearly?"Y"+ymd(o.d).slice(5):ymd(o.d),yearly,title:r[1]&&isDate?r[0]+"\u2019s "+String(r[1]).toLowerCase():r[0]+(r[1]?": "+r[1]:"")})});
+ return T}
+async function syncCal(){if(!calOn()||!SHEET||CALBUSY)return;CALBUSY=true;
+ try{const T=calTargets(),want=new Set(T.map(t=>t.k+t.row));
+  for(const t of T){const [id,key]=String(t.cur).split("|");if(id&&key===t.key)continue;
+   if(id)try{await call(GC,"delete_event",{eventId:id})}catch(e){}
+   const ev=await call(GC,"insert_event",{summary:t.title,date:ymd(t.date),yearly:t.yearly,description:"A reminder from Life Admin, 14 days ahead. https://djayres.github.io/life-admin-app/"});
+   if(!ev||!ev.id)continue;const v=ev.id+"|"+t.key;await put(q(TABS[t.k])+"!"+t.col+t.row,[[v]]);const R=D[t.k][t.row-1];while(R.length<=t.ix)R.push("");R[t.ix]=v}
+  for(const [k,col,ix] of [["ren","O",14],["fam","I",8]])for(let i=1;i<D[k].length;i++){const R=D[k][i];if(!R||!R[ix]||want.has(k+(i+1)))continue;
+   try{await call(GC,"delete_event",{eventId:String(R[ix]).split("|")[0]})}catch(e){}await put(q(TABS[k])+"!"+col+(i+1),[[""]]);R[ix]=""}
+ }catch(e){}finally{CALBUSY=false}}
+function calSoon(){clearTimeout(CALT);CALT=setTimeout(syncCal,1500)}
+window.LA_calSync=calSoon;
 
 /* ---------- actions ---------- */
 
@@ -745,8 +768,9 @@ async function saveDate(row,btn){const g=id=>String($(id+row)?.value||"").trim()
  const old=D.fam[row-1]||[];const k=DKIND(wh||old[5]||"");const nr=[nm,wh,ds,old[3]||"",k==="Event"?(old[4]||""):"Yearly",wh?k:(old[5]||k),no];
  btn.disabled=true;try{await put(q(TABS.fam)+"!A"+row+":G"+row,[nr]);nr[7]=old[7]||"";D.fam[row-1]=nr;DEDIT.delete(row);render()}catch(e){btn.disabled=false;say(errText(e,GS))}}
 async function remDate(row,btn){const r=D.fam[row-1];if(!r)return;const v=r[7]?"":"14 days before";btn.disabled=true;
- try{await put(q(TABS.fam)+"!H"+row,[[v]]);while(r.length<8)r.push("");r[7]=v;await log(v?"Reminder set":"Reminder removed",r[0]+(r[1]?" "+r[1]:"")+(v?": email 14 days before":""));renderDates()}catch(e){btn.disabled=false;const m=$("dm"+row);if(m)m.textContent=errText(e,GS)}}
-async function delDate(row,btn){if(btn.dataset.sure!=="1"){btn.dataset.sure="1";btn.textContent="Tap again to delete";return}btn.disabled=true;DEDIT.delete(row);try{await put(q(TABS.fam)+"!A"+row+":H"+row,[["","","","","","","",""]]);D.fam[row-1]=["","","","","","","",""];render()}catch(e){btn.disabled=false;flash(errText(e,GS))}}
+ try{await put(q(TABS.fam)+"!H"+row,[[v]]);while(r.length<8)r.push("");r[7]=v;await log(v?"Reminder set":"Reminder removed",r[0]+(r[1]?" "+r[1]:"")+(v?": email 14 days before":""));renderDates();calSoon();
+ if(v&&window.LA_calConnect&&!window.LA_NOCAL&&!calOn()){const m=$("dm"+row);if(m)m.innerHTML='To email you 2 weeks before, Life Admin adds it to your Google Calendar and Google sends the email. Google will ask you once. <button class="b p sm calgo" data-calgo="1">Continue</button>'}}catch(e){btn.disabled=false;const m=$("dm"+row);if(m)m.textContent=errText(e,GS)}}
+async function delDate(row,btn){if(btn.dataset.sure!=="1"){btn.dataset.sure="1";btn.textContent="Tap again to delete";return}btn.disabled=true;DEDIT.delete(row);try{const cid=String((D.fam[row-1]||[])[8]||"").split("|")[0];if(cid)try{await call(GC,"delete_event",{eventId:cid})}catch(e){}await put(q(TABS.fam)+"!A"+row+":I"+row,[["","","","","","","","",""]]);D.fam[row-1]=["","","","","","","","",""];render()}catch(e){btn.disabled=false;flash(errText(e,GS))}}
 document.addEventListener("input",ev=>{if(ev.target&&ev.target.id==="dateIn"){$("dateMsg").textContent="";renderDates()}});
 document.addEventListener("keydown",ev=>{if(ev.target&&ev.target.id==="dateIn"&&ev.key==="Enter"){ev.preventDefault();addDate($("dateGo"))}});
 async function decide(row,dec,btn){
@@ -784,6 +808,7 @@ document.addEventListener("click",ev=>{const t=ev.target.closest("button");if(!t
  if(t.dataset.dcancel){DEDIT.delete(+t.dataset.dcancel);renderDates();return}
  if(t.dataset.dsave)return saveDate(+t.dataset.dsave,t);
  if(t.dataset.drem)return remDate(+t.dataset.drem,t);
+ if(t.dataset.calgo)return window.LA_calConnect&&LA_calConnect();
  if(t.dataset.redo)return reopen(+t.dataset.redo,t);
  if(t.id==="go")return setup(t)});
 $("pdf").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";if(f)readStatement(f)});
@@ -914,6 +939,7 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
     '<label class="srow"><span>Next up reminders<small>Renewals, bills and MOTs</small></span><input type="checkbox" class="tgl" id="sRem"'+(r.on?" checked":"")+'></label>'+
     '<label class="srow"><span>Dates reminders<small>Birthdays and anniversaries</small></span><input type="checkbox" class="tgl" id="sRemD"'+(r.dates?" checked":"")+'></label>'+
     '<label class="srow"><span>Family reminders<small>Term dates and notes on your family pages</small></span><input type="checkbox" class="tgl" id="sRemF"'+(r.fam?" checked":"")+'></label>'+
+    (window.LA_NOCAL?'':window.LA_calConnect&&!(window.LA_calReady&&LA_calReady())?'<button type="button" class="srow" id="sCal"><span>Turn on email reminders<small>Google Calendar sends the emails. Google asks once.</small></span><span class="chev">›</span></button>':(window.LA_calReady&&LA_calReady()?'<div class="srow" style="cursor:default"><span>Google Calendar connected<small>Reminders go into your calendar; Google emails you</small></span><span>✓</span></div>':''))+
    '</div><p id="sRemMsg" style="color:var(--muted);font-size:13px;margin:6px 4px 0"></p></div>'+
    '<div class="sgrp"><h3>Spread the word</h3><div class="slist">'+row("sShare","Tell your friends","Send Life Admin to someone drowning in bills")+'</div></div>'+
    '<div class="sgrp"><h3>Help us improve</h3><div class="slist">'+(REVIEW_URL?row("sReview","Leave a review",""):"")+row("sIdea","Suggest an improvement","Tell us what would make it better")+'</div></div>'+
@@ -922,8 +948,9 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
    '<p class="ver">TLA (training copy of Life Admin '+VERSION+')</p>');
   if($("sOut"))$("sOut").onclick=()=>window.LA_signOut();
   const tg=$("sRem"),td=$("sRemD"),tf=$("sRemF"),msg=$("sRemMsg");
-  const save=async()=>{const v=await remSet(tg.checked,14,td.checked,tf.checked);const k=[v.on&&"Next up",v.dates&&"Dates",v.fam&&"Family"].filter(Boolean);msg.textContent=k.length?"Saved. We'll email you 14 days before: "+k.join(", ")+".":"All reminders are off."};
+  const save=async()=>{const v=await remSet(tg.checked,14,td.checked,tf.checked);const k=[v.on&&"Next up",v.dates&&"Dates",v.fam&&"Family"].filter(Boolean);msg.textContent=k.length?"Saved. We'll email you 14 days before: "+k.join(", ")+".":"All reminders are off.";window.LA_calSync&&LA_calSync()};
   tg.onchange=save;td.onchange=save;tf.onchange=save;
+  if($("sCal"))$("sCal").onclick=()=>window.LA_calConnect();
   $("sShare").onclick=share;$("sIdea").onclick=suggest;if($("sReview"))$("sReview").onclick=review;
   $("sTerms").onclick=()=>page("Terms and conditions",TERMS,openSet);
   $("sPriv").onclick=()=>page("Privacy policy",PRIVACY,openSet);

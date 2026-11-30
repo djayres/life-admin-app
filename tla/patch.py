@@ -8,8 +8,8 @@ def rep(old,new,count=1):
     s=s.replace(old,new);n+=1
 
 rep('<title>Life Admin</title>','<title>TLA: Training Life Admin</title>')
-rep('const GM="Gmail", GD="Google Drive", GS="Google Sheets", TITLE="Life Admin Tracker";',
-    'const GM="Gmail", GD="Google Drive", GS="Google Sheets", TITLE="TLA Demo Tracker";\n/* TLA: training/demo clone. Reads demo emails from Drive folder "TLA Demo Emails", never Gmail, and uses its own TLA Demo Tracker sheet. */')
+rep('const GM="Gmail", GD="Google Drive", GS="Google Sheets", GC="Google Calendar", TITLE="Life Admin Tracker";',
+    'const GM="Gmail", GD="Google Drive", GS="Google Sheets", GC="Google Calendar", TITLE="TLA Demo Tracker";\n/* TLA: training/demo clone. Reads demo emails from Drive folder "TLA Demo Emails", never Gmail, and uses its own TLA Demo Tracker sheet. */')
 # header badge
 rep('<h1>Life admin</h1></div>','<h1>Life admin <span class="tlab">TLA</span></h1></div>')
 rep('</style>\n</head>','.tlab{display:inline-block;vertical-align:middle;margin-left:6px;padding:3px 8px 2px;border-radius:999px;background:#0f3d24;color:#fff;font:800 11px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.06em}\n.tlanote{font-size:13px!important;color:var(--muted);margin:6px 0 0}\n</style>\n</head>')
@@ -76,5 +76,7 @@ rep("<p class=\"ver\">Life Admin '+VERSION+'</p>","<p class=\"ver\">TLA (trainin
 
 rep('Tap “Sweep my emails now” to fill it from your ema','Tap “Sweep the demo emails” to fill it from the demo ema')
 rep('It\'s been a week since your last email sweep. Tap “Sweep my emails now” to check for anything ne','It\'s been a week since the last demo sweep. Tap “Sweep the demo emails” to check for anything ne')
+# TLA demo data never goes into a real Google Calendar
+rep('function calOn(){return !!(window.LA_calReady&&LA_calReady())}','window.LA_NOCAL=1;function calOn(){return false}')
 open('/home/claude/tla/app/index.html','w',encoding='utf-8').write(s)
 print("edits",n)

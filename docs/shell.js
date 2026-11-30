@@ -6,6 +6,7 @@
   var DARREN = "https://claude.ai/artifact/37YJK3ing21Rw7bVb3PY54";
   var SHARED = "https://claude.ai/artifact/CzS2amz5zPkn7o5wCZkEPY";
   var HERE = location.origin + location.pathname;
+  var CAL = "https://www.googleapis.com/auth/calendar.events";
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
 
   // 1. Coming back from Google with a token in the URL
@@ -13,6 +14,7 @@
   if (hp.get("access_token")) {
     ls("la_tok", hp.get("access_token"));
     ls("la_exp", String(Date.now() + (Number(hp.get("expires_in")) || 3600) * 1000 - 60000));
+    if ((hp.get("scope") || "").indexOf("calendar.events") >= 0) ls("la_cal", "1");
     var back = hp.get("state") || "";
     history.replaceState(null, "", HERE + (back && back.charAt(0) === "#" ? back : ""));
   } else if (hp.get("error")) {
@@ -21,12 +23,12 @@
   }
 
   function token(){var t=ls("la_tok"),e=Number(ls("la_exp")||0);return t&&e>Date.now()?t:null}
-  function signIn(silent){
-    var p = new URLSearchParams({client_id:CLIENT_ID, redirect_uri:HERE, response_type:"token", scope:SCOPES,
+  function signIn(silent, addCal){
+    var p = new URLSearchParams({client_id:CLIENT_ID, redirect_uri:HERE, response_type:"token", scope:SCOPES + ((addCal || ls("la_cal") === "1") ? " " + CAL : ""),
       include_granted_scopes:"true", state:location.hash||""});
     var em = ls("la_email");
     if (silent) { p.set("prompt","none"); if (em) p.set("login_hint", em); }
-    else p.set("prompt", em ? "consent" : "select_account consent");
+    else { p.set("prompt", em ? "consent" : "select_account consent"); if (em) p.set("login_hint", em); }
     location.href = "https://accounts.google.com/o/oauth2/v2/auth?" + p.toString();
   }
   window.LA_showError = function(msg, withSignIn){
@@ -40,6 +42,9 @@
   };
   window.addEventListener("error",function(e){window.LA_showError&&LA_showError("Something went wrong: "+(e.message||"unknown")+" \u2014 please screenshot this for Darren.")});
   window.addEventListener("unhandledrejection",function(e){var r=e.reason||{};if(r.code==="needs_reauth")return;window.LA_showError&&LA_showError("Couldn\u2019t load: "+(r.message||r.code||String(r)).slice(0,160))});
+  /* Google Calendar: asked for only the first time someone turns on a reminder */
+  window.LA_calReady = function(){ return ls("la_cal") === "1"; };
+  window.LA_calConnect = function(){ ls("la_cal_asked", "1"); signIn(false, true); };
   window.LA_signOut = function(){ls("la_tok",null);ls("la_exp",null);ls("la_email",null);location.href=HERE};
 
   // 2. No valid token: try a silent refresh once (no tap needed), otherwise show the sign-in screen
@@ -84,7 +89,21 @@
   function driveQ(q){return String(q||"").replace(/\btitle\b/g,"name").replace(/owner\s*=\s*'me'/g,"'me' in owners")}
   function b64ToBlob(b64,type){var bin=atob(b64),a=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:type})}
 
+  var CA = "https://www.googleapis.com/calendar/v3/calendars/primary/events";
+  function capi(url, opt){ opt = opt || {}; opt.headers = Object.assign({Authorization:"Bearer " + token()}, opt.headers || {});
+    return fetch(url, opt).then(function(r){ return r.text().then(function(t){ var j; try { j = t ? JSON.parse(t) : {}; } catch(e) { j = {}; }
+      if (r.status === 401 || r.status === 403) { if (r.status === 403 && /insufficient|scope/i.test((j.error && j.error.message) || "")) ls("la_cal", null); }
+      if (!r.ok && !(opt.method === "DELETE" && (r.status === 404 || r.status === 410))) throw {code:"tool_error", server:"Google Calendar", message:(j.error && j.error.message) || ("HTTP " + r.status)};
+      return j; }); }); }
+  function nextDay(d){ var x = new Date(d + "T12:00:00"); x.setDate(x.getDate() + 1); return x.toISOString().slice(0, 10); }
   var tools = {
+    "Google Calendar": {
+      insert_event: function(i){ var ev = {summary:i.summary, description:i.description || "", start:{date:i.date}, end:{date:nextDay(i.date)}, transparency:"transparent",
+          reminders:{useDefault:false, overrides:[{method:"email", minutes:20160}, {method:"popup", minutes:20160}]}};
+        if (i.yearly) ev.recurrence = ["RRULE:FREQ=YEARLY"];
+        return capi(CA, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(ev)}).then(function(j){ return {id:j.id, link:j.htmlLink}; }); },
+      delete_event: function(i){ return capi(CA + "/" + encodeURIComponent(i.eventId), {method:"DELETE"}).then(function(){ return {ok:true}; }); }
+    },
     "Google Sheets": {
       get_values: function(i){return api(SH+i.spreadsheetId+"/values/"+enc(i.range)+"?valueRenderOption=FORMATTED_VALUE")},
       update_values: function(i){return api(SH+i.spreadsheetId+"/values/"+enc(i.range)+"?valueInputOption=USER_ENTERED",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({values:i.values})})},
