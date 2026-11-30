@@ -2,6 +2,9 @@
 
 Updated 30 Nov 2026. Backup point: `version-6/`.
 
+## To discuss (1 Dec)
+- New tabs for the Life Admin automation project: a Family tab, a Clubs tab, and a Holidays tab (or call it Travel)
+
 ## Next up (in order)
 1. **Privacy policy and "Keep your AI private" page.** Every app store needs its web address, and so do Google's verification and Jo's GDPR question.
 2. **Google sign-in verification, with narrower permissions.** Removes the "unverified app" warning. Include the Calendar permission (`calendar.events`).
