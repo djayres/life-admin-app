@@ -44,10 +44,11 @@ rep('''  const seen=new Set(),lines=[];
   const lines=await demoLines();''')
 rep('await addFindings(found,"Gmail");\n  await setStatus("Emails","Gmail searched ("+lines.length+" emails); "',
     'await addFindings(found,"Demo emails");\n  await setStatus("Emails","Demo emails read ("+lines.length+" emails); "')
-rep('''  let stmt="";try{const sp=await call(GM,"search_threads",{query:"from:me has:attachment filename:pdf statement newer_than:10d",pageSize:5,view:"THREAD_VIEW_SUMMARY"});
-   const subj=(sp?.threads||sp?.content?.threads||[]).map(t=>t.messages?.[0]?.subject||"").filter(Boolean);
-   if(subj.length)stmt=" I can see "+(subj.length>1?subj.length+" statements":"a statement")+" you emailed yourself ("+subj[0].slice(0,40)+"…): tap the statement drop box and pick it to read it now, or Monday's check will read it.";}catch{}''',
-'''  const stmt=" Next: tap \\u201cUse the demo statement\\u201d to read the sample bank statement.";''')
+rep('''  let stmt="";
+  busy("");flash((n?''',
+'''  const stmt=" Next: tap \\u201cUse the demo statement\\u201d to read the sample bank statement.";
+  busy("");flash((n?''')
+rep('async function readEmailedStatements(){','async function readEmailedStatements(){return 0;')
 rep('catch(e){busy("");flash(e?.code?errText(e,GM):"The sweep didn\'t finish: "','catch(e){busy("");flash(e?.code?errText(e,GD):"The sweep didn\'t finish: "')
 # price check
 rep('''  const p=await call(GM,"search_threads",{query:`(${terms}) (renewal OR renew OR quote OR premium OR price OR "your new") newer_than:4m -category:promotions`,pageSize:15,view:"THREAD_VIEW_SUMMARY"});

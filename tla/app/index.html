@@ -274,7 +274,7 @@ a.b.cmp{background:#0f6e56!important;border-color:#0f6e56!important;color:#fff!i
     <div class="card sweep"><h3>This week's sweep</h3><div id="sweep"></div>
       <div class="row"><button class="b p" id="sweepBtn">Sweep the demo emails</button><button class="b" id="demoStmt" type="button">Use the demo statement</button></div>
       <p class="tlanote">Training copy: demo emails come from Drive's TLA Demo folder, and the demo statement is a sample Harbour Bank PDF (also in TLA Demo Statements). Nothing here touches your real Life Admin.</p>
-      <label class="dropz" id="dropz"><input type="file" id="pdf" accept="application/pdf"><span class="dz-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M12 11v6"/><path d="M9.5 13.5 12 11l2.5 2.5"/></svg></span><em class="dz-t1">Drop in your bank statement</em><span class="dz-t2">Slide a PDF here, or tap to choose one</span><span class="dz-t3">We find your bills, subscriptions and renewals from it. Any UK bank, no bank login needed.</span><span class="dz-bt">Choose a PDF</span></label>
+      <label class="dropz" id="dropz"><input type="file" id="pdf" accept="application/pdf"><span class="dz-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M12 11v6"/><path d="M9.5 13.5 12 11l2.5 2.5"/></svg></span><em class="dz-t1">Drop in your bank statement</em><span class="dz-t2">Slide a PDF here, or tap to choose one</span><span class="dz-t3">We find your bills, subscriptions and renewals from it. Any UK bank, no bank login needed. Or just email it to yourself: we read it on your next sweep.</span><span class="dz-bt">Choose a PDF</span></label>
       <details class="dz-help"><summary>How do I get my statement?</summary><p>In your banking app, open your current account and look for <b>Statements</b> (often under <b>⋯</b> or <b>More</b>). Pick the last 3 months, then <b>Download</b> or <b>Share as PDF</b>.</p><ul><li><b>Monzo:</b> account, then ⋯, then Statements</li><li><b>Starling:</b> account, then Statements</li><li><b>Barclays:</b> account, then Statements and documents</li><li><b>HSBC:</b> account, then Statements</li><li><b>Lloyds / Halifax:</b> account, then More, then Statements</li><li><b>Nationwide:</b> account, then Statements</li><li><b>Santander:</b> Statements and documents</li></ul><p>Menus move around between app updates. If you can't see it, search your banking app for "statement".</p></details>
       <p class="dz-priv">🔒 Stays on your phone and in your own Google Drive.</p>
       <p class="busy" id="busy"></p>
@@ -409,6 +409,7 @@ ${lines.join("\n").slice(0,60000)}`;
   await log("Email sweep",lines.length+" emails read; "+n+" new to check");
   const stmt=" Next: tap \u201cUse the demo statement\u201d to read the sample bank statement.";
   busy("");flash((n?n+" new thing"+(n>1?"s":"")+" to check. Swipe to To check.":"Emails checked: nothing new.")+stmt);render();
+  await readEmailedStatements();
  }catch(e){busy("");flash(e?.code?errText(e,GD):"The sweep didn't finish: "+(e?.message||e))}
  finally{$("sweepBtn").disabled=false}}
 
@@ -419,6 +420,33 @@ async function pdfText(file){
  for(let i=1;i<=doc.numPages&&out.length<90000;i++){const pg=await doc.getPage(i);const tc=await pg.getTextContent();
   let lastY=null;for(const it of tc.items){const y=Math.round(it.transform[5]);out+=(lastY!==null&&y!==lastY?"\n":" ")+it.str;lastY=y}out+="\n"}
  return out}
+// Statements you emailed to yourself: find the PDF, open it and read it like a dropped-in one.
+function stmtSeen(){try{return JSON.parse(localStorage.getItem("la_stmt_seen")||"[]")}catch{return[]}}
+function stmtMark(id){try{const a=stmtSeen();a.push(id);localStorage.setItem("la_stmt_seen",JSON.stringify(a.slice(-200)))}catch{}}
+function findPdfBytes(o,d=0){if(!o||d>6)return null;if(typeof o==="string")return null;
+ if(Array.isArray(o)){for(const x of o){const r=findPdfBytes(x,d+1);if(r)return r}return null}
+ for(const k of ["blob","base64","data","bytes"]){const v=o[k];if(typeof v==="string"&&v.length>800&&/^[A-Za-z0-9+/=\s]+$/.test(v.slice(0,200)))return{b64:v}}
+ for(const k of ["url","uri","href"]){const v=o[k];if(typeof v==="string"&&(v.startsWith("https://")||v.startsWith("/_blob/")))return{url:v}}
+ for(const k in o){const r=findPdfBytes(o[k],d+1);if(r)return r}return null}
+async function gmailPdf(messageId,filename){
+ const r=await mcp.callTool(GM,"download_gmail_attachment",{messageId,filename,mimeType:"application/pdf"});
+ const f=findPdfBytes(r);if(!f)throw new Error("couldn't open the attachment");
+ let bytes;if(f.b64){const bin=atob(f.b64.replace(/\s/g,""));bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i)}
+ else{bytes=new Uint8Array(await (await fetch(f.url)).arrayBuffer())}
+ return new File([bytes],filename||"statement.pdf",{type:"application/pdf"})}
+async function readEmailedStatements(){return 0;
+ if(!sample)return 0;let done=0;
+ try{const sp=await call(GM,"search_threads",{query:"from:me has:attachment filename:pdf statement newer_than:45d",pageSize:5,view:"THREAD_VIEW_IDS_ONLY"});
+  const seen=stmtSeen();
+  for(const t of (sp?.threads||sp?.content?.threads||[])){if(done>=2)break;
+   const th=await call(GM,"get_thread",{threadId:t.id,messageFormat:"PLAIN_TEXT"});
+   for(const m of (th?.messages||[])){if(done>=2||seen.includes(m.id))continue;
+    const att=(m.attachments||[]).find(a=>/pdf/i.test(a.mimeType||a.filename||""));if(!att)continue;
+    busy("Opening the statement you emailed yourself…");
+    try{const file=await gmailPdf(m.id,att.filename||att.name);stmtMark(m.id);done++;await readStatement(file)}
+    catch(e){stmtMark(m.id);flash("I found a statement you emailed yourself but couldn\u2019t open it. Drop it in the box instead.")}}}
+ }catch(e){}
+ busy("");return done}
 async function readStatement(file){
  if(!sample){if(window.LA_openClaude)return LA_openClaude("Reading statements");flash("Reading statements needs Claude's help, which this view doesn't have.");return}
  try{busy("Reading "+file.name+"…");const text=await pdfText(file);
