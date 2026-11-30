@@ -729,10 +729,7 @@ function renderDates(){const el=$("dlist");if(!el)return;const qv=String($("date
   const age=o.age&&/birthday/i.test(r[5]||"")&&o.born>1900?` (${o.age})`:"";
   if(DEDIT.has(x.row))return`<div class="fi dt ed"><div class="dform"><input id="dn${x.row}" value="${esc(r[0])}" aria-label="Name" placeholder="Name"><input id="dw${x.row}" value="${esc(r[1])}" aria-label="What" placeholder="Birthday, anniversary…"><input id="dd${x.row}" value="${esc(r[2])}" aria-label="Date" placeholder="12 Feb 1960"><input id="dno${x.row}" value="${esc(r[6])}" aria-label="Notes" placeholder="Notes (optional)">
    <div class="row"><button class="b p sm" data-dsave="${x.row}">Save</button><button class="b sm" data-dcancel="${x.row}">Cancel</button><button class="b sm del" data-ddel="${x.row}">Delete</button></div><p class="nt" id="dm${x.row}"></p></div></div>`;
-  const ttl=r[1]?(/birthday|anniversary/i.test(r[1])?r[0]+"’s "+String(r[1]).toLowerCase():r[0]+" · "+r[1]):r[0];
-  const sub=[o.age&&/birthday/i.test(r[5]||"")&&o.born>1900?"Turns "+o.age:o.age&&/anniversary/i.test(r[5]||"")&&o.born>1900?o.age+" years":"",r[6]||""].filter(Boolean).join(" · ");
-  const tag=n===0?"Today":n===1?"Tomorrow":n+" days";
-  return`<div class="item ok dti"><div class="date"><b>${o.d.getDate()}</b><i>${MON[o.d.getMonth()]} ${String(o.d.getFullYear()).slice(2)}</i></div><div class="what"><b>${esc(ttl)}</b>${sub?`<span>${esc(sub)}</span>`:""}<button class="b sm ed1" data-dedit="${x.row}" aria-label="Edit ${esc(r[0])}">Edit</button></div><span class="tag">${tag}</span></div>`}).join("")
+  return`<div class="fi dt ${n<=14?"near":""}"><div><b>${esc(r[0])}${r[1]?" · "+esc(r[1]):""}${age}</b><span>${fmtD(o.d)} · ${inDays(o.d)}</span>${r[6]?`<small>${esc(r[6])}</small>`:""}</div><button class="b sm dx" data-dedit="${x.row}" aria-label="Edit ${esc(r[0])}">Edit</button></div>`}).join("")
   ||`<div class="empty">${parseDate(qv)?"Tap Add to save it.":qq&&all.length?"No dates match “"+esc(qq)+"”. Add it with a date, e.g. "+esc(qq)+" 12 Feb.":"No dates yet. Add birthdays and anniversaries above, or run an email sweep to find them."}</div>`}
 async function addDate(btn){const inp=$("dateIn"),t=String(inp.value||"").trim(),say=x=>{$("dateMsg").textContent=x};
  if(!t){say("Type a name and a date, e.g. Mum's birthday 12 Feb.");return}
