@@ -3,8 +3,7 @@
 Updated 30 Nov 2026. Backup point: `version-7/` (v1.7). Every hard save bumps the Settings version number by one (v1.8 next).
 
 ## First job, Tue 1 Dec
-- Clickbait: attention-grabbing hooks for Life Admin ads and posts (no affiliate links in ads)
-- Then: **"5 steps and you're away" walkthrough** after Let's get started: sign in, add a bank statement PDF, review To check, turn on reminders, quick tour of each tab (TLA too)
+- **"5 steps and you're away" walkthrough** after Let's get started: sign in, add a bank statement PDF, review To check, turn on reminders, quick tour of each tab (TLA too)
 
 ## To discuss (1 Dec)
 - **Voice reminders (important):** hold down a mic button anywhere in the app and say e.g. "remind me to book an MOT for my wife's car"; it becomes a reminder/to-do (who, what, when), filed in the right place. Build in TLA too.
@@ -16,6 +15,7 @@ Updated 30 Nov 2026. Backup point: `version-7/` (v1.7). Every hard save bumps th
 3. **Microsoft Store (Windows).** Free individual developer account (ID and selfie check). Package the existing app with PWABuilder ("Package For Stores"). Our first live store launch.
 4. **Google Play (Android).** One-off $25 developer fee. Same PWABuilder route (Android package).
 5. **App Store (iPhone): version 2.** $99 a year. Proper iPhone app (see `PLAN-v2-iPhone.md`): Siri, phone notifications for reminders, iCloud Mail.
+6. **Clickbait:** attention-grabbing hooks for Life Admin ads and posts (no affiliate links in ads).
 
 Store listings for each: screenshots, short description, icon.
 
