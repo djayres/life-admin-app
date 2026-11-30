@@ -247,6 +247,10 @@ h2{font-weight:700}.hero b{font-weight:700;letter-spacing:-.02em}
 .adpg{text-align:center}.adpg .adlead{font-size:22px;font-weight:700;margin:4px 0 14px}.adpg .adlead i{font-family:Lora,Georgia,serif;font-weight:500;color:#ec4899}.advid{display:block;width:100%;max-width:360px;margin:0 auto 14px;aspect-ratio:9/16;border-radius:22px;background:#ffb347;box-shadow:0 14px 34px rgba(0,0,0,.18)}.adpg .note{max-width:360px;margin:0 auto 14px}.adpg .adshare{background:linear-gradient(135deg,#ff4d8d,#ec4899);color:#fff;border-color:transparent;font-weight:800}
 a.b.cmp{background:#0f6e56!important;border-color:#0f6e56!important;color:#fff!important;font-weight:800;box-shadow:0 6px 14px rgba(15,110,86,.3)}
 .hsky{position:absolute;z-index:-1;left:0;top:0;width:100%;height:760px;pointer-events:none;background:linear-gradient(180deg,#ffb066 0%,#ffc07f 40%,#ffcf98 75%,#ffdcb4 100%);-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}#stamp{display:none!important}.hs-fx{position:absolute;left:0;width:100%;overflow:hidden;-webkit-mask-image:linear-gradient(#000 calc(100% - 36px),transparent);mask-image:linear-gradient(#000 calc(100% - 36px),transparent)}.hs-cloud{position:absolute;left:0;fill:#fff;filter:drop-shadow(0 6px 14px rgba(200,110,90,.12));animation:hs-drift linear infinite}@keyframes hs-drift{from{transform:translateX(-160px)}to{transform:translateX(calc(100vw + 40px))}}.hs-leaf{position:absolute;top:-30px;opacity:0;animation:hs-fall linear infinite}@keyframes hs-fall{0%{transform:translate(0,0) rotate(-10deg);opacity:0}10%{opacity:.45}35%{transform:translate(24px,170px) rotate(25deg)}65%{transform:translate(-14px,340px) rotate(-15deg)}90%{opacity:.45}100%{transform:translate(10px,470px) rotate(20deg);opacity:0}}.hs-fx:not(.pp) .hs-xl{display:none}.hs-star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.3;animation:hs-tw 5s ease-in-out infinite}@keyframes hs-tw{0%,100%{opacity:.25}50%{opacity:.8}}@media (prefers-reduced-motion:reduce){.hs-cloud,.hs-leaf,.hs-star{animation:none}.hs-leaf{display:none}}.sky .cl{z-index:1;opacity:.5}.sky .cl2{opacity:.35}.sky .lf{z-index:2}.sky .cl1{top:46px!important}.sky .cl2{top:8px!important}.sky .sunm{left:80%!important;top:-94px!important;width:76px!important;height:76px!important}.sky .cl1{width:104px!important}.sky .cl2{width:83px!important}
+.dh{margin:4px 0 10px;line-height:1.05}.dh em{display:block;font-family:Lora,Georgia,serif;font-style:italic;font-weight:500;letter-spacing:0;font-size:34px;color:var(--deep)}.dh span{display:block;font-family:Inter,sans-serif;font-weight:700;font-size:26px;letter-spacing:-.02em;color:#fff;text-shadow:0 2px 0 rgba(15,61,36,.12)}
+.fi.dt{position:relative;padding-right:46px}.fi.dt .dx{position:absolute;right:8px;top:50%;transform:translateY(-50%);min-height:34px;min-width:34px;padding:0;opacity:.55}
+.fi.dt.ed{display:block;padding-right:0}.dform{display:grid;gap:8px;padding:6px 0}.dform input{min-height:44px;border-radius:12px;border:1px solid var(--line);padding:0 12px;font:inherit;background:#fff}.dform .row{display:flex;gap:8px;flex-wrap:wrap}.dform .del{color:#b42318;margin-left:auto}
+.done{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.done .redo{margin-left:auto;min-height:32px}
 .tlab{display:inline-block;vertical-align:middle;margin-left:6px;padding:3px 8px 2px;border-radius:999px;background:#0f3d24;color:#fff;font:800 11px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.06em}
 .tlanote{font-size:13px!important;color:var(--muted);margin:6px 0 0}
 </style>
@@ -275,6 +279,7 @@ document.addEventListener("scroll",function(){clearTimeout(window.__hsT);window.
     <button role="tab" aria-selected="false" data-i="1">Costs</button>
     <button role="tab" aria-selected="false" data-i="2">To check<span class="pip" id="pip" hidden></span></button>
     <button role="tab" aria-selected="false" data-i="3">Docs</button>
+    <button role="tab" aria-selected="false" data-i="4">Dates</button>
   </nav>
 </header>
 
@@ -330,6 +335,13 @@ document.addEventListener("scroll",function(){clearTimeout(window.__hsT);window.
     <div id="vault"></div>
     <div class="famcard"><img class="fpic" src="family2.webp" alt=""><h3>Your family's corner</h3><p>Notes, term dates, birthdays and presents for everyone at home.</p><button class="b p" type="button" id="famGo">Open the family pages</button></div>
     <div class="card tell"><h2>Tell your friends</h2><p>Know someone drowning in renewals and bills? Send them Life Admin.</p><button type="button" id="tellBtn">Share Life Admin</button></div>
+  </div></section>
+  <section class="page"><div class="inner">
+    <h2 class="dh"><em>Your</em><span>dates</span></h2>
+    <p class="note" style="margin-top:0">Birthdays, anniversaries and the dates that matter. Your email sweep finds new ones and sends them to To check first.</p>
+    <div class="addbar"><input id="dateIn" placeholder="Search or add, e.g. Mum's birthday 12 Feb" aria-label="Search or add an important date"><button class="b p" id="dateGo">Add</button></div>
+    <p class="nt" id="dateMsg"></p>
+    <div id="dlist"></div>
   </div></section>
 </div>
 
@@ -401,10 +413,10 @@ async function createSheet(){
 }
 
 /* ---------- AI helpers ---------- */
-const KNOWN=()=>[...D.ren.slice(1).map(r=>r[0]+" / "+r[2]),...D.bills.slice(1).map(r=>r[0]+" / "+r[1]),...D.rev.slice(1).map(r=>r[1])].filter(s=>s&&s.trim()!=="/").join("; ")||"nothing yet";
+const KNOWN=()=>[...D.ren.slice(1).map(r=>r[0]+" / "+r[2]),...D.bills.slice(1).map(r=>r[0]+" / "+r[1]),...D.rev.slice(1).map(r=>r[1]),...D.fam.slice(1).filter(r=>r[0]&&!/^profile$/i.test(r[5]||"")).map(r=>r[0]+" "+r[1])].filter(s=>s&&s.trim()!=="/").join("; ")||"nothing yet";
 function cleanItems(v){const a=Array.isArray(v)?v:(v?.items||[]);return a.filter(x=>x&&x.payee).slice(0,25)}
 async function addFindings(items,source){
- const rows=items.map(x=>[uk(new Date()),String(x.payee).slice(0,80),x.amount?Number(x.amount)||"":"",String(x.how_often||"").slice(0,60),String(x.last_seen||"").slice(0,20),String(x.question||"").slice(0,240),"","",x.kind==="renewal"?"renewal":"bill",String(x.due_date||"").slice(0,20),String(x.provider||"").slice(0,80)]);
+ const rows=items.map(x=>[uk(new Date()),String(x.payee).slice(0,80),x.amount?Number(x.amount)||"":"",String(x.how_often||"").slice(0,60),String(x.last_seen||"").slice(0,20),String(x.question||"").slice(0,240),"","",x.kind==="renewal"?"renewal":x.kind==="date"?"date":"bill",String(x.due_date||"").slice(0,20),String(x.provider||"").slice(0,80)]);
  if(rows.length)await append("rev",rows);return rows.length}
 
 let DEMO=null;
@@ -424,12 +436,13 @@ async function sweepEmails(){
  if(!sample){if(window.LA_openClaude)return LA_openClaude("Email sweeps");flash("Sweeping needs Claude's help, which this view doesn't have. Open the page on claude.ai.");return}
  $("sweepBtn").disabled=true;
  try{
-  const queries=["MOT (due OR reminder OR expires)","insurance (renewal OR \"renewal date\" OR \"policy schedule\" OR \"auto renew\")","(energy OR electricity OR gas) (tariff OR \"fixed until\" OR \"end date\" OR switch)","(broadband OR mobile OR SIM OR \"TV licence\") (contract OR bill OR renewal)","(\"direct debit\" OR subscription OR membership) (confirmation OR renewal OR \"will renew\")","(\"vehicle tax\" OR DVLA OR \"council tax\" OR water) (bill OR \"direct debit\" OR renewal)","(HMRC OR \"self assessment\" OR \"payment on account\") (tax OR return OR reminder)"];
+  const queries=["MOT (due OR reminder OR expires)","insurance (renewal OR \"renewal date\" OR \"policy schedule\" OR \"auto renew\")","(energy OR electricity OR gas) (tariff OR \"fixed until\" OR \"end date\" OR switch)","(broadband OR mobile OR SIM OR \"TV licence\") (contract OR bill OR renewal)","(\"direct debit\" OR subscription OR membership) (confirmation OR renewal OR \"will renew\")","(\"vehicle tax\" OR DVLA OR \"council tax\" OR water) (bill OR \"direct debit\" OR renewal)","(HMRC OR \"self assessment\" OR \"payment on account\") (tax OR return OR reminder)","(birthday OR anniversary OR \"save the date\" OR \"you're invited\" OR \"party\") -category:social"];
   void queries;DEMO=null;busy("Reading the demo emails in TLA Demo Emails…");
   const lines=await demoLines();
   busy("Asking Claude what needs tracking ("+lines.length+" emails)…");
   const prompt=`You help a UK household track life admin. Below are email summaries (date | sender | subject | snippet). Find REAL recurring commitments for this person: MOT due dates, car/home/pet/travel insurance renewals, energy/broadband/mobile contracts and their end dates, subscriptions, memberships, vehicle tax, council tax, water, school fees, and HMRC Self Assessment deadlines (31 January return/payment, 31 July payment on account) if they do Self Assessment. Ignore marketing and comparison-site adverts (comparethemarket, confused.com, moneysupermarket, gocompare, newsletters) unless they state a concrete renewal date for THEIR policy. Merge duplicates; keep the latest date. Skip anything already tracked: ${KNOWN()}.
-Return ONLY a JSON array (max 20) of objects: {"payee": short name e.g. "Car insurance: Admiral", "provider": company, "kind": "renewal" (has a yearly/termly due date) or "bill" (monthly), "due_date": "dd/mm/yyyy" or "", "amount": number in pounds or null, "how_often": e.g. "Yearly", "last_seen": "dd/mm/yyyy" of the email, "question": one short plain sentence to the user, e.g. "Your Admiral car insurance renews on 03/02/2027 (£412). Track it?"}. Return [] if nothing.
+Also find IMPORTANT PERSONAL DATES of real people in their life (family and friends' birthdays, anniversaries, weddings, parties, school events) with a concrete date; ignore brand birthday offers and marketing. For these use kind "date", payee like "Sam's birthday" or "Ella's wedding", due_date the date, amount null, question like "Add Sam's birthday (14 March) to your important dates?".
+Return ONLY a JSON array (max 20) of objects: {"payee": short name e.g. "Car insurance: Admiral", "provider": company, "kind": "renewal" (has a yearly/termly due date) or "bill" (monthly) or "date" (personal important date), "due_date": "dd/mm/yyyy" or "", "amount": number in pounds or null, "how_often": e.g. "Yearly", "last_seen": "dd/mm/yyyy" of the email, "question": one short plain sentence to the user, e.g. "Your Admiral car insurance renews on 03/02/2027 (£412). Track it?"}. Return [] if nothing.
 
 EMAILS:
 ${lines.join("\n").slice(0,60000)}`;
@@ -595,7 +608,8 @@ function renderReview(){
   <p>${esc([r[3],r[4]&&"last "+r[4],r[9]&&"due "+r[9]].filter(Boolean).join(" · "))}<br>${esc(r[5])}</p><input id="n${x.row}" placeholder="Optional note" aria-label="Note for ${esc(r[1])}">
   <div class="row"><button class="b p" data-dec="Add" data-row="${x.row}">Add to my list</button><button class="b" data-dec="Leave off" data-row="${x.row}">Leave off</button></div></div>`}).join("")||`<div class="empty">✓ Nothing to check. You're up to date.</div>`;
  $("doneH").hidden=!done.length;
- $("answered").innerHTML=done.slice(-15).reverse().map(x=>`<div class="done">${esc(x.r[1])}: <b>${esc(x.r[6])}</b></div>`).join("")}
+ $("answered").innerHTML=done.slice(-15).reverse().map(x=>`<div class="done">${esc(x.r[1])}: <b>${esc(x.r[6])}</b>${/^leave off/i.test(x.r[6]||"")?`<button class="b sm redo" data-redo="${x.row}">Edit</button>`:/^add/i.test(x.r[6]||"")?`<small> · remove it from your list if it was a mistake</small>`:""}</div>`).join("")}
+async function reopen(row,btn){btn.disabled=true;try{await put(q(TABS.rev)+"!G"+row+":H"+row,[["",""]]);const r=D.rev[row-1];r[6]="";r[7]="";await log("Reopened "+r[1],"Back in To check");render();flash(r[1]+" is back in To check.")}catch(e){btn.disabled=false;flash(errText(e,GS))}}
 function renderExtras(){
  const rows=D.ren.slice(1).map((r,i)=>({r,row:i+2,c:classify(r)})).filter(x=>x.r[0]);
  const days=d=>d?Math.round((d-today())/864e5):null;
@@ -624,7 +638,7 @@ function itemLine(x,showWho){const o=x.o,r=x.r;const ongoing=o.end&&o.d<=today()
 const DEFAULT_PEOPLE=[];const NOPEN=new Set(),NEDIT=new Set();let PEOPLE=[];
 const MIC='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg>';
 function peopleList(){const s=[];D.fam.slice(1).forEach(r=>{if(/^profile$/i.test(r[5]||"")){const p=String(r[0]||"").trim();if(p&&!s.includes(p))s.push(p)}});return s.length?s:DEFAULT_PEOPLE.slice()}
-const BASE=["next","costs","review","docs"];
+const BASE=["next","costs","review","docs","dates"];
 function buildPeople(){const ps=peopleList();if(ps.join("|")===PEOPLE.join("|")&&document.querySelector("[data-padd]"))return;PEOPLE=ps;
  document.querySelectorAll("nav button[data-pt],section[data-pt]").forEach(n=>n.remove());
  const nav=$("nav");ps.forEach((p,i)=>{const b=document.createElement("button");b.setAttribute("role","tab");b.setAttribute("aria-selected","false");b.dataset.i=BASE.length+i;b.dataset.pt="1";b.textContent=p;nav.appendChild(b);
@@ -683,13 +697,63 @@ async function noteAct(t){const d=t.dataset;
  if(d.padd){const n=$("newPerson").value.trim();if(!n)return;if(PEOPLE.some(p=>p.toLowerCase()===n.toLowerCase())){$("paddMsg").textContent=n+" already has a page.";return}
   t.disabled=true;try{if(!D.fam.slice(1).some(r=>/^profile$/i.test(r[5]||"")))await append("fam",PEOPLE.map(p=>[p,"","","","","Profile",""]));
    await append("fam",[[n,"","","","","Profile",""]]);$("newPerson").value="";renderFamily();go(BASE.length+PEOPLE.indexOf(n))}catch(e){flash(errText(e,GS))}t.disabled=false;return}}
-function render(){renderNext();renderCosts();renderReview();renderExtras();renderFamily()}
+function render(){renderNext();renderCosts();renderReview();renderExtras();renderFamily();renderDates()}
 
 /* ---------- actions ---------- */
+
+/* ---------- important dates ---------- */
+const DKIND=t=>/birthday|bday/i.test(t)?"Birthday":/anniversary/i.test(t)?"Anniversary":"Event";
+function parseDate(t){const M="jan feb mar apr may jun jul aug sep oct nov dec".split(" ");
+ let m=t.match(/\b(\d{1,2})(?:st|nd|rd|th)?\s+(?:of\s+)?([A-Za-z]{3,9})\.?(?:\s+(\d{4}))?\b/);
+ if(m&&M.includes(m[2].slice(0,3).toLowerCase()))return{d:+m[1],mo:M.indexOf(m[2].slice(0,3).toLowerCase()),y:m[3]?+m[3]:null,hit:m[0]};
+ m=t.match(/\b([A-Za-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s+(\d{4}))?\b/);
+ if(m&&M.includes(m[1].slice(0,3).toLowerCase()))return{d:+m[2],mo:M.indexOf(m[1].slice(0,3).toLowerCase()),y:m[3]?+m[3]:null,hit:m[0]};
+ m=t.match(/\b(\d{1,2})[\/.\-](\d{1,2})(?:[\/.\-](\d{2,4}))?\b/);
+ if(m&&+m[2]>=1&&+m[2]<=12)return{d:+m[1],mo:+m[2]-1,y:m[3]?(m[3].length===2?2000+(+m[3]):+m[3]):null,hit:m[0]};
+ return null}
+function dateRow(label,dt,note){const kind=DKIND(label);const yearly=kind!=="Event";
+ let who=label.replace(/\s+on\s*$/i,"").trim(),what=kind==="Event"?"":kind;
+ const pm=who.match(/^(.+?)(?:'s|’s|s')?\s+(birthday|bday|anniversary|wedding anniversary)$/i);if(pm){who=pm[1].trim();what=kind}
+ else if(kind!=="Event")who=who.replace(/\b(birthday|bday|anniversary)\b/ig,"").trim()||label;
+ who=who.charAt(0).toUpperCase()+who.slice(1);
+ const t=today();let y=dt.y||(yearly?1900:t.getFullYear());const d=new Date(y,dt.mo,dt.d);
+ if(!dt.y&&!yearly&&d<t)y++;
+ const ds=new Date(y,dt.mo,dt.d).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+ return[who,what,ds,"",yearly?"Yearly":"",kind,note||""]}
+const DEDIT=new Set();
+function renderDates(){const el=$("dlist");if(!el)return;const qv=String($("dateIn")?.value||"").trim().toLowerCase();
+ const all=famItems().filter(x=>x.o);all.sort((a,b)=>a.o.d-b.o.d);
+ const qq=qv.replace(/\b\d.*$/,"").trim();
+ const list=qq?all.filter(x=>(x.r[0]+" "+x.r[1]+" "+x.r[5]+" "+x.r[6]).toLowerCase().includes(qq)):all;
+ el.innerHTML=list.map(x=>{const o=x.o,r=x.r,n=Math.round((o.d-today())/864e5);
+  const age=o.age&&/birthday/i.test(r[5]||"")&&o.born>1900?` (${o.age})`:"";
+  if(DEDIT.has(x.row))return`<div class="fi dt ed"><div class="dform"><input id="dn${x.row}" value="${esc(r[0])}" aria-label="Name" placeholder="Name"><input id="dw${x.row}" value="${esc(r[1])}" aria-label="What" placeholder="Birthday, anniversary…"><input id="dd${x.row}" value="${esc(r[2])}" aria-label="Date" placeholder="12 Feb 1960"><input id="dno${x.row}" value="${esc(r[6])}" aria-label="Notes" placeholder="Notes (optional)">
+   <div class="row"><button class="b p sm" data-dsave="${x.row}">Save</button><button class="b sm" data-dcancel="${x.row}">Cancel</button><button class="b sm del" data-ddel="${x.row}">Delete</button></div><p class="nt" id="dm${x.row}"></p></div></div>`;
+  return`<div class="fi dt ${n<=14?"near":""}"><span class="ic">${kicon(r[5])}</span><div><b>${esc(r[0])}${r[1]?" · "+esc(r[1]):""}${age}</b><span>${fmtD(o.d)} · ${inDays(o.d)}</span>${r[6]?`<small>${esc(r[6])}</small>`:""}</div><button class="b sm dx" data-dedit="${x.row}" aria-label="Edit ${esc(r[0])}">Edit</button></div>`}).join("")
+  ||`<div class="empty">${parseDate(qv)?"Tap Add to save it.":qq&&all.length?"No dates match “"+esc(qq)+"”. Add it with a date, e.g. "+esc(qq)+" 12 Feb.":"No dates yet. Add birthdays and anniversaries above, or run an email sweep to find them."}</div>`}
+async function addDate(btn){const inp=$("dateIn"),t=String(inp.value||"").trim(),say=x=>{$("dateMsg").textContent=x};
+ if(!t){say("Type a name and a date, e.g. Mum's birthday 12 Feb.");return}
+ const dt=parseDate(t);if(!dt){say("Add a date too, e.g. "+t+" 12 Feb.");return}
+ const label=t.replace(dt.hit,"").replace(/\s{2,}/g," ").replace(/[\s,\-–:]+$/,"").replace(/^[\s,\-–:]+/,"").trim();
+ if(!label){say("Who or what is it for? e.g. Mum's birthday 12 Feb.");return}
+ const row=dateRow(label,dt,"");btn.disabled=true;
+ try{await append("fam",[row]);await log("Added date",row[0]+(row[1]?" "+row[1]:"")+" "+row[2]);inp.value="";say("Added ✓");render()}
+ catch(e){say(errText(e,GS))}btn.disabled=false}
+async function saveDate(row,btn){const g=id=>String($(id+row)?.value||"").trim();const nm=g("dn"),wh=g("dw"),dv=g("dd"),no=g("dno");const say=t=>{const m=$("dm"+row);if(m)m.textContent=t};
+ if(!nm){say("Add a name.");return}let ds=dv;if(!pdate(dv)){const p=parseDate(dv);if(!p){say("I can't read that date. Try 12 Feb 1960 or 12/02/1960.");return}const k=DKIND(wh);ds=new Date(p.y||(k==="Event"?today().getFullYear():1900),p.mo,p.d).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}
+ const old=D.fam[row-1]||[];const k=DKIND(wh||old[5]||"");const nr=[nm,wh,ds,old[3]||"",k==="Event"?(old[4]||""):"Yearly",wh?k:(old[5]||k),no];
+ btn.disabled=true;try{await put(q(TABS.fam)+"!A"+row+":G"+row,[nr]);D.fam[row-1]=nr;DEDIT.delete(row);render()}catch(e){btn.disabled=false;say(errText(e,GS))}}
+async function delDate(row,btn){if(btn.dataset.sure!=="1"){btn.dataset.sure="1";btn.textContent="Tap again to delete";return}btn.disabled=true;DEDIT.delete(row);try{await put(q(TABS.fam)+"!A"+row+":G"+row,[["","","","","","",""]]);D.fam[row-1]=["","","","","","",""];render()}catch(e){btn.disabled=false;flash(errText(e,GS))}}
+document.addEventListener("input",ev=>{if(ev.target&&ev.target.id==="dateIn"){$("dateMsg").textContent="";renderDates()}});
+document.addEventListener("keydown",ev=>{if(ev.target&&ev.target.id==="dateIn"&&ev.key==="Enter"){ev.preventDefault();addDate($("dateGo"))}});
 async function decide(row,dec,btn){
  const r=D.rev[row-1];const note=($("n"+row)?.value||"").trim();const label=dec+(note?": "+note:"");btn.disabled=true;
  try{const kind=r[8];let processed="";
-  if(dec==="Add"&&kind){
+  if(dec==="Add"&&kind==="date"){
+   const dt=parseDate(String(r[9]||""))||parseDate(String(r[1]||""));
+   if(dt){const fr=dateRow(String(r[1]||"").replace(dt.hit||"","").trim()||String(r[1]),dt,note);if(/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(String(r[9]||""))&&DKIND(r[1])==="Event")fr[2]=pdate(r[9]).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});await append("fam",[fr]);processed="Processed "+uk(new Date());await log("Added "+r[1],"Important dates"+(note?"; "+note:""))}
+   else processed="No date found";}
+  else if(dec==="Add"&&kind){
    if(kind==="renewal")await append("ren",[[r[1],"",r[10]||"","",r[9]||"","",money(r[2])||"","",r[9]?"Active":"Needs a date",note,"Added from To check"]]);
    else await append("bills",[[r[1],r[10]||"","",String(r[3]||"").replace(/^monthly,?\s*/i,""),money(r[2])||"",r[3]||"",note]]);
    processed="Processed "+uk(new Date());await log("Added "+r[1],(kind==="renewal"?"Renewals":"Monthly bills")+(note?"; "+note:""));}
@@ -711,6 +775,12 @@ document.addEventListener("click",ev=>{const t=ev.target.closest("button");if(!t
  if(t.dataset.dec)return decide(+t.dataset.row,t.dataset.dec,t);
  if(t.id==="sweepBtn")return sweepEmails();
  if(t.id==="demoStmt"){t.disabled=true;busy("Opening the demo statement…");fetch("demo-statement.pdf").then(r=>{if(!r.ok)throw new Error("demo statement missing");return r.blob()}).then(b=>readStatement(new File([b],"TLA_demo_bank_statement_2026-09-01_2026-11-28.pdf",{type:"application/pdf"}))).catch(e=>{busy("");flash("Couldn't open the demo statement: "+(e?.message||e))}).finally(()=>{t.disabled=false});return}
+ if(t.id==="dateGo")return addDate(t);
+ if(t.dataset.ddel)return delDate(+t.dataset.ddel,t);
+ if(t.dataset.dedit){DEDIT.add(+t.dataset.dedit);renderDates();return}
+ if(t.dataset.dcancel){DEDIT.delete(+t.dataset.dcancel);renderDates();return}
+ if(t.dataset.dsave)return saveDate(+t.dataset.dsave,t);
+ if(t.dataset.redo)return reopen(+t.dataset.redo,t);
  if(t.id==="go")return setup(t)});
 $("pdf").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";if(f)readStatement(f)});
 {const dz=$("dropz");if(dz){["dragenter","dragover"].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add("on")}));["dragleave","dragend"].forEach(t=>dz.addEventListener(t,()=>dz.classList.remove("on")));dz.addEventListener("drop",e=>{e.preventDefault();dz.classList.remove("on");const f=[...(e.dataTransfer&&e.dataTransfer.files||[])].find(x=>/pdf$/i.test(x.type)||/\.pdf$/i.test(x.name));if(f)readStatement(f);else flash("That doesn\u2019t look like a PDF. Drop in the PDF version of your statement.")})}}
@@ -760,7 +830,7 @@ document.addEventListener("change",async ev=>{const inp=ev.target;if(!inp.datase
 });
 
 /* ---------- tabs ---------- */
-const pages=$("pages");let tabs=[...document.querySelectorAll("nav button")],names=["next","costs","review","docs"];
+const pages=$("pages");let tabs=[...document.querySelectorAll("nav button")],names=["next","costs","review","docs","dates"];
 function mark(i){tabs.forEach((b,j)=>b.setAttribute("aria-selected",j===i));try{tabs[i].scrollIntoView({block:"nearest",inline:"nearest"})}catch{}}
 function go(i,instant){pages.children[i].scrollIntoView({behavior:instant?"auto":"smooth",block:"nearest",inline:"start"});mark(i);try{history.replaceState(null,"","#"+names[i])}catch{}}
 let st;pages.addEventListener("scroll",()=>{clearTimeout(st);st=setTimeout(()=>{const i=Math.round(pages.scrollLeft/pages.clientWidth);mark(i);try{history.replaceState(null,"","#"+names[i])}catch{}},80)});
