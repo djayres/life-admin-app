@@ -69,7 +69,7 @@ tail='''<script>
 h=h.replace('</body>',tail,1)
 os.makedirs(OUT,exist_ok=True)
 open(OUT+'/index.html','w').write(h)
-for f in ['shell.js','pdf.min.js','pdf.worker.min.js','family.jpg','sun.svg','family2.webp','pom.webp','logo-tile.webp','ad.mp4','ad-poster.jpg']: shutil.copy(SRC+'/'+f,OUT+'/'+f)
+for f in ['shell.js','pdf.min.js','pdf.worker.min.js','family.jpg','sun.svg','family2.webp','pom.webp','logo-tile.webp','ad.mp4','ad-poster.jpg','la-badge.png']: shutil.copy(SRC+'/'+f,OUT+'/'+f)
 if not os.path.exists(OUT+'/config.js'): open(OUT+'/config.js','w').write('window.LA_CLIENT_ID="";\n')
 open(OUT+'/manifest.json','w').write('{"name":"TLA: Training Life Admin","short_name":"TLA","id":"/TLA/","start_url":"/TLA/","scope":"/TLA/","display":"standalone","background_color":"#fbf6ea","theme_color":"#ffb066","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}]}')
 open(OUT+'/sw.js','w').write("self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('activate',e=>self.clients.claim());self.addEventListener('fetch',e=>{if(e.request.mode==='navigate')e.respondWith(fetch(e.request,{cache:'no-cache'}).catch(()=>fetch(e.request)))});\n")
