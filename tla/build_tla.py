@@ -20,7 +20,7 @@ css='''#gsignin{position:fixed;inset:0;z-index:99;background:linear-gradient(180
 header{padding-top:max(14px,env(safe-area-inset-top))}
 #splash{position:fixed;inset:0;z-index:98;background:linear-gradient(180deg,#ffb066 0%,#ffc07f 35%,#ffcf98 65%,#ffe4c7 90%,#fbf6ea 100%);color:#0f3d24;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:24px;transition:opacity .45s}
 #splash.out{opacity:0;pointer-events:none}#splash img{width:min(56vw,230px);height:min(56vw,230px);border-radius:22%;box-shadow:0 16px 40px rgba(180,0,80,.3)}
-#splash h1{margin:0;font:italic 500 clamp(26px,7.2vw,36px)/1.15 Lora,Georgia,serif;letter-spacing:0;white-space:nowrap}#splash p{margin:0;color:#0f3d24;opacity:.8;font-weight:600}
+#splash h1{margin:0;font:italic 500 clamp(38px,11.2vw,51px)/1.1 Lora,Georgia,serif;letter-spacing:0;white-space:pre-line}#splash p{margin:0;color:#0f3d24;opacity:.8;font-weight:600}
 @media (prefers-reduced-motion:no-preference){#splash img{animation:sp-pop 1.1s ease-out backwards}#splash h1{animation:sp-fade 1s .35s ease-out backwards}#splash p{animation:sp-fade 1s .6s ease-out backwards}}
 #splash .bar{display:block;width:210px;height:8px;border-radius:4px;background:rgba(120,20,50,.18);overflow:hidden}#splash .bar i{display:block;height:8px;width:0;background:#fff;border-radius:4px;box-shadow:0 0 10px rgba(255,255,255,.95)}
 #splash form{display:flex;flex-direction:column;gap:12px;width:min(300px,100%)}#splash input{min-height:52px;border-radius:14px;border:0;padding:0 16px;font:18px system-ui,sans-serif;text-align:center;color:#064d27}
@@ -37,7 +37,7 @@ tail='''<script>
  var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
  var sa=navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;
  /* opening screen: greeting by name */
- var greet=function(n){var h=new Date().getHours();var g=h<5?"Up late":h<12?"Good morning":h<17?"Good afternoon":"Good evening";return n?g+", "+n:g};
+ var greet=function(n){var h=new Date().getHours();var g=h<5?"Up late":h<12?"Good morning":h<17?"Good afternoon":"Good evening";return n?g+",\\n"+n:g};
  function splash(){var old=document.getElementById("splash");if(old)old.remove();
   var sp=document.createElement("div");sp.id="splash";document.body.appendChild(sp);
   var show=function(n){var VIG=['icon-512.png'],vi=(+ls('la_vig')||0)%VIG.length;ls('la_vig',String(vi+1));sp.innerHTML='<img src="'+VIG[vi]+'" alt=""><h1>'+greet(n).replace(/[<>&]/g,"")+'</h1><p>TLA demo · loading the Morgan family…</p><div class="bar"><i></i></div>';
