@@ -12,6 +12,9 @@ head='''<meta name="apple-mobile-web-app-capable" content="yes">
 <script src="shell.js"></script>
 '''
 assert '</title>' in h
+import re as _re
+h,_nf=_re.subn(r'<link rel="icon" href="data:image/svg\+xml[^"]*">','<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">',h,count=1)
+assert _nf==1
 h=h.replace('</title>','</title>\n'+head,1)
 css='''#gsignin{position:fixed;inset:0;z-index:99;background:linear-gradient(180deg,#ffb066 0%,#ffc07f 35%,#ffcf98 65%,#ffe4c7 90%,#fbf6ea 100%);color:#0f3d24;display:grid;place-items:center;padding:24px;text-align:center}
 #gsignin .gs-in{max-width:340px}#gsignin img{border-radius:22px;box-shadow:0 12px 30px rgba(120,60,90,.18)}#gsignin h1{font:800 40px "Inter Tight",sans-serif;letter-spacing:-.05em;margin:18px 0 8px}#gsignin p{opacity:.9;line-height:1.5}
