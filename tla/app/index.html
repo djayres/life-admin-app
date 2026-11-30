@@ -1064,7 +1064,7 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
 #onb .ob-glow{position:absolute;inset:0;opacity:0;transition:opacity 2.6s;background:radial-gradient(circle at 78% 52%,rgba(255,200,90,.55),transparent 30%);pointer-events:none}
 #onb.ob-s5 .ob-tint,#onb.ob-s5 .ob-glow{opacity:1}
 #onb .ob-cloud{position:absolute;left:0;fill:#fff;animation:ob-drift linear infinite;transition:opacity 1.6s}
-#onb.ob-s2 .ob-cloud,#onb.ob-s3 .ob-cloud{opacity:0!important}
+#onb.ob-s2 .ob-cloud,#onb.ob-s3 .ob-cloud,#onb.ob-sb .ob-cloud{opacity:0!important}
 @keyframes ob-drift{from{transform:translateX(-160px)}to{transform:translateX(560px)}}
 #onb .ob-leaf{position:absolute;top:-30px;opacity:0;animation:ob-fall linear infinite}
 @keyframes ob-fall{0%{transform:translate(0,0) rotate(-10deg);opacity:0}10%{opacity:.9}35%{transform:translate(24px,22vh) rotate(25deg)}65%{transform:translate(-14px,44vh) rotate(-15deg)}90%{opacity:.9}100%{transform:translate(10px,62vh) rotate(20deg);opacity:0}}
@@ -1075,7 +1075,7 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
 @keyframes ob-sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
 #onb .ob-ov{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.2s}
 
-#onb.ob-s2 .ob-ov2,#onb.ob-s3 .ob-ov3,#onb.ob-s4 .ob-ov5,#onb.ob-s5 .ob-ov4{opacity:1}
+#onb.ob-s2 .ob-ov2,#onb.ob-s3 .ob-ov3,#onb.ob-sb .ob-ovb,#onb.ob-s4 .ob-ov5,#onb.ob-s5 .ob-ov4{opacity:1}
 #onb .ob-env{position:absolute;bottom:-40px;width:46px;height:32px;border-radius:6px;background:#fff;box-shadow:0 6px 16px rgba(0,0,0,.18);opacity:0}
 #onb.ob-s2 .ob-env{animation:ob-rise 7s ease-in-out infinite}
 @keyframes ob-rise{0%{transform:translateY(0) rotate(-8deg);opacity:0}15%{opacity:1}60%{opacity:1}100%{transform:translateY(-24vh) rotate(6deg);opacity:0}}
@@ -1092,8 +1092,8 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
 #onb .ob-bar{height:5px;border-radius:3px;background:#eee5d3;overflow:hidden}
 #onb .ob-bar u{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,#4cc13a,#17853d);transition:width 3s 2s ease-in-out}
 #onb .ob-bar u.am{background:linear-gradient(90deg,#f2b33d,#ec4899)}
-#onb.ob-s3 .ob-bar u{width:var(--w)}
-#onb.ob-s3 .ob-card{animation:ob-in 1.4s ease-out forwards}#onb.ob-s3 .ob-c1{animation-delay:1.2s}#onb.ob-s3 .ob-c2{animation-delay:2.2s}
+#onb.ob-s3 .ob-bar u,#onb.ob-sb .ob-bar u{width:var(--w)}
+#onb.ob-s3 .ob-card{animation:ob-in 1.4s ease-out forwards}#onb.ob-s3 .ob-c1{animation-delay:1.2s}#onb.ob-s3 .ob-c2{animation-delay:2.2s}#onb.ob-sb .ob-card{animation:ob-in 1.4s ease-out forwards}#onb.ob-sb .ob-c1{animation-delay:1s}#onb.ob-sb .ob-c2{animation-delay:2s}#onb .ob-cmp.ob-pk{background:#ff4d8d;color:#fff}#onb .ob-bd{font-size:22px;font-weight:700;color:#0f3d24;margin:2px 0 0}#onb .ob-bd small{display:block;font-size:13px;font-weight:400;color:#66736c;margin-top:2px}
 #onb .ob-cmp{margin-top:8px;text-align:center;background:#4cc13a;color:#0f3d24;border-radius:10px;padding:7px;font-weight:700;font-size:12px}
 #onb .ob-note{position:absolute;left:50%;top:34%;width:86%;max-width:360px;transform:translate(-50%,-10px);opacity:0;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:20px;padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 14px 34px rgba(0,0,0,.3)}
 #onb.ob-s5 .ob-note{animation:ob-drop 1.6s 1.4s ease-out forwards}
@@ -1120,7 +1120,7 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
 #onb .ob-floor{position:absolute;left:-10%;right:-10%;bottom:-40px;height:120px;border-radius:50%;background:#fcefe4}#onb .ob-pom{position:absolute;left:50%;bottom:7%;width:min(62vw,250px);transform:translateX(-50%);transform-origin:50% 100%}
 @media (prefers-reduced-motion:no-preference){#onb.ob-s4 .ob-pom{animation:ob-breath 4.5s ease-in-out infinite}}
 @keyframes ob-breath{0%,100%{transform:translateX(-50%) scaleY(1)}50%{transform:translateX(-50%) scaleY(1.035)}}
-#onb .ob-panel{transition:height 1.2s ease}#onb.ob-s2 .ob-panel,#onb.ob-s3 .ob-panel{height:52%}#onb.ob-s5 .ob-panel{height:62%}#onb.ob-s5 .ob-sun{top:1%}#onb.ob-s5 .ob-note{top:30%}#onb.ob-last .ob-sl{display:flex;flex-direction:column;justify-content:center}#onb .ob-story{font-size:15.5px!important;line-height:1.45!important;max-width:380px!important}#onb .ob-story b{color:#d12f6e}#onb.ob-last .ob-sl h2{margin-bottom:8px}#onb .ob-ai{z-index:2;position:absolute;display:flex;gap:10px;align-items:center;background:#fff;border-radius:18px;padding:12px 14px;box-shadow:0 10px 28px rgba(0,0,0,.18);opacity:0;transform:translateY(8px);max-width:78%}
+#onb .ob-panel{transition:height 1.2s ease}#onb.ob-s2 .ob-panel,#onb.ob-s3 .ob-panel,#onb.ob-sb .ob-panel{height:52%}#onb.ob-s5 .ob-panel{height:62%}#onb.ob-s5 .ob-sun{top:1%}#onb.ob-s5 .ob-note{top:30%}#onb.ob-last .ob-sl{display:flex;flex-direction:column;justify-content:center}#onb .ob-story{font-size:15.5px!important;line-height:1.45!important;max-width:380px!important}#onb .ob-story b{color:#d12f6e}#onb.ob-last .ob-sl h2{margin-bottom:8px}#onb .ob-ai{z-index:2;position:absolute;display:flex;gap:10px;align-items:center;background:#fff;border-radius:18px;padding:12px 14px;box-shadow:0 10px 28px rgba(0,0,0,.18);opacity:0;transform:translateY(8px);max-width:78%}
 #onb .ob-ai b{display:block;font-size:15px;font-weight:800;color:#0f3d24}#onb .ob-ai span{display:block;font-size:13.5px;color:#4f5b54}
 #onb .ob-ai svg{width:34px;height:34px;flex:none}
 #onb .ob-two{font-size:16.5px!important;margin-bottom:8px!important}#onb .ob-two b{color:#0f3d24}#onb .ob-ai1{left:5%;top:7%;flex-direction:column;align-items:flex-start;gap:2px;border-left:5px solid #7fd1ae}
@@ -1140,6 +1140,7 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
 <svg class="ob-bc" style="left:-30px;top:8%;width:153px" viewBox="0 0 120 60" aria-hidden="true"><path d="M24 54h72a20 20 0 0 0 2-40 26 26 0 0 0-48-6 20 20 0 0 0-26 46z" fill="#fff"/></svg><svg class="ob-bc" style="right:-40px;top:22%;width:135px;animation-delay:-8s" viewBox="0 0 120 60" aria-hidden="true"><path d="M24 54h72a20 20 0 0 0 2-40 26 26 0 0 0-48-6 20 20 0 0 0-26 46z" fill="#fff"/></svg><svg class="ob-bc" style="left:36%;top:2%;width:86px;animation-delay:-14s" viewBox="0 0 120 60" aria-hidden="true"><path d="M24 54h72a20 20 0 0 0 2-40 26 26 0 0 0-48-6 20 20 0 0 0-26 46z" fill="#fff"/></svg></div></div>
   <div class="ob-tint"></div><div class="ob-glow"></div><div class="ob-sky"></div>${FL}
   <div class="ob-ov ob-ov2"><div class="ob-stack"><div class="ob-chip">Car insurance <span>found</span></div><div class="ob-chip">Home insurance <span>found</span></div><div class="ob-chip">MOT <span>found</span></div><div class="ob-chip">Energy fixed tariff <span>located</span></div><div class="ob-chip">Fitness subscription <span>£34/m</span></div><div class="ob-chip">Forgotten subscription <span>£9.99</span></div><div class="ob-chip ob-q">PAYPAL *XJ42 £12.50 <span>not sure?</span></div></div><div class="ob-envs"></div></div>
+  <div class="ob-ov ob-ovb"><div class="ob-card ob-c1" style="left:4%;top:8%"><b>BIRTHDAYS &amp; ANNIVERSARIES</b><div class="ob-r">Mum's birthday <i>12 Feb</i></div><div class="ob-bar"><u style="--w:82%"></u></div><div class="ob-r">Our anniversary <i>14 Mar</i></div><div class="ob-bar"><u class="am" style="--w:64%"></u></div><div class="ob-r">Sam turns 10 <i>3 Apr</i></div><div class="ob-bar"><u style="--w:46%"></u></div><div class="ob-r">Dad's 70th <i>22 May</i></div><div class="ob-bar"><u style="--w:28%"></u></div></div><div class="ob-card ob-c2" style="right:4%;top:47%"><b>REMINDER</b><div class="ob-bd">Our anniversary<small>14 March · in 14 days</small></div><div class="ob-cmp ob-pk">Book the table →</div></div></div>
   <div class="ob-ov ob-ov3"><div class="ob-card ob-c1" style="left:4%;top:8%"><b>COMING UP</b><div class="ob-tk"><div class="ob-tkl"><div class="ob-r">Gym membership <i>23 days</i></div><div class="ob-bar"><u class="am" style="--w:88%"></u></div><div class="ob-r">School &amp; kids clubs <i>6 Jan</i></div><div class="ob-bar"><u style="--w:80%"></u></div><div class="ob-r">Broadband &amp; mobile <i>18 Jan</i></div><div class="ob-bar"><u style="--w:72%"></u></div><div class="ob-r">Mum's birthday <i>12 Feb</i></div><div class="ob-bar"><u style="--w:62%"></u></div><div class="ob-r">Energy deal <i>3 Mar</i></div><div class="ob-bar"><u style="--w:52%"></u></div><div class="ob-r">Subscriptions <i>22 Mar</i></div><div class="ob-bar"><u style="--w:46%"></u></div><div class="ob-r">Remortgage <i>1 Apr</i></div><div class="ob-bar"><u style="--w:40%"></u></div><div class="ob-r">Car insurance <i>14 Apr</i></div><div class="ob-bar"><u style="--w:34%"></u></div><div class="ob-r">MOT &amp; car tax <i>30 Apr</i></div><div class="ob-bar"><u style="--w:30%"></u></div><div class="ob-r">Important dates <i>15 May</i></div><div class="ob-bar"><u style="--w:25%"></u></div><div class="ob-r">Home insurance <i>2 Jun</i></div><div class="ob-bar"><u style="--w:20%"></u></div><div class="ob-r">Monthly expenses <i>£1,240</i></div><div class="ob-bar"><u style="--w:58%"></u></div><div class="ob-r">Gym membership <i>23 days</i></div><div class="ob-bar"><u class="am" style="--w:88%"></u></div><div class="ob-r">School &amp; kids clubs <i>6 Jan</i></div><div class="ob-bar"><u style="--w:80%"></u></div><div class="ob-r">Broadband &amp; mobile <i>18 Jan</i></div><div class="ob-bar"><u style="--w:72%"></u></div><div class="ob-r">Mum's birthday <i>12 Feb</i></div><div class="ob-bar"><u style="--w:62%"></u></div><div class="ob-r">Energy deal <i>3 Mar</i></div><div class="ob-bar"><u style="--w:52%"></u></div><div class="ob-r">Subscriptions <i>22 Mar</i></div><div class="ob-bar"><u style="--w:46%"></u></div><div class="ob-r">Remortgage <i>1 Apr</i></div><div class="ob-bar"><u style="--w:40%"></u></div><div class="ob-r">Car insurance <i>14 Apr</i></div><div class="ob-bar"><u style="--w:34%"></u></div><div class="ob-r">MOT &amp; car tax <i>30 Apr</i></div><div class="ob-bar"><u style="--w:30%"></u></div><div class="ob-r">Important dates <i>15 May</i></div><div class="ob-bar"><u style="--w:25%"></u></div><div class="ob-r">Home insurance <i>2 Jun</i></div><div class="ob-bar"><u style="--w:20%"></u></div><div class="ob-r">Monthly expenses <i>£1,240</i></div><div class="ob-bar"><u style="--w:58%"></u></div></div></div></div>
    <div class="ob-card ob-c2" style="right:4%;top:47%"><b>PRICE CHECK</b><div class="ob-r">Last year <i>£612</i></div><div class="ob-r">Renewal quote <i style="color:#b8735a;font-weight:700">£798</i></div><div class="ob-cmp">Compare and save →</div></div></div>
   <div class="ob-ov ob-ov5"><div class="ob-ai ob-ai1"><b>Your AI assistant</b><span>Reviewing your inbox… 3 renewals found</span></div><div class="ob-ai ob-ai2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z" fill="#fff" stroke="#0f3d24" stroke-width="1.6"/><path d="M15 2v5h5" fill="none" stroke="#0f3d24" stroke-width="1.6"/><rect x="8" y="12" width="10" height="5" rx="1" fill="#ff4d8d"/></svg><div><b>bank-statement.pdf</b><span>Stays private · outgoings mapped</span></div></div><img class="ob-pomimg" src="pom.webp" alt="A Pomeranian asleep next to a houseplant">
@@ -1149,25 +1150,26 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
  <div class="ob-panel"><img class="ob-badge" src="la-badge.png" alt=""><div class="ob-slides">
   <div class="ob-sl on"><h2><em style="color:#ff4d8d">Life is busy.</em><br>Your admin doesn't have to be.</h2><p>Insurance, bills, MOTs, subscriptions, work and school commitments, life in one calm place.</p></div>
   <div class="ob-sl"><h2><em style="color:#ff4d8d">Life Admin</em><br>reviews your email and statements for you.</h2><p>Connect once. We find every policy with its details (cover, price, renewal date), plus bills and forgotten subscriptions. No typing.</p></div>
+  <div class="ob-sl"><h2><em style="color:#ff4d8d">Never miss</em><br>a birthday or anniversary.</h2><p>We remind you two weeks before, so there's time to book the table, send the card and look like you planned it all along.</p></div>
   <div class="ob-sl"><h2><em style="color:#ff4d8d">Never overpay</em><br>on a renewal again.</h2><p>We nudge you at the best time to compare, with last year's price next to this year's quote.</p></div>
   <div class="ob-sl"><h2><em style="color:#ff4d8d">Smart help,</em><br>kept private.</h2><p class="ob-two">Works with the AI already on your phone or laptop to review your emails for renewals and bills, and organise your busy life.</p><p class="ob-two">Add a PDF bank statement to map your outgoings. <b>No bank account access required.</b></p></div>
   <div class="ob-sl"><h2><em style="color:#ff4d8d">Life admin</em><br>never felt this good.</h2><p class="ob-story">We built Life Admin because our own life admin was all over the place, and we bet yours is too. It's free. If you ever renew or switch through one of our compare links, like MoneySuperMarket or Compare the Market, they pay us a small thank-you fee at no extra cost to you. That's how we keep it free. <b>Thank you, and enjoy.</b></p><div class="ob-cta"><button class="ob-go" type="button">Let's get started</button><button class="ob-ac" type="button">I already have an account</button></div></div>
- </div><div class="ob-foot"><div class="ob-dots"><i class="on"></i><i></i><i></i><i></i><i></i></div></div>
+ </div><div class="ob-foot"><div class="ob-dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div></div>
  <button class="ob-next" type="button" aria-label="Next">→</button></div>`;
  const vm=document.querySelector('meta[name="viewport"]'),vOld=vm&&vm.content;
  function mount(){
   if(vm)vm.content="width=device-width,initial-scale=1,maximum-scale=1";
   document.body.appendChild(el);
   const cam=el.querySelector(".ob-cam"),sl=[...el.querySelectorAll(".ob-sl")],dots=[...el.querySelectorAll(".ob-dots i")];
-  const CAM=["none","none","none","none","none"];
+  const CAM=["none","none","none","none","none","none"],OBC=["ob-s1","ob-s2","ob-sb","ob-s3","ob-s4","ob-s5 ob-last"];
   let i=0;
-  const go=n=>{i=Math.max(0,Math.min(4,n));el.className="ob-s"+(i+1)+(i===4?" ob-last":"");cam.style.transform=CAM[i];
+  const go=n=>{i=Math.max(0,Math.min(5,n));el.className=OBC[i];cam.style.transform=CAM[i];
    sl.forEach((s,k)=>s.classList.toggle("on",k===i));dots.forEach((d,k)=>d.classList.toggle("on",k===i));
    el.querySelectorAll(".ob-chip,.ob-card,.ob-note,.ob-ai").forEach(e=>{e.style.animation="none";e.offsetWidth;e.style.animation=""})};
   const done=()=>{try{localStorage.setItem("la_onboarded","1")}catch(e){}el.classList.add("bye");
    setTimeout(()=>{el.remove();if(vm&&vOld)vm.content=vOld;const b=document.getElementById("gsbtn");if(b)b.click()},850)};
   el.querySelector(".ob-next").onclick=()=>go(i+1);
-  el.querySelector(".ob-skip").onclick=()=>go(4);
+  el.querySelector(".ob-skip").onclick=()=>go(5);
   el.querySelector(".ob-go").onclick=done;el.querySelector(".ob-ac").onclick=done;
   dots.forEach((d,k)=>d.onclick=()=>go(k));
   let x0=null;el.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});
