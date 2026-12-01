@@ -918,7 +918,7 @@ document.addEventListener("keydown",e=>{const i=tabs.findIndex(b=>b.getAttribute
 /* ---------- boot ---------- */
 function showApp(){const first=!!wtGet().new&&!wtGet().intro;$("setup").hidden=true;$("pages").hidden=false;$("nav").hidden=false;if(first){window.__wtHold=Date.now();try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}const home=()=>{try{$("pages").scrollLeft=0;go(0,true);window.scrollTo({top:0})}catch(e){}};home();[60,300,800,1500].forEach(t=>setTimeout(home,t))}render();const i=names.indexOf(location.hash.slice(1));if(!first&&i>0)setTimeout(()=>go(i,true),50)}
 async function setup(btn){btn.disabled=true;
- try{await createSheet();wls("la_wt",JSON.stringify({new:1}));showApp();if(sample)await sweepEmails()}
+ try{await createSheet();wls("la_wt",JSON.stringify({new:1}));wls("la_opens","1");wls("la_nlast","0");showApp();if(sample)await sweepEmails()}
  catch(e){btn.disabled=false;busy("");flash(errText(e,e?.server))}}
 async function boot(){
  const [m,s]=await Promise.all([window.claude?.use("mcp").catch(()=>null),window.claude?.use("sample").catch(()=>null)]);
@@ -1094,7 +1094,8 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
  window.LA_openSettings=openSet;
  const fg=$("famGo");if(fg)fg.addEventListener("click",()=>{const b=document.querySelector("nav button[data-pt]");if(b)b.click()});
  ls("la_opens",String((+ls("la_opens")||0)+1));
- setTimeout(nudges,3500);
+ const nudgeOk=()=>{const vis=id=>{const e=document.getElementById(id);if(!e||e.hidden)return false;const c=getComputedStyle(e);return c.display!=="none"&&c.visibility!=="hidden"&&+c.opacity>0.05};if(vis("splash")||vis("onb")||vis("setup")||!vis("pages"))return false;if(document.getElementById("wtour")||document.querySelector(".wti"))return false;let w={};try{w=JSON.parse(localStorage.getItem("la_wt")||"{}")}catch(e){}if(w.new&&!w.done&&!w.hide)return false;return true};
+ let nTries=0;(function nudgeWait(){if(nudgeOk())return nudges();if(++nTries<40)setTimeout(nudgeWait,3000)})();
 })();
 </script>
 <script>
