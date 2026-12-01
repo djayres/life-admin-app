@@ -795,7 +795,7 @@ async function syncCal(){if(!calOn()||!SHEET||CALBUSY)return;CALBUSY=true;
  try{const T=calTargets(),want=new Set(T.map(t=>t.k+t.row));
   for(const t of T){const [id,key]=String(t.cur).split("|");if(id&&key===t.key)continue;
    if(id)try{await call(GC,"delete_event",{eventId:id})}catch(e){}
-   const ev=await call(GC,"insert_event",{summary:t.title,date:ymd(t.date),yearly:t.yearly,description:"A reminder from Life Admin, 14 days ahead. https://djayres.github.io/life-admin-app/"});
+   const ev=await call(GC,"insert_event",{summary:t.title,date:ymd(t.date),yearly:t.yearly,description:"A reminder from Life Admin, 14 days ahead. https://wearelifeadmin.com/"});
    if(!ev||!ev.id)continue;const v=ev.id+"|"+t.key;await put(q(TABS[t.k])+"!"+t.col+t.row,[[v]]);const R=D[t.k][t.row-1];while(R.length<=t.ix)R.push("");R[t.ix]=v}
   for(const [k,col,ix] of [["ren","O",14],["fam","I",8]])for(let i=1;i<D[k].length;i++){const R=D[k][i];if(!R||!R[ix]||want.has(k+(i+1)))continue;
    try{await call(GC,"delete_event",{eventId:String(R[ix]).split("|")[0]})}catch(e){}await put(q(TABS[k])+"!"+col+(i+1),[[""]]);R[ix]=""}
@@ -1014,7 +1014,7 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
 <script>
 /* EXTRAS: share, settings, legal, nudges */
 (function(){
- const LINK="https://djayres.github.io/life-admin-app/";
+ const LINK="https://wearelifeadmin.com/";
  const TEXT="I use Life Admin to run my finances. It finds every renewal, bill and subscription for me and tells me before anything auto-renews at a rip-off price. Try it:";
  const FEEDBACK="hello@wearelifeadmin.com";
  const REVIEW_URL=""; // set once the app has a Google Play / App Store listing
@@ -1112,7 +1112,7 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
  '<h3>8. Law</h3><p>These terms are governed by the laws of England and Wales.</p>'+
  '<h3>Contact</h3><p>'+FEEDBACK+'</p></div>';
  const PRIVACY='<div class="legal"><p><i>Last updated 1 December 2026</i></p>'+
- '<p><a href="https://djayres.github.io/life-admin-app/privacy.html" target="_blank" rel="noopener"><b>Read the full privacy policy</b></a></p>'+
+ '<p><a href="https://wearelifeadmin.com/privacy.html" target="_blank" rel="noopener"><b>Read the full privacy policy</b></a></p>'+
  '<h3>The short version</h3><p>Your data stays in your own Google account. Your tracker is a spreadsheet in your Google Drive and your documents are in a folder there. We don\'t run a server that stores your information, and we never sell it or use it for advertising.</p>'+
  '<h3>What the app accesses</h3><p>Your name and email to sign you in. Google Sheets to keep your tracker. Google Drive to save documents you add and open statements you pick. Google Calendar, only if you tap Remind me, to add a reminder event. The app does not ask for access to your Gmail.</p>'+
  '<h3>AI</h3><p>AI is only used when you ask it to read a statement or your emails, and only on what you choose. We don\'t use your Google data to train AI models, and we don\'t let anyone else do so. Using Life Admin in Claude? You can turn off Help improve Claude in Claude\'s Settings, under Privacy.</p>'+
