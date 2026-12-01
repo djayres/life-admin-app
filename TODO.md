@@ -10,6 +10,10 @@ Updated 1 Dec 2026. Backup point: `version-8/` (v1.8). Every hard save bumps the
 - **Voice reminders (important):** hold down a mic button anywhere in the app and say e.g. "remind me to book an MOT for my wife's car"; it becomes a reminder/to-do (who, what, when), filed in the right place. Build in TLA too.
 - New tabs for the Life Admin automation project: a Family tab, a Clubs tab, and a Holidays tab (or call it Travel)
 
+## Noted 1 Dec (to fix later)
+- Fresh TLA install on tla.wearelifeadmin.com skipped onboarding and opened straight on Next up (it found the existing TLA Demo Tracker in Drive). A new install should show the welcome slides and the 3 steps.
+- Narrow Google permissions to drive.file ("only files you use with this app") + Google Picker for existing tracker/statements; drop the Sheets scope. Darren flagged the "all your Drive files" wording will scare people.
+
 ## Next up (in order)
 1. ~~**Privacy policy and "Keep your AI private" page.**~~ Live 1 Dec at djayres.github.io/life-admin-app/privacy.html (also TLA/privacy.html), linked from the sign-in screen and Settings. Darren to read it. Contact is now hello@wearelifeadmin.com. Domain wearelifeadmin.com bought 1 Dec on Cloudflare (Email Routing: hello@ forwards to Darren's Gmail). Next: move the app and privacy page onto wearelifeadmin.com before Google verification.
 2. **Google sign-in verification, with narrower permissions.** Removes the "unverified app" warning. Include the Calendar permission (`calendar.events`).
