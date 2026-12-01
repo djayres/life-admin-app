@@ -712,8 +712,8 @@ const WT_TOUR=[["Next up","What's coming up","Renewals, MOTs and bills, soonest 
 function wtSteps(){const w=wtGet();const stmt=w.stmt||(D.stamp||[]).some(r=>/statement/i.test(r.join(" "))&&/read/i.test(r.join(" ")));
  const swept=(D.stamp||[]).some(r=>r[0]==="Emails"&&r[1]);
  return [["Add a bank statement","A PDF from your banking app maps your regular payments.",stmt,"Add PDF",()=>{window.__wtHelp=!window.__wtHelp;renderWT()}],
-  ["Review To check","Add what matters, leave off the rest.",w.check,"Open",()=>go(2)],
-  ["Sweep your emails","We look for renewals, bills and dates in your inbox.",swept,"Sweep",()=>{const b=$("sweepBtn");if(b)b.click()}]]}
+  ["Sweep your emails","We look for renewals, bills and dates in your inbox.",swept,"Sweep",()=>{const b=$("sweepBtn");if(b)b.click()}],
+  ["Review To check","Add what matters, leave off the rest.",w.check&&swept,"Open",()=>go(2)]]}
 function wtName(){const n=(wls("la_name")||"").trim().split(/\s+/)[0];if(n)return n;const e=(wls("la_email")||"").split("@")[0].replace(/[^a-z]/gi,"");return e?e[0].toUpperCase()+e.slice(1).toLowerCase():""}
 function wtIntro(){const w=wtGet();if(!w.new||w.intro)return;const h=document.querySelector(".hello");if(!h)return;
  const cov=["splash","onb","gsignin"].some(id=>{const e=document.getElementById(id);if(!e)return false;const c=getComputedStyle(e);return c.display!=="none"&&c.visibility!=="hidden"&&+c.opacity>0.05&&!e.hidden});
@@ -912,7 +912,7 @@ document.addEventListener("change",async ev=>{const inp=ev.target;if(!inp.datase
 
 /* ---------- tabs ---------- */
 const pages=$("pages");let tabs=[...document.querySelectorAll("nav button")],names=["next","costs","review","docs","dates"];
-function mark(i){if(i===2)setTimeout(()=>wtSet("check"),1500);tabs.forEach((b,j)=>b.setAttribute("aria-selected",j===i));try{tabs[i].scrollIntoView({block:"nearest",inline:"nearest"})}catch{}}
+function mark(i){if(i===2)setTimeout(()=>{if((D.stamp||[]).some(r=>r[0]==="Emails"&&r[1]))wtSet("check")},1500);tabs.forEach((b,j)=>b.setAttribute("aria-selected",j===i));try{tabs[i].scrollIntoView({block:"nearest",inline:"nearest"})}catch{}}
 function go(i,instant){pages.children[i].scrollIntoView({behavior:instant?"auto":"smooth",block:"nearest",inline:"start"});mark(i);try{history.replaceState(null,"","#"+names[i])}catch{}}
 let st;pages.addEventListener("scroll",()=>{clearTimeout(st);st=setTimeout(()=>{const i=Math.round(pages.scrollLeft/pages.clientWidth);mark(i);try{history.replaceState(null,"","#"+names[i])}catch{}},80)});
 document.addEventListener("keydown",e=>{const i=tabs.findIndex(b=>b.getAttribute("aria-selected")==="true");if(e.key==="ArrowRight"&&i<tabs.length-1)go(i+1);if(e.key==="ArrowLeft"&&i>0)go(i-1)});
