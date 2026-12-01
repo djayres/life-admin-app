@@ -14,6 +14,11 @@ Updated 1 Dec 2026. Backup point: `version-8/` (v1.8). Every hard save bumps the
 - Fresh TLA install on tla.wearelifeadmin.com skipped onboarding and opened straight on Next up (it found the existing TLA Demo Tracker in Drive). A new install should show the welcome slides and the 3 steps.
 - DONE 1 Dec: sign-in now asks only for drive.file ("only the files you use with this app"); Sheets scope dropped; TLA demo emails built in. "Find my tracker in Google Drive" (Google Picker) shows once Darren adds a Picker API key (config.js LA_PICKER_KEY). Darren to update Google Cloud > Data access to list drive.file (remove drive + spreadsheets) before submitting verification.
 
+## Pick up here (1 Dec, evening)
+- Google verification: domain verified, Branding set, Data access = openid/email/profile + drive.file (non-sensitive) + calendar.events (sensitive), Picker API key added, Calendar API enabled.
+- NEXT: retake the demo video (first take missed: privacy click, ticking the Drive box, adding a document, Calendar permission via Settings > Turn on email reminders, event on 20 Jan 2027). Then upload Unlisted to YouTube, Claude drafts the per-permission justifications, submit for verification.
+- Darren's MOT was marked Done in the test take: now due 26 Nov 2027 (correct).
+
 ## Next up (in order)
 1. ~~**Privacy policy and "Keep your AI private" page.**~~ Live 1 Dec at djayres.github.io/life-admin-app/privacy.html (also TLA/privacy.html), linked from the sign-in screen and Settings. Darren to read it. Contact is now hello@wearelifeadmin.com. Domain wearelifeadmin.com bought 1 Dec on Cloudflare (Email Routing: hello@ forwards to Darren's Gmail). Moved 1 Dec: LA at https://wearelifeadmin.com, TLA at https://tla.wearelifeadmin.com (GitHub Pages CNAME, Cloudflare DNS only). Google sign-in origins added; Search Console domain verified (TXT record, keep it); Branding home page + privacy link + authorised domain set. Not yet submitted for verification: narrow to drive.file first.
 2. **Google sign-in verification, with narrower permissions.** Removes the "unverified app" warning. Include the Calendar permission (`calendar.events`).
