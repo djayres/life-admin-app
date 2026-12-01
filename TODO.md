@@ -11,7 +11,7 @@ Updated 1 Dec 2026. Backup point: `version-8/` (v1.8). Every hard save bumps the
 - New tabs for the Life Admin automation project: a Family tab, a Clubs tab, and a Holidays tab (or call it Travel)
 
 ## Next up (in order)
-1. ~~**Privacy policy and "Keep your AI private" page.**~~ Live 1 Dec at djayres.github.io/life-admin-app/privacy.html (also TLA/privacy.html), linked from the sign-in screen and Settings. Darren to read it. Needs moving to Life Admin's own domain before Google verification (Google wants a domain you own).
+1. ~~**Privacy policy and "Keep your AI private" page.**~~ Live 1 Dec at djayres.github.io/life-admin-app/privacy.html (also TLA/privacy.html), linked from the sign-in screen and Settings. Darren to read it. Contact is now hello@wearelifeadmin.com. Domain wearelifeadmin.com bought 1 Dec on Cloudflare (Email Routing: hello@ forwards to Darren's Gmail). Next: move the app and privacy page onto wearelifeadmin.com before Google verification.
 2. **Google sign-in verification, with narrower permissions.** Removes the "unverified app" warning. Include the Calendar permission (`calendar.events`).
 3. **Microsoft Store (Windows).** Free individual developer account (ID and selfie check). Package the existing app with PWABuilder ("Package For Stores"). Our first live store launch.
 4. **Google Play (Android).** One-off $25 developer fee. Same PWABuilder route (Android package).
@@ -22,7 +22,7 @@ Store listings for each: screenshots, short description, icon.
 
 ## Waiting on Darren
 - **Turn on Google Calendar for email reminders:** enable the Google Calendar API in Cloud project `life-admin-516013`, and add the `calendar.events` scope under Google Auth Platform > Data access. Then test it on Mum's birthday.
-- **Cloudflare:** free account and token (needed for click tracking).
+- **Cloudflare:** account made 1 Dec (owns wearelifeadmin.com). Still need an API token for the AI relay and click tracking.
 - **ICO registration:** Darren pays the fee; Claude prepares the answers.
 
 ## Then
