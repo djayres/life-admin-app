@@ -2,7 +2,7 @@
    The app's own code calls window.claude.use("mcp").callTool(server, tool, input) exactly as it does inside Claude. */
 (function(){
   var CLIENT_ID = window.LA_CLIENT_ID || "";
-  var SCOPES = "openid email profile https://www.googleapis.com/auth/spreadsheets https://www.googleapis.com/auth/drive";
+  var SCOPES = "openid email profile https://www.googleapis.com/auth/drive.file";
   var DARREN = "https://claude.ai/artifact/37YJK3ing21Rw7bVb3PY54";
   var SHARED = "https://claude.ai/artifact/CzS2amz5zPkn7o5wCZkEPY";
   var HERE = location.origin + location.pathname;
@@ -126,6 +126,20 @@
       }
     }
   };
+  // Google Picker: lets someone who already has a tracker point Life Admin at it once (narrow "files you use with this app" permission)
+  var PICKER_KEY = window.LA_PICKER_KEY || "", APP_ID = String(CLIENT_ID).split("-")[0];
+  function loadPicker(){ return new Promise(function(ok, no){
+    if (window.google && google.picker) return ok();
+    var s = document.createElement("script"); s.src = "https://apis.google.com/js/api.js";
+    s.onload = function(){ gapi.load("picker", {callback: ok, onerror: no}); }; s.onerror = no; document.head.appendChild(s); }); }
+  window.LA_pickFile = PICKER_KEY ? function(opts){ opts = opts || {};
+    return loadPicker().then(function(){ return new Promise(function(ok){
+      var v = new google.picker.DocsView(opts.folder ? google.picker.ViewId.FOLDERS : google.picker.ViewId.SPREADSHEETS).setMode(google.picker.DocsViewMode.LIST);
+      if (opts.folder) v.setSelectFolderEnabled(true); if (opts.query) v.setQuery(opts.query);
+      new google.picker.PickerBuilder().addView(v).setOAuthToken(token()).setDeveloperKey(PICKER_KEY).setAppId(APP_ID)
+        .setTitle(opts.title || "Pick your Life Admin Tracker")
+        .setCallback(function(d){ if (d.action === google.picker.Action.PICKED) ok(d.docs[0].id); else if (d.action === google.picker.Action.CANCEL) ok(null); })
+        .build().setVisible(true); }); }); } : null;
   var mcp = {
     callTool: function(server, tool, input){
       var s = tools[server], f = s && s[tool];

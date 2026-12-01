@@ -54,7 +54,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:26px 22px 40p
 <section class="short">
 <h2>The short version</h2>
 <ul>
-<li><b>Your data stays in your own Google account.</b> Your tracker is a spreadsheet in your Google Drive and your documents are in a folder there. We don't run a server that stores your information.</li>
+<li><b>Your data stays in your own Google account.</b> Your tracker is a spreadsheet in your Google Drive and your documents are in a folder there. Life Admin can only reach the files it makes or you pick, never the rest of your Drive. We don't run a server that stores your information.</li>
 <li><b>We never sell your data</b>, use it for advertising, or share it with data brokers.</li>
 <li><b>No bank linking.</b> Life Admin never asks for your bank login. You choose which statements to give it.</li>
 <li><b>We don't use your Google data to train AI models</b>, and we don't let anyone else do so.</li>
@@ -93,12 +93,11 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:26px 22px 40p
 <table class="tbl">
 <tr><th>Permission</th><th>What Life Admin does with it</th><th>Google scope</th></tr>
 <tr><td><b>Your name, email address and profile picture</b></td><td>Signs you in, greets you by first name, and shows which account you are using.</td><td><code>openid email profile</code></td></tr>
-<tr><td><b>Google Sheets</b></td><td>Creates your "Life Admin Tracker" spreadsheet, then reads and updates it when you add, change or remove a renewal, bill, date or note.</td><td><code>…/auth/spreadsheets</code></td></tr>
-<tr><td><b>Google Drive</b></td><td>Creates a "Life Admin" folder, saves documents you choose to add (for example a policy schedule), opens bank statements or files you pick, and finds your tracker. It does not look through or change your other files.</td><td><code>…/auth/drive</code></td></tr>
+<tr><td><b>Google Drive: only the files you use with Life Admin</b></td><td>Creates your "Life Admin Tracker" spreadsheet and a "Life Admin Documents" folder, keeps them up to date, and saves documents you choose to add. If you already have a tracker, you pick it once with Google's own file picker. Life Admin cannot see, open or change any other file in your Drive.</td><td><code>…/auth/drive.file</code></td></tr>
 <tr><td><b>Google Calendar (events only)</b></td><td>Only if you tap "Remind me" on a renewal or date: adds one all-day event to your calendar so Google can email you a reminder. It does not read your other events. We ask for this permission the first time you use it, not at sign-in.</td><td><code>…/auth/calendar.events</code></td></tr>
 </table>
 <p><b>Gmail:</b> the Life Admin app does not ask for access to your Gmail. If you use Life Admin inside the Claude app and ask it to check your emails, that is done through the Gmail connection you set up yourself in your own Claude account, under Anthropic's terms. See <a href="#ai">section 7</a>.</p>
-<p>We ask only for what the features above need. If we narrow these permissions later (for example to only the files Life Admin creates), we will update this table.</p>
+<p>We ask only for what the features above need. Life Admin does not ask for access to all of your Drive files.</p>
 
 <h2 id="use"><span class="n">4</span>How we use it</h2>
 <p>We use your Google data only to provide the features you can see in the app: showing your tracker, saving what you add, reading a statement or document you choose, and setting reminders you ask for. We do not use it for advertising, to build a profile of you, to work out your creditworthiness, or for any purpose unrelated to running Life Admin for you.</p>

@@ -193,6 +193,7 @@ nav button{background:rgba(255,255,255,.7)!important}
 .card.hero{background:#fff6e0}
 .item{background:#fff}
 .item.ok{background:#e4f6ec}
+.havemine{margin:14px 0 0;color:var(--muted);font-size:15px}.lnk{background:none;border:0;padding:0;font:inherit;font-weight:600;color:#0f3d24;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .donerow{grid-column:1/4;display:flex;justify-content:flex-end;margin-top:2px}
 .dtick{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1.5px solid #cfe6d8;border-radius:999px;padding:6px 14px 6px 6px;font:600 15px Inter,sans-serif;color:#0f3d24;cursor:pointer}
 .dtick .ring{width:28px;height:28px;border-radius:50%;border:2px solid #17853d;display:grid;place-items:center;color:transparent;font-size:15px;transition:background .25s,color .25s}
@@ -336,6 +337,7 @@ document.addEventListener("scroll",function(){clearTimeout(window.__hsT);window.
     <h2>Let's get your life admin sorted</h2>
     <p>I'll make a private "Life Admin Tracker" sheet in your Google Drive, then look through your emails for MOTs, insurance renewals, energy and phone contracts and other bills. Anything I find comes to you to check first.</p>
     <div class="row"><button class="b p" id="go">Set me up</button></div>
+    <p class="havemine" id="haveMine" hidden>Already use Life Admin? <button class="lnk" id="findMine" type="button">Find my tracker in Google Drive</button></p>
     <p class="busy" id="sbusy"></p>
   </div>
 </section>
@@ -425,6 +427,7 @@ const vals=p=>p?.values||p?.content?.values||[];
 
 /* ---------- sheet ---------- */
 async function findSheet(){
+ try{const kept=localStorage.getItem("la_sheet_id");if(kept)return kept}catch(e){}
  const p=await call(GD,"search_files",{query:"title = "+q(TITLE)+" and mimeType = 'application/vnd.google-apps.spreadsheet' and owner = 'me' and trashed = false",pageSize:5,excludeContentSnippets:true});
  const f=(p?.files||p?.items||p?.content?.files||[])[0];return f?.id||null}
 async function loadAll(){
@@ -910,6 +913,7 @@ document.addEventListener("click",ev=>{const t=ev.target.closest("button");if(!t
  if(t.dataset.nopen||t.dataset.nedit||t.dataset.ncancel||t.dataset.nsave||t.dataset.ndel||t.dataset.padd)return noteAct(t);
  if(t.dataset.enterq){const q=$("qr"+t.dataset.enterq);if(q){q.hidden=false;$("q"+t.dataset.enterq)?.focus()}return}
  if(t.dataset.sort)return sorted(+t.dataset.sort,t);
+ if(t.id==="findMine")return findMine(t);
  if(t.dataset.done)return doneRen(+t.dataset.done,t);
  if(t.dataset.undo)return undoLast(t);
  if(t.dataset.rchange){const row=+t.dataset.rchange;$("snack")?.classList.remove("on");OPEN.add(row);REDIT.add(row);render();setTimeout(()=>{const el=$("re_e"+row);el?.scrollIntoView({behavior:"smooth",block:"center"});el?.focus()},40);return}
@@ -985,6 +989,10 @@ document.addEventListener("keydown",e=>{const i=tabs.findIndex(b=>b.getAttribute
 
 /* ---------- boot ---------- */
 function showApp(){const first=!!wtGet().new&&!wtGet().intro;$("setup").hidden=true;$("pages").hidden=false;$("nav").hidden=false;if(first){window.__wtHold=Date.now();try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}const home=()=>{try{$("pages").scrollLeft=0;go(0,true);window.scrollTo({top:0})}catch(e){}};home();[60,300,800,1500].forEach(t=>setTimeout(home,t))}render();const i=names.indexOf(location.hash.slice(1));if(!first&&i>0)setTimeout(()=>go(i,true),50)}
+async function findMine(btn){btn.disabled=true;
+ try{const id=await window.LA_pickFile({query:TITLE,title:"Pick your "+TITLE});if(!id){btn.disabled=false;return}
+  try{localStorage.setItem("la_sheet_id",id)}catch(e){}busy("Opening your tracker…");setTimeout(()=>location.reload(),400)}
+ catch(e){btn.disabled=false;flash("Couldn't open Google's file picker. Check your connection and try again.")}}
 async function setup(btn){btn.disabled=true;
  try{await createSheet();busy("");wls("la_wt",JSON.stringify({new:1}));wls("la_opens","1");wls("la_nlast","0");showApp();if(sample)await sweepEmails()}
  catch(e){btn.disabled=false;busy("");flash(errText(e,e?.server))}}
@@ -995,7 +1003,7 @@ async function boot(){
  try{busy("Looking for your tracker…");SHEET=await findSheet()}
  catch(e){busy("");$("start").hidden=false;flash(errText(e,GD));return}
  busy("");
- if(!SHEET){$("stamp").textContent="Welcome";$("start").hidden=false;return}
+ if(!SHEET){$("stamp").textContent="Welcome";$("start").hidden=false;if(window.LA_pickFile&&$("haveMine"))$("haveMine").hidden=false;return}
  showApp();$("stamp").textContent="Loading your tracker…";
  try{await loadAll()}catch(e){flash(errText(e,GS))}
  const em=D.stamp.find(r=>r[0]==="Emails");const d=em&&pdate(em[1]);
@@ -1114,7 +1122,7 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
  const PRIVACY='<div class="legal"><p><i>Last updated 1 December 2026</i></p>'+
  '<p><a href="https://wearelifeadmin.com/privacy.html" target="_blank" rel="noopener"><b>Read the full privacy policy</b></a></p>'+
  '<h3>The short version</h3><p>Your data stays in your own Google account. Your tracker is a spreadsheet in your Google Drive and your documents are in a folder there. We don\'t run a server that stores your information, and we never sell it or use it for advertising.</p>'+
- '<h3>What the app accesses</h3><p>Your name and email to sign you in. Google Sheets to keep your tracker. Google Drive to save documents you add and open statements you pick. Google Calendar, only if you tap Remind me, to add a reminder event. The app does not ask for access to your Gmail.</p>'+
+ '<h3>What the app accesses</h3><p>Your name and email to sign you in. Google Drive, but only the files Life Admin makes or you pick: your tracker, your documents folder and documents you add. It can\'t see the rest of your Drive. Google Calendar, only if you tap Remind me, to add a reminder event. The app does not ask for access to your Gmail.</p>'+
  '<h3>AI</h3><p>AI is only used when you ask it to read a statement or your emails, and only on what you choose. We don\'t use your Google data to train AI models, and we don\'t let anyone else do so. Using Life Admin in Claude? You can turn off Help improve Claude in Claude\'s Settings, under Privacy.</p>'+
  '<h3>Google Limited Use</h3><p>Life Admin\'s use and transfer of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements.</p>'+
  '<h3>No bank linking</h3><p>Life Admin never asks for your bank login. You choose which statements to give it.</p>'+
