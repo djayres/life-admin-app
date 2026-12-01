@@ -931,7 +931,10 @@ async function boot(){
  try{await loadAll()}catch(e){flash(errText(e,GS))}
  const em=D.stamp.find(r=>r[0]==="Emails");const d=em&&pdate(em[1]);
  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&SHEET)loadAll().catch(()=>{})});
- let awayAt=0;document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){awayAt=Date.now();return}if(awayAt&&Date.now()-awayAt>=30000){try{go(0,true);window.scrollTo({top:0})}catch{}}awayAt=0});
+ let awayAt=0,pickAt=0;document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest('input[type=file],label:has(input[type=file]),[data-w="1"]'))pickAt=Date.now()},true);document.addEventListener("change",e=>{if(e.target.type==="file")pickAt=0},true);
+ document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){awayAt=Date.now();return}const gone=awayAt?Date.now()-awayAt:0;awayAt=0;if(pickAt&&Date.now()-pickAt<600000){pickAt=0;return}
+  if(gone>=120000){try{location.replace(location.pathname+location.search)}catch{location.reload()}return}
+  if(gone>=30000){try{const sp=$("setp");if(sp){sp.remove();document.body.style.overflow=""}document.getElementById("wtour")?.remove();go(0,true);window.scrollTo({top:0})}catch{}}});
  if(!d||(today()-d)/864e5>=7)flash("It's been a week since your last email sweep. Tap “Sweep my emails now” to check for anything new.");
 }
 window.LA_api={get sheet(){return SHEET},get mcp(){return mcp},call,put,q,TABS,HEAD,setStatus,get D(){return D}};
