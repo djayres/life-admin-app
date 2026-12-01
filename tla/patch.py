@@ -77,5 +77,9 @@ rep("<p class=\"ver\">Life Admin '+VERSION+'</p>","<p class=\"ver\">TLA (trainin
 rep('It\'s been a week since your last email sweep. Tap “Sweep my emails now” to check for anything ne','It\'s been a week since the last demo sweep. Tap “Sweep the demo emails” to check for anything ne')
 # TLA demo data never goes into a real Google Calendar
 rep('function calOn(){return !!(window.LA_calReady&&LA_calReady())}','window.LA_NOCAL=1;function calOn(){return false}')
+# TLA: statement guide uses the demo statement, downloaded like a real one
+rep('<ol><li>Open your <b>banking app</b> (or online banking).</li><li>Find <b>Statements</b>. It\\\'s often under <b>⋯</b> or <b>More</b>.</li><li>Pick the <b>last 3 months</b> and tap <b>Download</b> or <b>Share as PDF</b>. It saves to your Downloads.</li><li>Come back here and tap <b>Choose my statement</b>.</li></ol>',
+    '<p class="tlanote" style="margin:6px 0 4px">Training copy: pretend the button below is your banking app.</p><ol><li>Tap <a class="b sm" href="demo-statement.pdf" download="Harbour-Bank-statement.pdf" style="display:inline-flex;align-items:center;min-height:34px;padding:0 12px;text-decoration:none">Download demo statement</a>. It saves to your Downloads, just like a real one.</li><li>Tap <b>Choose my statement</b> and pick <b>Harbour-Bank-statement.pdf</b> (usually at the top of Recent).</li></ol>')
+
 open('/home/claude/tla/app/index.html','w',encoding='utf-8').write(s)
 print("edits",n)
