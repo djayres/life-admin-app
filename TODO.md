@@ -1,6 +1,6 @@
 # Life Admin: to-do list
 
-Updated 1 Dec 2026. Backup point: `version-8/` (v1.8). Every hard save bumps the Settings version number by one (v1.9 next).
+Updated 1 Dec 2026. Backup point: `version-9/` (v1.9, last apricot look). Every hard save bumps the Settings version number by one (v1.10 next).
 
 ## First job, Tue 1 Dec
 - ~~"5 steps and you're away" walkthrough~~ built 1 Dec (card on Next up + tab tour); tweak after Darren tries it. Now 3 steps (sign in, statement, To check) + welcome lines + "shown around?" yes/no
