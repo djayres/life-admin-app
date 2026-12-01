@@ -74,7 +74,6 @@ rep('''    m.textContent="Done. Your tracker is empty. Reloading…";''',
     m.textContent="Done. TLA is reset. Reloading…";''')
 rep("<p class=\"ver\">Life Admin '+VERSION+'</p>","<p class=\"ver\">TLA (training copy of Life Admin '+VERSION+')</p>")
 
-rep('Tap “Sweep my emails now” to fill it from your ema','Tap “Sweep the demo emails” to fill it from the demo ema')
 rep('It\'s been a week since your last email sweep. Tap “Sweep my emails now” to check for anything ne','It\'s been a week since the last demo sweep. Tap “Sweep the demo emails” to check for anything ne')
 # TLA demo data never goes into a real Google Calendar
 rep('function calOn(){return !!(window.LA_calReady&&LA_calReady())}','window.LA_NOCAL=1;function calOn(){return false}')
