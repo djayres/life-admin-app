@@ -708,7 +708,7 @@ function wtSteps(){const w=wtGet();const stmt=w.stmt||(D.stamp||[]).some(r=>/sta
   ["Add a bank statement","A PDF from your banking app maps your regular payments.",stmt,"Add PDF",()=>{go(0);$("pdf").click()}],
   ["Review To check","Add what matters, leave off the rest.",w.check,"Open",()=>go(2)]]}
 function wtName(){const n=(wls("la_name")||"").trim().split(/\s+/)[0];if(n)return n;const e=(wls("la_email")||"").split("@")[0].replace(/[^a-z]/gi,"");return e?e[0].toUpperCase()+e.slice(1).toLowerCase():""}
-function wtIntro(){const w=wtGet();if(w.intro)return;const h=document.querySelector(".hello");if(!h)return;
+function wtIntro(){const w=wtGet();if(!w.new||w.intro)return;const h=document.querySelector(".hello");if(!h)return;
  const cov=["splash","onb","gsignin"].some(id=>{const e=document.getElementById(id);if(!e)return false;const c=getComputedStyle(e);return c.display!=="none"&&c.visibility!=="hidden"&&+c.opacity>0.05&&!e.hidden});
  const r=h.getBoundingClientRect(),pg=$("pages"),off=pg&&pg.scrollLeft>pg.clientWidth/2,hold=window.__wtHold&&Date.now()-window.__wtHold<1800;if(hold||cov||off||document.hidden||!h.offsetParent||r.bottom<0||r.left<-20||r.left>innerWidth*0.6){clearTimeout(window.__wtiT);window.__wtiT=setTimeout(wtIntro,400);return}
  wtSet("intro");const nm=wtName();const L=[["Welcome"+(nm?" "+esc(nm):"")+",","ready to have great life admin?"],["Super quick","3 step onboarding for you."],["Ready to begin?","We have laid out your 3 steps below for you."]];
@@ -720,7 +720,7 @@ function wtArrow(h){const c=$("wt");if(!c||c.hidden)return;const hr=h.getBoundin
  const a=Math.atan2(60,30),L2=14,hx1=x1-L2*Math.cos(a-0.5),hy1=y1-L2*Math.sin(a-0.5),hx2=x1-L2*Math.cos(a+0.5),hy2=y1-L2*Math.sin(a+0.5);
  const n=document.createElementNS("http://www.w3.org/2000/svg","svg");n.setAttribute("class","wtarr");n.setAttribute("width",W);n.setAttribute("height",H);n.setAttribute("viewBox","0 0 "+W+" "+H);n.style.left="0";n.style.top="0";
  n.innerHTML='<path class="ln1" d="'+d+'"/><path class="hd" d="M'+hx1+' '+hy1+' L'+x1+' '+y1+' L'+hx2+' '+hy2+'"/>';h.appendChild(n);const p1=n.querySelector(".ln1");p1.style.setProperty("--len",p1.getTotalLength());setTimeout(()=>n.remove(),2100)}
-function renderWT(){const el=$("wt");if(!el)return;const w=wtGet();if(w.done||w.hide){el.hidden=true;return}
+function renderWT(){const el=$("wt");if(!el)return;const w=wtGet();if(!w.new||w.done||w.hide){el.hidden=true;return}
  const st=wtSteps(),n=st.filter(x=>x[2]).length;el.hidden=false;if(n<3)wtIntro();
  if(n===3){el.innerHTML='<h3><em>You\'re away.</em>All set up.</h3><p class="note" style="margin:6px 0 0">Would you like to be shown around?</p><div class="yn"><button class="b p" id="wtYes">Yes please</button><button class="b" id="wtNo">No thanks</button></div>';$("wtYes").onclick=()=>{wtSet("done");wtTour()};$("wtNo").onclick=()=>wtSet("done");return}
  if(false){el.innerHTML='<h3><em>You\'re away.</em>Everything\'s set up.</h3><p class="note" style="margin:6px 0 10px">We\'ll keep an eye on your emails and nudge you before anything\'s due.</p><div class="row"><button class="b p" id="wtDone">Lovely, thanks</button></div>';$("wtDone").onclick=()=>wtSet("done");return}
@@ -905,9 +905,9 @@ let st;pages.addEventListener("scroll",()=>{clearTimeout(st);st=setTimeout(()=>{
 document.addEventListener("keydown",e=>{const i=tabs.findIndex(b=>b.getAttribute("aria-selected")==="true");if(e.key==="ArrowRight"&&i<tabs.length-1)go(i+1);if(e.key==="ArrowLeft"&&i>0)go(i-1)});
 
 /* ---------- boot ---------- */
-function showApp(){const first=!wtGet().intro;$("setup").hidden=true;$("pages").hidden=false;$("nav").hidden=false;if(first){window.__wtHold=Date.now();try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}const home=()=>{try{$("pages").scrollLeft=0;go(0,true);window.scrollTo({top:0})}catch(e){}};home();[60,300,800,1500].forEach(t=>setTimeout(home,t))}render();const i=names.indexOf(location.hash.slice(1));if(!first&&i>0)setTimeout(()=>go(i,true),50)}
+function showApp(){const first=!!wtGet().new&&!wtGet().intro;$("setup").hidden=true;$("pages").hidden=false;$("nav").hidden=false;if(first){window.__wtHold=Date.now();try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}const home=()=>{try{$("pages").scrollLeft=0;go(0,true);window.scrollTo({top:0})}catch(e){}};home();[60,300,800,1500].forEach(t=>setTimeout(home,t))}render();const i=names.indexOf(location.hash.slice(1));if(!first&&i>0)setTimeout(()=>go(i,true),50)}
 async function setup(btn){btn.disabled=true;
- try{await createSheet();showApp();if(sample)await sweepEmails();else flash("Your tracker is ready. Tap “Sweep the demo emails” to fill it from the demo emails.")}
+ try{await createSheet();wls("la_wt",JSON.stringify({new:1}));showApp();if(sample)await sweepEmails();else flash("Your tracker is ready. Tap “Sweep the demo emails” to fill it from the demo emails.")}
  catch(e){btn.disabled=false;busy("");flash(errText(e,e?.server))}}
 async function boot(){
  const [m,s]=await Promise.all([window.claude?.use("mcp").catch(()=>null),window.claude?.use("sample").catch(()=>null)]);
