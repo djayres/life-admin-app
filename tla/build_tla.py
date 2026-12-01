@@ -18,7 +18,7 @@ assert _nf==1
 h=h.replace('</title>','</title>\n'+head,1)
 css='''#gsignin{position:fixed;inset:0;z-index:99;background:linear-gradient(180deg,#ffb066 0%,#ffc07f 35%,#ffcf98 65%,#ffe4c7 90%,#fbf6ea 100%);color:#0f3d24;display:grid;place-items:center;padding:24px;text-align:center}
 #gsignin .gs-in{max-width:340px}#gsignin img{border-radius:22px;box-shadow:0 12px 30px rgba(120,60,90,.18)}#gsignin h1{font:800 40px "Inter Tight",sans-serif;letter-spacing:-.05em;margin:18px 0 8px}#gsignin p{opacity:.9;line-height:1.5}
-#gsbtn{margin:18px 0 14px;min-height:52px;padding:0 28px;border-radius:26px;border:0;background:#0f3d24;color:#fff;font:800 17px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}#gsignin small{opacity:.75;display:block}#gsbtn{display:block;margin:18px auto 14px}
+#gsbtn{margin:18px 0 14px;min-height:52px;padding:0 28px;border-radius:26px;border:0;background:#0f3d24;color:#fff;font:800 17px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}#gsignin small{opacity:.75;display:block}#gsignin .gs-priv{margin:14px 0 0}#gsignin .gs-priv a{color:#0f3d24;font-weight:600;text-underline-offset:3px}#gsbtn{display:block;margin:18px auto 14px}
 #a2hs{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:50;background:#0f3d24;color:#fff;border-radius:14px;padding:12px 44px 12px 14px;font-size:14px;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.3)}#a2hs button.x{position:absolute;right:6px;top:6px;background:none;border:0;color:#fff;font-size:20px;min-width:36px;min-height:36px}
 header{padding-top:max(14px,env(safe-area-inset-top))}
 #splash{position:fixed;inset:0;z-index:98;background:linear-gradient(180deg,#ffb066 0%,#ffc07f 35%,#ffcf98 65%,#ffe4c7 90%,#fbf6ea 100%);color:#0f3d24;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;text-align:center;padding:0;transition:opacity .45s;background:#ffe2c4}
@@ -73,7 +73,7 @@ tail='''<script>
 h=h.replace('</body>',tail,1)
 os.makedirs(OUT,exist_ok=True)
 open(OUT+'/index.html','w').write(h)
-for f in ['shell.js','pdf.min.js','pdf.worker.min.js','family.jpg','sun.svg','family2.webp','pom.webp','logo-tile.webp','ad.mp4','ad-poster.jpg','la-badge.png','splash-192.png','splash-512.png']: shutil.copy(SRC+'/'+f,OUT+'/'+f)
+for f in ['shell.js','pdf.min.js','pdf.worker.min.js','family.jpg','sun.svg','family2.webp','pom.webp','logo-tile.webp','ad.mp4','ad-poster.jpg','la-badge.png','splash-192.png','splash-512.png','privacy.html']: shutil.copy(SRC+'/'+f,OUT+'/'+f)
 if not os.path.exists(OUT+'/config.js'): open(OUT+'/config.js','w').write('window.LA_CLIENT_ID="";\n')
 open(OUT+'/manifest.json','w').write('{"name":"TLA: Training Life Admin","short_name":"TLA","id":"/TLA/","start_url":"/TLA/","scope":"/TLA/","display":"standalone","background_color":"#ffb066","theme_color":"#ffb066","icons":[{"src":"splash-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"splash-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"maskable"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}')
 open(OUT+'/sw.js','w').write("self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('activate',e=>self.clients.claim());self.addEventListener('fetch',e=>{if(e.request.mode==='navigate')e.respondWith(fetch(e.request,{cache:'no-cache'}).catch(()=>fetch(e.request)))});\n")

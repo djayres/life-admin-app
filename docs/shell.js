@@ -57,7 +57,8 @@
       s.innerHTML = '<div class="gs-in"><img src="icon-192.png" alt="" width="96" height="96"><h1>Life Admin</h1>'
         + '<p>Your renewals, bills, documents and family notes, kept in your own Google Drive.</p>'
         + (CLIENT_ID ? '<button id="gsbtn">Sign in with Google</button>' : '<p><b>Not set up yet:</b> the Google sign-in key hasn’t been added.</p>')
-        + '<small>Only you can see your data. It stays in your Google account.</small></div>';
+        + '<small>Only you can see your data. It stays in your Google account.</small>'
+        + '<p class="gs-priv"><a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></p></div>';
       document.body.appendChild(s);
       var b = document.getElementById("gsbtn"); if (b) b.onclick = function(){ signIn(false); };
     });
