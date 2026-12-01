@@ -77,7 +77,7 @@
         if (Date.now() - last > 120000) { ls("la_reauth_at", String(Date.now())); signIn(true); }
         else { ls("la_email", null); window.LA_showError && LA_showError("Google sign-in didn\u2019t stick. Tap below to sign in again.", true); }
         throw {code:"needs_reauth", server:"Google"}; }
-      if (r.status === 403) { window.LA_showError && LA_showError("Google says Life Admin doesn\u2019t have permission to your Drive or Sheets. Sign in again and tick ALL the boxes on Google\u2019s screen.", true); }
+      if (r.status === 403) { window.LA_showError && LA_showError("Life Admin needs permission to its files in your Google Drive. Tap below, sign in again and tick the Google Drive box on Google\u2019s screen.", true); }
       return r.text().then(function(t){
         var j; try { j = t ? JSON.parse(t) : {}; } catch(e) { j = {raw:t}; }
         if (!r.ok) throw {code:"tool_error", server:"Google", message:(j.error && j.error.message) || ("HTTP " + r.status)};
