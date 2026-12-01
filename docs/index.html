@@ -722,7 +722,7 @@ function wtName(){const n=(wls("la_name")||"").trim().split(/\s+/)[0];if(n)retur
 function wtIntro(){const w=wtGet();if(!w.new||w.intro)return;const h=document.querySelector(".hello");if(!h)return;
  const cov=["splash","onb","gsignin"].some(id=>{const e=document.getElementById(id);if(!e)return false;const c=getComputedStyle(e);return c.display!=="none"&&c.visibility!=="hidden"&&+c.opacity>0.05&&!e.hidden});
  const r=h.getBoundingClientRect(),pg=$("pages"),off=pg&&pg.scrollLeft>pg.clientWidth/2,hold=window.__wtHold&&Date.now()-window.__wtHold<1800;if(hold||cov||off||document.hidden||!h.offsetParent||r.bottom<0||r.left<-20||r.left>innerWidth*0.6){clearTimeout(window.__wtiT);window.__wtiT=setTimeout(wtIntro,400);return}
- wtSet("intro");const nm=wtName();const L=[["Welcome"+(nm?" "+esc(nm):"")+",","ready to have great life admin?"],["Super quick","3 step onboarding for you."],["Ready to begin?","We have laid out your 3 steps below for you."]];
+ wtSet("intro");const nm=wtName();const L=[["Welcome"+(nm?" "+esc(nm):"")+",","ready to have great life admin?"],["Super quick","3 step onboarding for you."]];
  const o=document.createElement("div");o.className="wti";h.appendChild(o);h.classList.add("wtp-on");
  L.forEach((l,i)=>setTimeout(()=>{o.innerHTML='<div class="ln"><em>'+l[0]+'</em>'+l[1]+'</div>'},i*3600));
  setTimeout(()=>{o.remove();wtArrow(h);setTimeout(()=>h.classList.remove("wtp-on"),2000)},L.length*3600)}
