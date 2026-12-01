@@ -721,7 +721,7 @@ function wtSteps(){const w=wtGet();const stmt=w.stmt||(D.stamp||[]).some(r=>/sta
 function wtName(){const n=(wls("la_name")||"").trim().split(/\s+/)[0];if(n)return n;const e=(wls("la_email")||"").split("@")[0].replace(/[^a-z]/gi,"");return e?e[0].toUpperCase()+e.slice(1).toLowerCase():""}
 function wtIntro(){const w=wtGet();if(w.intro)return;const h=document.querySelector(".hello");if(!h)return;
  const cov=["splash","onb","gsignin"].some(id=>{const e=document.getElementById(id);if(!e)return false;const c=getComputedStyle(e);return c.display!=="none"&&c.visibility!=="hidden"&&+c.opacity>0.05&&!e.hidden});
- const r=h.getBoundingClientRect();if(cov||document.hidden||!h.offsetParent||r.bottom<0){clearTimeout(window.__wtiT);window.__wtiT=setTimeout(wtIntro,400);return}
+ const r=h.getBoundingClientRect(),pg=$("pages"),off=pg&&pg.scrollLeft>pg.clientWidth/2;if(cov||off||document.hidden||!h.offsetParent||r.bottom<0||r.left<-20||r.left>innerWidth*0.6){clearTimeout(window.__wtiT);window.__wtiT=setTimeout(wtIntro,400);return}
  wtSet("intro");const nm=wtName();const L=[["Welcome"+(nm?" "+esc(nm):"")+",","ready to have great life admin?"],["Super quick","3 step onboarding for you."],["Ready to begin?","We have laid out your 3 steps below for you."]];
  const o=document.createElement("div");o.className="wti";h.appendChild(o);h.classList.add("wtp-on");
  L.forEach((l,i)=>setTimeout(()=>{o.innerHTML='<div class="ln"><em>'+l[0]+'</em>'+l[1]+'</div>'},i*3600));
@@ -915,7 +915,7 @@ let st;pages.addEventListener("scroll",()=>{clearTimeout(st);st=setTimeout(()=>{
 document.addEventListener("keydown",e=>{const i=tabs.findIndex(b=>b.getAttribute("aria-selected")==="true");if(e.key==="ArrowRight"&&i<tabs.length-1)go(i+1);if(e.key==="ArrowLeft"&&i>0)go(i-1)});
 
 /* ---------- boot ---------- */
-function showApp(){$("setup").hidden=true;$("pages").hidden=false;$("nav").hidden=false;render();const i=names.indexOf(location.hash.slice(1));if(i>0)setTimeout(()=>go(i,true),50)}
+function showApp(){$("setup").hidden=true;$("pages").hidden=false;$("nav").hidden=false;render();const i=names.indexOf(location.hash.slice(1));if(!wtGet().intro){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}setTimeout(()=>go(0,true),50)}else if(i>0)setTimeout(()=>go(i,true),50)}
 async function setup(btn){btn.disabled=true;
  try{await createSheet();showApp();if(sample)await sweepEmails();else flash("Your tracker is ready. Tap “Sweep my emails now” to fill it from your emails.")}
  catch(e){btn.disabled=false;busy("");flash(errText(e,e?.server))}}
