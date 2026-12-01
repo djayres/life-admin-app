@@ -3,7 +3,8 @@
 Updated 30 Nov 2026. Backup point: `version-7/` (v1.7). Every hard save bumps the Settings version number by one (v1.8 next).
 
 ## First job, Tue 1 Dec
-- ~~"5 steps and you're away" walkthrough~~ built 1 Dec (card on Next up + tab tour); tweak after Darren tries it
+- ~~"5 steps and you're away" walkthrough~~ built 1 Dec (card on Next up + tab tour); tweak after Darren tries it. Now 3 steps (sign in, statement, To check) + welcome lines + "shown around?" yes/no
+- Later: walkthrough step 4, turn on reminders (left out to keep onboarding short)
 
 ## To discuss (1 Dec)
 - **Voice reminders (important):** hold down a mic button anywhere in the app and say e.g. "remind me to book an MOT for my wife's car"; it becomes a reminder/to-do (who, what, when), filed in the right place. Build in TLA too.
