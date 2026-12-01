@@ -7,6 +7,7 @@ Updated 1 Dec 2026. Backup point: `version-9/` (v1.9, last apricot look). Every 
 - Later: walkthrough step 4, turn on reminders (left out to keep onboarding short)
 
 ## To discuss (1 Dec)
+- **New layout (parked 1 Dec)**: "Life, sorted." headline, next-7-days strip, big Coming up card (Done + Hand it over), Money / Family / To check tiles, bottom tab bar Today · Money · ＋ · Family · You. Dress in storm & mink, not the bright mock-up colours.
 - **Hand it over (partner sharing)** (1 Dec idea): link one partner; offer a single card or family date; they accept (card turns mint green, shows who and when); they mark it done (you see that too). Nobody sees anything you haven't offered. Likely built on a Google Calendar invite + a small shared "Handovers" sheet, so no server.
 - **Voice reminders (important):** hold down a mic button anywhere in the app and say e.g. "remind me to book an MOT for my wife's car"; it becomes a reminder/to-do (who, what, when), filed in the right place. Build in TLA too.
 - New tabs for the Life Admin automation project: a Family tab, a Clubs tab, and a Holidays tab (or call it Travel)

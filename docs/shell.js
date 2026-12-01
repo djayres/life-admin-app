@@ -34,9 +34,9 @@
   window.LA_showError = function(msg, withSignIn){
     var go=function(){var sp=document.getElementById("splash");if(sp)sp.remove();
       var d=document.getElementById("laerr")||document.createElement("div");d.id="laerr";
-      d.style.cssText="position:fixed;left:12px;right:12px;top:max(12px,env(safe-area-inset-top));z-index:100;background:#fff;color:#7a1414;border-radius:14px;padding:14px 16px;box-shadow:0 8px 30px rgba(0,0,0,.25);font:15px/1.45 system-ui,sans-serif";
+      d.style.cssText="position:fixed;left:12px;right:12px;top:max(12px,env(safe-area-inset-top));z-index:100;background:#ffffff;color:#5f2c27;border-radius:14px;padding:14px 16px;box-shadow:0 8px 30px rgba(0,0,0,.25);font:15px/1.45 system-ui,sans-serif";
       d.textContent=msg;
-      if(withSignIn){var b=document.createElement("button");b.textContent="Sign in with Google";b.style.cssText="display:block;margin-top:10px;min-height:44px;padding:0 18px;border-radius:22px;border:0;background:#0a6136;color:#fff;font:700 15px system-ui,sans-serif";b.onclick=function(){ls("la_tok",null);ls("la_email",null);ls("la_silent_failed",null);ls("la_reauth_at",null);signIn(false)};d.appendChild(b)}
+      if(withSignIn){var b=document.createElement("button");b.textContent="Sign in with Google";b.style.cssText="display:block;margin-top:10px;min-height:44px;padding:0 18px;border-radius:22px;border:0;background:#2c3e50;color:#ffffff;font:700 15px system-ui,sans-serif";b.onclick=function(){ls("la_tok",null);ls("la_email",null);ls("la_silent_failed",null);ls("la_reauth_at",null);signIn(false)};d.appendChild(b)}
       document.body.appendChild(d);if(withSignIn){var st=document.getElementById("start");if(st)st.hidden=true}};
     if(document.body)go();else document.addEventListener("DOMContentLoaded",go);
   };
@@ -157,7 +157,7 @@
     var url = window.LA_CLAUDE_URL || (em === "djayres1@gmail.com" ? DARREN : SHARED);
     var m = document.getElementById("msg");
     var w = null; try { w = window.open(url, "_blank"); } catch (e) {}
-    if (m) { m.innerHTML = what + " use Claude’s AI, which runs in the Claude app for now. " + (w ? "I’ve opened Life Admin in Claude: do it there, then come back here to see the results." : "") + ' <a href="' + url + '" target="_blank" rel="noopener" style="font-weight:700;color:#0f3d24">Open Life Admin in Claude</a>'; try { m.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {} }
+    if (m) { m.innerHTML = what + " use Claude’s AI, which runs in the Claude app for now. " + (w ? "I’ve opened Life Admin in Claude: do it there, then come back here to see the results." : "") + ' <a href="' + url + '" target="_blank" rel="noopener" style="font-weight:700;color:#1e2b38">Open Life Admin in Claude</a>'; try { m.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {} }
   };
 
   // 5. Remember who signed in (for the silent refresh and the right Claude link)

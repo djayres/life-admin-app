@@ -12,7 +12,7 @@ rep('const GM="Gmail", GD="Google Drive", GS="Google Sheets", GC="Google Calenda
     'const GM="Gmail", GD="Google Drive", GS="Google Sheets", GC="Google Calendar", TITLE="TLA Demo Tracker";\n/* TLA: training/demo clone. Reads demo emails from Drive folder "TLA Demo Emails", never Gmail, and uses its own TLA Demo Tracker sheet. */')
 # header badge
 rep('<h1>Life admin</h1></div>','<h1>Life admin <span class="tlab">TLA</span></h1></div>')
-rep('</style>\n</head>','.tlab{display:inline-block;vertical-align:middle;margin-left:6px;padding:3px 8px 2px;border-radius:999px;background:#0f3d24;color:#fff;font:800 11px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.06em}\n.tlanote{font-size:13px!important;color:var(--muted);margin:6px 0 0}\n</style>\n</head>')
+rep('</style>\n</head>','.tlab{display:inline-block;vertical-align:middle;margin-left:6px;padding:3px 8px 2px;border-radius:999px;background:#1e2b38;color:#ffffff;font:800 11px/1.2 Montserrat,system-ui,sans-serif;letter-spacing:.06em}\n.tlanote{font-size:13px!important;color:var(--muted);margin:6px 0 0}\n</style>\n</head>')
 # setup text
 rep('<p>I\'ll make a private "Life Admin Tracker" sheet in your Google Drive, then look through your emails for MOTs, insurance renewals, energy and phone contracts and other bills. Anything I find comes to you to check first.</p>',
     '<p>This is <b>TLA</b>, the training copy of Life Admin. I\'ll make a separate "TLA Demo Tracker" sheet in your Google Drive, then read the sample emails in your <b>TLA Demo &gt; TLA Demo Emails</b> folder, just like a real email sweep. Your real tracker and Gmail aren\'t touched.</p>')

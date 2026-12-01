@@ -7,45 +7,39 @@
 <meta name="description" content="How Life Admin uses, stores and protects your information, including the Google data it accesses.">
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--cream:#fbf6ea;--peach:#ffe6d2;--apricot:#f59a5b;--deep:#d0631c;--ink:#1d1a16;--muted:#5f5a52;--line:#efe4d2}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:var(--deep);text-underline-offset:3px}
-.top{background:linear-gradient(180deg,var(--peach),var(--cream));padding:48px 22px 34px;text-align:center}
-.top img{width:72px;height:72px;border-radius:18px;box-shadow:0 6px 20px rgba(208,99,28,.18)}
-.script{font:italic 500 30px/1.2 Lora,Georgia,serif;color:var(--deep);margin:18px 0 6px}
-h1{font:700 34px/1.15 Inter,sans-serif;margin:0;letter-spacing:-.02em}
-.date{color:var(--muted);font-size:15px;margin-top:10px}
-main{max-width:760px;margin:0 auto;padding:8px 22px 60px}
-.short{background:#fff;border:1px solid var(--line);border-left:6px solid var(--apricot);border-radius:16px;padding:20px 22px;margin:6px 0 28px}
-.short h2{margin-top:0}
-.short ul{margin:0;padding-left:20px}
-.short li{margin:6px 0}
-nav.toc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 22px;margin-bottom:30px;font-size:15px}
-nav.toc ol{margin:6px 0 0;padding-left:22px;columns:2;column-gap:28px}
-nav.toc li{margin:3px 0;break-inside:avoid}
-h2{font:700 23px/1.25 Inter,sans-serif;margin:38px 0 10px;letter-spacing:-.01em;scroll-margin-top:16px}
-h2 .n{color:var(--apricot);margin-right:8px}
-h3{font:600 18px/1.3 Inter,sans-serif;margin:22px 0 6px}
-p,li{color:var(--ink)}
-.tbl{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:15px;margin:12px 0}
+:root{--st9:#141d26;--st8:#1e2b38;--st6:#3b5064;--mk6:#85736a;--mk4:#b8a89f;--mk2:#e4dcd6;--mk1:#efe9e5;--mk0:#f7f4f2;--ink:#1e2b38;--muted:#5d6873;--line:#e2dad4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--mk1);color:var(--ink);font:500 16px/1.65 Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--st6);text-underline-offset:3px;font-weight:600}
+.top{background:radial-gradient(120% 90% at 85% 0%,var(--st6) 0%,var(--st8) 55%,var(--st9) 100%);color:#fff;padding:44px 22px 40px;text-align:center}
+.top img{width:68px;height:68px;border-radius:16px;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.script{font:700 12px/1.3 Montserrat,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--mk4);margin:22px 0 10px}
+h1{font:800 34px/1.1 Montserrat,sans-serif;margin:0;letter-spacing:-.035em;color:#fff}
+.date{color:#9fb0be;font-size:14px;margin-top:12px}
+main{max-width:760px;margin:0 auto;padding:22px 22px 64px}
+.short{background:#fff;border:1px solid var(--line);border-left:4px solid var(--st8);border-radius:14px;padding:20px 22px;margin:6px 0 26px}
+.short h2{margin-top:0}.short ul{margin:0;padding-left:20px}.short li{margin:7px 0}
+nav.toc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 22px;margin-bottom:30px;font-size:14.5px}
+nav.toc ol{margin:8px 0 0;padding-left:22px;columns:2;column-gap:28px}nav.toc li{margin:3px 0;break-inside:avoid}
+h2{font:800 22px/1.25 Montserrat,sans-serif;margin:40px 0 10px;letter-spacing:-.025em;scroll-margin-top:16px}
+h2 .n{color:var(--mk6);margin-right:10px;font-weight:700}
+h3{font:700 17px/1.3 Montserrat,sans-serif;margin:22px 0 6px}
+.tbl{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14.5px;margin:12px 0}
 .tbl th,.tbl td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
-.tbl th{background:var(--peach);font-weight:600}
-.tbl tr:last-child td{border-bottom:0}
+.tbl th{background:var(--st8);color:#fff;font-weight:700}.tbl tr:last-child td{border-bottom:0}
 .tbl code{font-size:12.5px;color:var(--muted);word-break:break-all}
-.note{background:var(--peach);border-radius:14px;padding:14px 18px;margin:14px 0}
-.lu{background:#fff;border:2px solid var(--apricot);border-radius:14px;padding:16px 20px;margin:14px 0;font-weight:500}
+.note{background:var(--mk2);border-radius:12px;padding:14px 18px;margin:14px 0}
+.lu{background:#fff;border:2px solid var(--st8);border-radius:12px;padding:16px 20px;margin:14px 0;font-weight:600}
 footer{text-align:center;color:var(--muted);font-size:14px;padding:26px 22px 40px;border-top:1px solid var(--line)}
-@media (max-width:560px){h1{font-size:28px}.script{font-size:25px}nav.toc ol{columns:1}.tbl th:nth-child(3),.tbl td:nth-child(3){display:none}}
+@media (max-width:560px){h1{font-size:28px}nav.toc ol{columns:1}.tbl th:nth-child(3),.tbl td:nth-child(3){display:none}}
 </style>
 </head>
 <body>
 <header class="top">
 <img src="icon-192.png" alt="Life Admin">
-<p class="script">Your life, kept private.</p>
+<p class="script">Your life, kept private</p>
 <h1>Life Admin privacy policy</h1>
 <p class="date">Last updated 1 December 2026</p>
 </header>
