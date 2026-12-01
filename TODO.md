@@ -11,7 +11,7 @@ Updated 1 Dec 2026. Backup point: `version-8/` (v1.8). Every hard save bumps the
 - New tabs for the Life Admin automation project: a Family tab, a Clubs tab, and a Holidays tab (or call it Travel)
 
 ## Next up (in order)
-1. **Privacy policy and "Keep your AI private" page.** Every app store needs its web address, and so do Google's verification and Jo's GDPR question.
+1. ~~**Privacy policy and "Keep your AI private" page.**~~ Live 1 Dec at djayres.github.io/life-admin-app/privacy.html (also TLA/privacy.html), linked from the sign-in screen and Settings. Darren to read it. Needs moving to Life Admin's own domain before Google verification (Google wants a domain you own).
 2. **Google sign-in verification, with narrower permissions.** Removes the "unverified app" warning. Include the Calendar permission (`calendar.events`).
 3. **Microsoft Store (Windows).** Free individual developer account (ID and selfie check). Package the existing app with PWABuilder ("Package For Stores"). Our first live store launch.
 4. **Google Play (Android).** One-off $25 developer fee. Same PWABuilder route (Android package).
