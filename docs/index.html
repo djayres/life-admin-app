@@ -192,7 +192,7 @@ body{background:linear-gradient(180deg,#ffb066 0,#ffbf80 160px,#ffcd96 340px,#ff
 nav button{background:rgba(255,255,255,.7)!important}
 .card.hero{background:#fff6e0}
 .item{background:#fff}
-.item.ok{background:#e4f6ec}.nfoot{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;padding:0 14px 12px}.nfoot .shb{margin-right:auto}.note-card.shok{background:#e8f8ef!important;box-shadow:inset 0 0 0 2px #7fd1ae}.note-card.shwait{box-shadow:inset 0 0 0 2px #ffc9a3}
+.item.ok{background:#e4f6ec}.card.q[data-qfold]{cursor:pointer}.card.q.fold{padding-top:14px;padding-bottom:14px}.card.q .top{align-items:center}.qchev{color:#0f3d24;opacity:.55;font-size:14px;width:14px;flex:none}.qhint{display:block;background:none;border:0;padding:4px 0 0 22px;font:inherit;font-size:14px;color:var(--muted);text-align:left;cursor:pointer;width:100%}.nfoot{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;padding:0 14px 12px}.nfoot .shb{margin-right:auto}.note-card.shok{background:#e8f8ef!important;box-shadow:inset 0 0 0 2px #7fd1ae}.note-card.shwait{box-shadow:inset 0 0 0 2px #ffc9a3}
 .fsub{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px 6px;scrollbar-width:none}.fsub::-webkit-scrollbar{display:none}
 .fchip{flex:none;min-height:40px;padding:0 16px;border-radius:20px;border:1.5px solid #e9dcc8;background:#fff;color:#0f3d24;font:700 15px Inter,system-ui,sans-serif;cursor:pointer}
 .fchip.on{background:#0f3d24;border-color:#0f3d24;color:#fff}.fchip.add{min-width:44px;padding:0 12px;font-size:18px}
@@ -668,13 +668,14 @@ function renderCosts(){
  const bar=(n,v,m)=>`<div class="bar"><span class="n">${esc(n)}</span><span class="v">${gbp(v)}</span><span class="t"><i style="width:${(v/max*100).toFixed(1)}%"></i></span><span class="m">${esc(m)}</span></div>`;
  $("bills").innerHTML=bills.sort((a,b)=>money(b[4])-money(a[4])).map(r=>bar(r[0],money(r[4]),[r[1],r[3]&&"due "+r[3],r[5]].filter(Boolean).join(" · "))).join("")||`<div class="empty">No monthly bills yet.</div>`;
  $("yearly").innerHTML=yearly.map(r=>bar(r[0],money(r[6])/12,gbp(money(r[6]))+" a year · "+(r[2]||""))).join("")||`<div class="empty">None yet.</div>`}
+const QOPEN=new Set();
 function renderReview(){
  const rows=D.rev.slice(1).map((r,i)=>({r,row:i+2})).filter(x=>x.r[1]);
  const open=rows.filter(x=>!x.r[6]),done=rows.filter(x=>x.r[6]);
  $("pip").hidden=!open.length;$("pip").textContent=open.length;
- $("qs").innerHTML=open.map(x=>{const r=x.r;return `<div class="card q${shCls("rev",x.row)?" sh"+shCls("rev",x.row):""}"><div class="top"><b>${esc(r[1])}</b><span class="amt">${money(r[2])?gbp(money(r[2])):""}</span>${edBtn("rev",x.row,r[1])}</div>${shBadge("rev",x.row)}
-  <p>${esc([r[3],r[4]&&"last "+r[4],r[9]&&"due "+r[9]].filter(Boolean).join(" · "))}<br>${esc(r[5])}</p><input id="n${x.row}" placeholder="Optional note" aria-label="Note for ${esc(r[1])}">
-  <div class="row"><button class="b p" data-dec="Add" data-row="${x.row}">Add to my list</button><button class="b" data-dec="Leave off" data-row="${x.row}">Leave off</button></div></div>`}).join("")||`<div class="empty">✓ Nothing to check. You're up to date.</div>`;
+ $("qs").innerHTML=open.map(x=>{const r=x.r,o=QOPEN.has(x.row);return `<div class="card q${shCls("rev",x.row)?" sh"+shCls("rev",x.row):""}${o?"":" fold"}" data-qfold="${x.row}"><div class="top"><span class="qchev" aria-hidden="true">${o?"▾":"▸"}</span><b>${esc(r[1])}</b><span class="amt">${money(r[2])?gbp(money(r[2])):""}</span>${edBtn("rev",x.row,r[1])}</div>${shBadge("rev",x.row)}
+  ${o?"":`<button class="qhint" aria-expanded="false">${esc(r[3]||"Tap to see more")}</button>`}<div class="qbody"${o?"":" hidden"}><p>${esc([r[3],r[4]&&"last "+r[4],r[9]&&"due "+r[9]].filter(Boolean).join(" · "))}<br>${esc(r[5])}</p><input id="n${x.row}" placeholder="Optional note" aria-label="Note for ${esc(r[1])}">
+  <div class="row"><button class="b p" data-dec="Add" data-row="${x.row}">Add to my list</button><button class="b" data-dec="Leave off" data-row="${x.row}">Leave off</button></div></div></div>`}).join("")||`<div class="empty">✓ Nothing to check. You're up to date.</div>`;
  $("doneH").hidden=!done.length;
  $("answered").innerHTML=done.slice(-15).reverse().map(x=>`<div class="done">${esc(x.r[1])}: <b>${esc(x.r[6])}</b>${/^leave off/i.test(x.r[6]||"")?`<button class="b sm redo" data-redo="${x.row}">Edit</button>`:/^add/i.test(x.r[6]||"")?`<small> · remove it from your list if it was a mistake</small>`:""}</div>`).join("")}
 async function reopen(row,btn){btn.disabled=true;try{await put(q(TABS.rev)+"!G"+row+":H"+row,[["",""]]);const r=D.rev[row-1];r[6]="";r[7]="";await log("Reopened "+r[1],"Back in To check");render();flash(r[1]+" is back in To check.")}catch(e){btn.disabled=false;flash(errText(e,GS))}}
@@ -1021,7 +1022,7 @@ async function shSend(btn){const [k,rs]=btn.dataset.shsend.split(":"),row=+rs;co
  try{await shSet(k,row,{st:"off",who,em,at:new Date().toISOString()});shMail(k,row,who,em,note);sheetClose();Promise.resolve(log("Shared",who+": "+itemTitle(k,row))).catch(()=>{});render();flash("Sent to "+who+". It turns green when they say yes.")}catch(e){btn.disabled=false;say(errText(e,GS))}}
 async function sorted(row,btn){btn.disabled=true;const v="Sorted "+uk(new Date());
  try{await put(q(TABS.ren)+"!I"+row,[[v]]);D.ren[row-1][8]=v;render()}catch(e){btn.disabled=false;flash(errText(e,GS))}}
-document.addEventListener("click",ev=>{const t=ev.target.closest("button");if(!t)return;
+document.addEventListener("click",ev=>{{const c=ev.target.closest&&ev.target.closest("[data-qfold]");if(c&&!ev.target.closest(".edbtn,input,textarea,[data-dec],a,.shb")){const r=+c.dataset.qfold;QOPEN.has(r)?QOPEN.delete(r):QOPEN.add(r);renderReview();return}}const t=ev.target.closest("button");if(!t)return;
  if(t.dataset.i!==undefined)return go(+t.dataset.i);
  if(t.dataset.open){const row=+t.dataset.open;if(t.dataset.go){OPEN.add(row);render();setTimeout(()=>document.querySelector(`#list [data-open="${row}"]`)?.scrollIntoView({behavior:"smooth",block:"center"}),30);return}OPEN.has(row)?OPEN.delete(row):OPEN.add(row);render();return}
  if(t.dataset.quote)return saveQuote(+t.dataset.quote,t);
