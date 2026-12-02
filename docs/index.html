@@ -975,8 +975,12 @@ function shareFor(k,row){const ps=peopleList().filter(p=>p.toLowerCase()!==Strin
  <button class="b p esend" data-shsend="${k}:${row}">Send it over</button><p class="nt" id="shMsg">They get an email from you with the details. When they say yes, tap “said yes” and it turns green.</p>`);
  window.__shm=mails}
 function firstName(){try{return String(localStorage.getItem("la_name")||"").trim().split(/\s+/)[0]}catch(e){return""}}
+function shLink(k,row,note){const t=String(itemTitle(k,row)||""),full=String(itemLine(k,row)||"");let body=full.startsWith(t)?full.slice(t.length).replace(/^[\s,:]+/,""):full;if(body.length>700)body=body.slice(0,700)+"…";
+ const o={f:firstName()||"",e:(localStorage.getItem("la_email")||""),t:t,b:body,n:note||""};
+ const enc=btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+ const base=/wearelifeadmin\.com$/.test(location.hostname)?location.origin+"/":"https://wearelifeadmin.com/";return base+"s.html#"+enc}
 function shMail(k,row,who,em,note){const me=firstName()||"me";const sub="Can you take this one? "+itemTitle(k,row);
- const body=`Hi ${who},\n\n${note?note+"\n\n":""}Could you take this off my plate?\n\n${itemLine(k,row)}\n\nJust reply “yes” and it's yours.\n\nThanks,\n${me}\n\n(Sent from Life Admin, wearelifeadmin.com)`;
+ const body=`Hi ${who},\n\n${note?note+"\n\n":""}Could you take this off my plate?\n\n${itemLine(k,row)}\n\n👉 Tap to say yes or no:\n${shLink(k,row,note)}\n\n(Or just reply “yes”.)\n\nThanks,\n${me}\n\n(Sent with Life Admin, wearelifeadmin.com)`;
  const a=document.createElement("a");a.href="mailto:"+encodeURIComponent(em)+"?subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(body);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()}
 let EUNDO=null;
 function noteTag(row){const r=D.notes[row-1]||[];return"From "+r[0]+"'s note: "+r[1]}
