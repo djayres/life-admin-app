@@ -192,7 +192,7 @@ body{background:linear-gradient(180deg,#ffb066 0,#ffbf80 160px,#ffcd96 340px,#ff
 nav button{background:rgba(255,255,255,.7)!important}
 .card.hero{background:#fff6e0}
 .item{background:#fff}
-.item.ok{background:#e4f6ec}
+.item.ok{background:#e4f6ec}.nfoot{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;padding:0 14px 12px}.nfoot .shb{margin-right:auto}.note-card.shok{background:#e8f8ef!important;box-shadow:inset 0 0 0 2px #7fd1ae}.note-card.shwait{box-shadow:inset 0 0 0 2px #ffc9a3}
 .fsub{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px 6px;scrollbar-width:none}.fsub::-webkit-scrollbar{display:none}
 .fchip{flex:none;min-height:40px;padding:0 16px;border-radius:20px;border:1.5px solid #e9dcc8;background:#fff;color:#0f3d24;font:700 15px Inter,system-ui,sans-serif;cursor:pointer}
 .fchip.on{background:#0f3d24;border-color:#0f3d24;color:#fff}.fchip.add{min-width:44px;padding:0 12px;font-size:18px}
@@ -430,7 +430,7 @@ const HEAD={ren:["Item","Who","Provider","Policy / reference","Due / renewal dat
  bills:["Bill","Provider","Reference","Day of month","Latest amount (£)","Contract end / type","Notes"],
  rev:["Found on","Payee","Amount (£)","How often","Last seen","Question","Decision","Decided on","Kind","Due date","Provider","Shared"],
  log:["Date","Change","Detail"],stamp:["Check","When","Detail"],
- fam:["Person","What","Date","End date","Repeats","Kind","Notes","Reminder","Calendar","Shared"],gifts:["For","Present","Occasion","Price (£)","Status","Where from","Added","Notes"],notes:["Person","Title","Body","Updated"]};
+ fam:["Person","What","Date","End date","Repeats","Kind","Notes","Reminder","Calendar","Shared"],gifts:["For","Present","Occasion","Price (£)","Status","Where from","Added","Notes"],notes:["Person","Title","Body","Updated","Shared"]};
 const D={ren:[],bills:[],rev:[],stamp:[],log:[],fam:[],gifts:[],notes:[]};const MISSING=new Set();
 let mcp=null,sample=null,SHEET=null;
 const $=id=>document.getElementById(id);
@@ -728,9 +728,9 @@ function buildPeople(){const ps=peopleList();if(ps.join("|")===PEOPLE.join("|")&
 function renderFamily(){buildPeople();
  PEOPLE.forEach((p,i)=>{const N=D.notes.slice(1).map((r,j)=>({r,row:j+2})).filter(x=>x.r[0]===p&&String(x.r[1]||"").trim());N.reverse();
   $("pnotes"+i).innerHTML=N.map(x=>{const open=NOPEN.has(x.row),ed=NEDIT.has(x.row),body=String(x.r[2]||"");
-   return`<div class="note-card${open?" open":""}"><button class="nh" data-nopen="${x.row}" aria-expanded="${open}"><b>${esc(x.r[1])}</b><span>${x.r[3]?esc(x.r[3]):""}</span></button>
+   const sc=shCls("notes",x.row);return`<div class="note-card${open?" open":""}${sc==" ok"?" shok":sc==" wait"?" shwait":""}"><button class="nh" data-nopen="${x.row}" aria-expanded="${open}"><b>${esc(x.r[1])}</b><span>${x.r[3]?esc(x.r[3]):""}</span></button>
     ${open?(ed?`<textarea class="nedit" id="ne${x.row}" rows="${Math.min(18,Math.max(4,body.split("\n").length+1))}">${esc(body)}</textarea><div class="row"><button class="b p sm" data-nsave="${x.row}">Save</button><button class="b sm" data-ncancel="${x.row}">Cancel</button><button class="b sm del" data-ndel="${x.row}">Delete</button></div>`
-     :`<div class="nbody">${esc(body).replace(/\n/g,"<br>")||'<span class="note">Empty. Tap Edit to write it.</span>'}</div><div class="row"><button class="b sm" data-nedit="${x.row}">Edit</button></div>`):""}</div>`}).join("")||`<p class="note">No notes yet. Type a heading above, e.g. “Term dates”, and I'll fill it in.</p>`})}
+     :`<div class="nbody">${esc(body).replace(/\n/g,"<br>")||'<span class="note">Empty. Tap Edit to write it.</span>'}</div>`):""}${open&&ed?"":`<div class="nfoot">${shBadge("notes",x.row)}${edBtn("notes",x.row,x.r[1])}</div>`}</div>`}).join("")||`<p class="note">No notes yet. Type a heading above, e.g. “Term dates”, and I'll fill it in.</p>`})}
 function stamp(){const t=new Date();return t.getDate()+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][t.getMonth()]+" "+t.getFullYear()}
 async function tell(i,text){text=String(text||"").trim();if(!text)return;const who=PEOPLE[i];const say=t=>$("tellMsg"+i).textContent=t;
  $("tellGo"+i).disabled=true;let title=text.slice(0,80),body="";
@@ -935,7 +935,7 @@ async function stopRen(row,btn){const r=D.ren[row-1];btn.disabled=true;const pre
   snack(`<span>Stopped tracking. It's at the bottom if you need it.</span><button data-undo="1">Undo</button>`)}catch(e){btn.disabled=false;flash(errText(e,GS))}}
 async function backRen(row,btn){btn.disabled=true;try{await renPut(row,[["I",8,""]]);render();flash("Tracking again.")}catch(e){btn.disabled=false;flash(errText(e,GS))}}
 /* ---------- Share me + edit menu ---------- */
-const SHC={ren:15,fam:9,rev:11},SHL={ren:"P",fam:"J",rev:"L"},SHT={ren:"ren",fam:"fam",rev:"rev"};
+const SHC={ren:15,fam:9,rev:11,notes:4},SHL={ren:"P",fam:"J",rev:"L",notes:"E"},SHT={ren:"ren",fam:"fam",rev:"rev"};
 function shGet(k,row){const v=String(((D[k]||[])[row-1]||[])[SHC[k]]||"");if(!v)return null;const p=v.split("|");return{st:p[0],who:p[1]||"",em:p[2]||"",at:p[3]||"",acc:p[4]||"",dn:p[5]||""}}
 async function shSet(k,row,o){const v=o?[o.st,o.who,o.em,o.at,o.acc||"",o.dn||""].join("|"):"";await put(q(TABS[k])+"!"+SHL[k]+row,[[v]]);const r=D[k][row-1];while(r.length<=SHC[k])r.push("");r[SHC[k]]=v}
 const shWhen=s=>{const d=new Date(s);return isNaN(d)?"":d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})+", "+d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})};
@@ -946,13 +946,14 @@ function shBadge(k,row){const s=shGet(k,row);if(!s)return"";
 function shCls(k,row){const s=shGet(k,row);return!s?"":s.st==="off"?" wait":" ok"}
 const EDI='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg>';
 function edBtn(k,row,label){return`<button class="edbtn${shCls(k,row)}" data-emenu="${k}:${row}" aria-label="Edit ${esc(label)}">${EDI}<span>Edit</span></button>`}
-function itemTitle(k,row){const r=(D[k]||[])[row-1]||[];return k==="ren"?r[0]:k==="rev"?r[1]:(r[0]+(r[1]?" · "+r[1]:""))}
+function itemTitle(k,row){const r=(D[k]||[])[row-1]||[];return k==="notes"?(r[0]+": "+r[1]):k==="ren"?r[0]:k==="rev"?r[1]:(r[0]+(r[1]?" · "+r[1]:""))}
 function itemLine(k,row){const r=(D[k]||[])[row-1]||[];
+ if(k==="notes")return r[0]+": "+r[1]+(r[2]?"\n\n"+String(r[2]).slice(0,1200):"");
  if(k==="ren"){const d=pdate(r[4]);return[r[0],r[2]&&"with "+r[2],d&&"due "+d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}),money(r[6])&&"last time "+gbp(money(r[6]))].filter(Boolean).join(", ")}
  if(k==="rev")return[r[1],money(r[2])&&gbp(money(r[2])),r[3],r[9]&&"due "+r[9]].filter(Boolean).join(", ");
  const o=nextOcc(r);return[r[0]+(r[1]?" "+r[1]:""),o&&o.d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})].filter(Boolean).join(", ")}
 function sheetOpen(html){let m=$("esheet");if(!m){m=document.createElement("div");m.id="esheet";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");document.body.appendChild(m);
-  m.addEventListener("click",e=>{if(e.target===m)sheetClose()})}
+  m.addEventListener("click",e=>{if(e.target===m){sheetClose();return}if(m.querySelector("input,textarea,select"))return;if(!e.target.closest("button,a,input,textarea,select,label"))sheetClose()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!m.hidden)sheetClose()})}
  m.innerHTML=`<div class="esh"><div class="egrip"></div>${html}<button class="b ecl" data-eclose="1">Close</button></div>`;m.hidden=false;requestAnimationFrame(()=>m.classList.add("on"))}
 function sheetClose(){const m=$("esheet");if(!m)return;m.classList.remove("on");setTimeout(()=>{m.hidden=true},220)}
 function eOpt(act,ico,t,sub,cls){return`<button class="eopt${cls?" "+cls:""}" data-eact="${act}"><span class="ei" aria-hidden="true">${ico}</span><span><b>${t}</b>${sub?`<small>${sub}</small>`:""}</span></button>`}
@@ -960,6 +961,7 @@ function menuFor(k,row){const s=shGet(k,row),t=esc(itemTitle(k,row));let h=`<p c
  if(k==="ren")h+=eOpt(`done:ren:${row}`,"✓","Done","Sorted for now. It moves down to next time")+eOpt(`fin:ren:${row}`,"✓✓","All done","Finished for good, off your list")+eOpt(`det:ren:${row}`,EDI,"Edit details","Name, provider, date or price");
  if(k==="rev")h+=eOpt(`radd:rev:${row}`,"＋","Add to my list","")+eOpt(`roff:rev:${row}`,"–","Leave off","Not one of mine");
  if(k==="fam")h+=eOpt(`fed:fam:${row}`,EDI,"Edit","Name, what it is, date, notes")+eOpt(`frem:fam:${row}`,"⏰",((D.fam[row-1]||[])[7]?"Reminder on":"Remind me 14 days before"),((D.fam[row-1]||[])[7]?"Tap to turn it off":"Google emails you"));
+ if(k==="notes"){const n=noteDates(row).length,on=noteRems(row).length;h+=eOpt(`ned:notes:${row}`,EDI,"Edit","Change the heading or what it says")+(on?eOpt(`nrem:notes:${row}`,"⏰",`Reminders on (${on})`,"Tap to turn them off"):n?eOpt(`nrem:notes:${row}`,"⏰","Remind me 14 days before",`Puts the ${n} date${n>1?"s":""} in Dates. Google emails you`):"")}
  if(!s)h+=eOpt(`share:${k}:${row}`,"🤝","Share me","Ask someone to take this off your plate","sh");
  else if(s.st==="off")h+=eOpt(`acc:${k}:${row}`,"✓",`${esc(s.who)} said yes`,"Turns it green","sh")+eOpt(`nudge:${k}:${row}`,"✉",`Nudge ${esc(s.who)}`,"Send it again")+eOpt(`unshare:${k}:${row}`,"↩","Take it back","Stop sharing");
  else if(s.st==="acc")h+=eOpt(`shdone:${k}:${row}`,"✓",`${esc(s.who)}'s done it`,"Shows a tick","sh")+eOpt(`unshare:${k}:${row}`,"↩","Take it back","Stop sharing");
@@ -976,12 +978,28 @@ function shMail(k,row,who,em,note){const me=firstName()||"me";const sub="Can you
  const body=`Hi ${who},\n\n${note?note+"\n\n":""}Could you take this off my plate?\n\n${itemLine(k,row)}\n\nJust reply “yes” and it's yours.\n\nThanks,\n${me}\n\n(Sent from Life Admin, wearelifeadmin.com)`;
  const a=document.createElement("a");a.href="mailto:"+encodeURIComponent(em)+"?subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(body);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()}
 let EUNDO=null;
+function noteTag(row){const r=D.notes[row-1]||[];return"From "+r[0]+"'s note: "+r[1]}
+function noteDates(row){const r=D.notes[row-1]||[],t=today(),out=[];
+ String(r[2]||"").split("\n").forEach(l=>{l=l.trim();if(!l||/^to check/i.test(l))return;const dt=parseDate(l);if(!dt)return;
+  let lab=l.replace(dt.hit,"").replace(/^(mon|tue|wed|thu|fri|sat|sun)[a-z]*\.?\s*/i,"").replace(/\s{2,}/g," ").replace(/^[\s,\-–:]+|[\s,\-–:]+$/g,"").trim();if(!lab)lab=r[1];
+  const y=dt.y||t.getFullYear();let d=new Date(y,dt.mo,dt.d);if(!dt.y&&d<t)d=new Date(y+1,dt.mo,dt.d);if(d<t)return;out.push({lab:r[0]+": "+lab,dt:{d:dt.d,mo:dt.mo,y:d.getFullYear(),hit:dt.hit}})});return out}
+function noteRems(row){const tag=noteTag(row);return D.fam.map((r,i)=>({r,row:i+1})).filter(x=>x.row>1&&x.r[6]===tag&&x.r[7])}
+async function noteRem(row,btn){const on=noteRems(row),tag=noteTag(row);
+ try{if(on.length){for(const x of on){await put(q(TABS.fam)+"!H"+x.row,[[""]]);x.r[7]=""}sheetClose();await log("Reminders removed",D.notes[row-1][1]);render();flash("Reminders off.");return}
+  const ds=noteDates(row);if(!ds.length){sheetClose();flash("No future dates in this note.");return}
+  const rows=ds.map(x=>{const rr=dateRow(x.lab,x.dt,tag);while(rr.length<8)rr.push("");rr[0]=x.lab.split(": ")[0];rr[1]=x.lab.split(": ").slice(1).join(": ");rr[5]="Event";rr[6]=tag;rr[7]="14 days before";return rr});
+  await append("fam",rows);await log("Reminders set",D.notes[row-1][1]+": "+rows.length+" dates");render();
+  if(window.LA_calConnect&&!window.LA_NOCAL&&!calOn())sheetOpen('<p class="eh">Nearly there</p><p class="note">To email you 2 weeks before, Life Admin adds the dates to your Google Calendar and Google sends the email. Google will ask you once.</p><button class="b p calgo" data-calgo="1">Continue</button>');
+  else{sheetClose();flash(rows.length+" date"+(rows.length>1?"s":"")+" added, with reminders.")}
+ }catch(e){btn.disabled=false;flash(errText(e,GS))}}
 async function eAct(t){const [act,k,rs]=t.dataset.eact.split(":"),row=+rs;
  try{
  if(act==="share")return shareFor(k,row);
  if(act==="done"){sheetClose();const fake=document.createElement("button");return doneRen(row,fake)}
  if(act==="det"){sheetClose();OPEN.add(row);REDIT.add(row);render();setTimeout(()=>$("re_a"+row)?.scrollIntoView({behavior:"smooth",block:"center"}),60);return}
  if(act==="fed"){sheetClose();DEDIT.add(row);renderDates();setTimeout(()=>$("dn"+row)?.scrollIntoView({behavior:"smooth",block:"center"}),60);return}
+ if(act==="ned"){sheetClose();NOPEN.add(row);NEDIT.add(row);renderFamily();setTimeout(()=>$("ne"+row)?.focus(),60);return}
+ if(act==="nrem"){t.disabled=true;return noteRem(row,t)}
  if(act==="frem"){sheetClose();const fake=document.createElement("button");return remDate(row,fake)}
  if(act==="radd"||act==="roff"){sheetClose();const b=document.querySelector(`[data-dec="${act==="radd"?"Add":"Leave off"}"][data-row="${row}"]`);if(b)b.click();return}
  t.disabled=true;
@@ -1037,7 +1055,7 @@ document.addEventListener("click",ev=>{const t=ev.target.closest("button");if(!t
  if(t.dataset.dcancel){DEDIT.delete(+t.dataset.dcancel);renderDates();return}
  if(t.dataset.dsave)return saveDate(+t.dataset.dsave,t);
  if(t.dataset.drem)return remDate(+t.dataset.drem,t);
- if(t.dataset.calgo)return window.LA_calConnect&&LA_calConnect();
+ if(t.dataset.calgo){sheetClose();return window.LA_calConnect&&LA_calConnect()}
  if(t.dataset.redo)return reopen(+t.dataset.redo,t);
  if(t.id==="go")return setup(t)});
 $("pdf").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";if(f)readStatement(f)});
