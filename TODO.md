@@ -7,6 +7,7 @@ Updated 1 Dec 2026. Backup point: `version-9/` (v1.9, last apricot look). Every 
 - Later: walkthrough step 4, turn on reminders (left out to keep onboarding short)
 
 ## To discuss (1 Dec)
+- Share me v1 live (2 Dec): sends an email from you; you tap "said yes" to turn it green. NEXT: discuss automatic connect (Calendar invite accept → green on its own). Claude-hosted copies of LA/TLA not yet updated with Share me / Family tab.
 - Storm & mink restyle (1 Dec) tried and rolled back: Darren felt it knocked the fun out. Keep the warmth; any future polish should be lighter-touch.
 - **New layout (parked 1 Dec)**: "Life, sorted." headline, next-7-days strip, big Coming up card (Done + Hand it over), Money / Family / To check tiles, bottom tab bar Today · Money · ＋ · Family · You. Dress in storm & mink, not the bright mock-up colours.
 - **Share me (was Hand it over)** (1 Dec idea): link one partner; offer a single card or family date; they accept (card turns mint green, shows who and when); they mark it done (you see that too). Nobody sees anything you haven't offered. Likely built on a Google Calendar invite + a small shared "Handovers" sheet, so no server.
