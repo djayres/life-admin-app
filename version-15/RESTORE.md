@@ -13,8 +13,8 @@ Earlier snapshots are in `version-1/` to `version-15/`. The number in Settings (
 
 ## New since Version 14
 - Settings shows Life Admin 1.15.
-- Five more banners: Pomeranian cuddle, face the sun, Groucho disguise, beep beep, Great Dane. 32 in rotation (3 strips + 29 animations).
-- All original GIFs (30) in `/gifs`.
+- Six more banners: Pomeranian cuddle, face the sun, Groucho disguise, beep beep, Great Dane, red ball. 33 in rotation (3 strips + 30 animations).
+- All original GIFs (31) in `/gifs`.
 
 ## Also in this version (from Version 14)
 - Settings shows Life Admin 1.14.
