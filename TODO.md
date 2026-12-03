@@ -45,6 +45,7 @@ Updated 1 Dec 2026. Backup point: `version-9/` (v1.9, last apricot look). Every 
 Store listings for each: screenshots, short description, icon.
 
 ## Ideas parked (3 Dec)
+- **Design rule:** all comms buttons (Share me, WhatsApp, email, voice note, Share the app) are bright teal #0fb5ae; WhatsApp keeps its logo. Everything else stays black, white and grey. Score ring stays bright green.
 - **Hook is shifting to "sharing the family's mental load"**, not just life admin. New main logo (overwhelmed woman, public-domain picture from publicdomainpictures.net) is in as the app tile, splash and icons. Darren may want the full-size original from that site for sharper icons.
 - **Review the 5 welcome slides**: they still have Foxy, the sunny face etc. Restyle to the new look and the mental-load message. Darren's dotted-print pictures are ready to use: panel1/2/3.webp (tall: cream, pink, grey) in the app folder. Slide 1 and the loading screen already use the teal print (hero.webp).
 - **Light admin banner**: dotted-print strip (banner1/2/3.webp: cream, pink, grey) that changes each time you come back, plus a greeting ("Afternoon, Darren. How's your afternoon going?"). Next: rotate little sayings, ideas, mementos and pictures in that banner.
