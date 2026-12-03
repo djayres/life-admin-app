@@ -33,6 +33,11 @@ Updated 1 Dec 2026. Backup point: `version-9/` (v1.9, last apricot look). Every 
 
 Store listings for each: screenshots, short description, icon.
 
+## Ideas parked (3 Dec)
+- **Hook is shifting to "sharing the family's mental load"**, not just life admin. New main logo (overwhelmed woman, public-domain picture from publicdomainpictures.net) is in as the app tile, splash and icons. Darren may want the full-size original from that site for sharper icons.
+- **Review the 5 welcome slides**: they still have Foxy, the sunny face etc. Restyle to the new look and the mental-load message.
+- **Light admin banner**: now a greeting ("Afternoon, Darren. How's your afternoon going?"). Next: rotate little sayings, ideas, mementos and pictures in that banner.
+
 ## Waiting on Darren
 - **Weekly calendar check (added 3 Dec):** (1) In Google Cloud > Google Auth Platform > Data access, add the scope `calendar.calendarlist.readonly` (sensitive, read-only) next to `calendar.events`, before we submit verification. (2) In the app, Settings > "Check all my calendars" once, so the check includes the Family calendar, not just the main one. Show this in the retaken demo video too.
 - **Turn on Google Calendar for email reminders:** enable the Google Calendar API in Cloud project `life-admin-516013`, and add the `calendar.events` scope under Google Auth Platform > Data access. Then test it on Mum's birthday.

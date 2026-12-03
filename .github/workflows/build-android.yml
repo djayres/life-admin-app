@@ -46,8 +46,8 @@ jobs:
         run: |
           npx cap add android
           npx @capacitor/assets generate --android \
-            --iconBackgroundColor '#0a6136' --iconBackgroundColorDark '#0a6136' \
-            --splashBackgroundColor '#0a6136' --splashBackgroundColorDark '#0a6136'
+            --iconBackgroundColor '#ffffff' --iconBackgroundColorDark '#ffffff' \
+            --splashBackgroundColor '#ffffff' --splashBackgroundColorDark '#ffffff'
 
       - name: Set version (build number goes up every run)
         run: |
