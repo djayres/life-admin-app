@@ -375,6 +375,16 @@ a.b.cmp,a.b.cmp:visited{background:#111!important;border-color:#111!important;co
 .mic{background:#111!important;box-shadow:none!important}.mic.on{background:#d6336c!important}
 .bar .t{background:#eee!important;height:6px!important}.bar .t i{background:#111!important}.bar .n{font-weight:500!important}
 /* Light admin */
+.egrip{background:#ddd!important}#esheet input{border-color:#dcdcdc!important;color:#111!important}
+.lvoice{display:flex;align-items:center;gap:14px;width:100%;margin-top:12px;border:0;background:#111;color:#fff;border-radius:20px;padding:16px;text-align:left;cursor:pointer;font-family:Inter,system-ui,sans-serif}
+.lvoice .lvic{width:44px;height:44px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;flex:none}
+.lvoice span{flex:1;font-size:17px;font-weight:500}.lvoice small{display:block;font-size:13px;font-weight:400;opacity:.7}.lvoice i{font-style:normal;font-size:20px}
+.vnbox{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 0 16px;text-align:center}
+.vnbig{width:96px;height:96px;border-radius:50%;border:0;background:#111;color:#fff;display:grid;place-items:center;cursor:pointer}
+.vnbig.on{background:#d6336c;animation:pulse 1.2s infinite}.vnbig.on span{width:28px;height:28px;border-radius:6px;background:#fff}
+.vnt{font:300 34px Inter,system-ui,sans-serif;margin:6px 0 0;letter-spacing:-.02em}
+.vnaud{width:100%;margin:4px 0}
+.vnsend,.vnagain,.vnclose{width:100%;margin-top:8px;min-height:50px}
 .modesw{display:flex;gap:4px;background:#f3f3f3;border-radius:999px;padding:4px;margin:10px 0 8px;width:max-content}
 .modesw button{border:0;background:none;border-radius:999px;padding:8px 16px;font:500 14px Inter,system-ui,sans-serif;color:#555;cursor:pointer}
 .modesw button[aria-pressed=true]{background:#111;color:#fff}
@@ -725,6 +735,29 @@ function docList(r,row){const items=String(r[12]||"").split("\n").map(s=>s.trim(
  return{n:items.length,html:`<div class="docs"><h4>Documents</h4>${items.map(d=>`<a href="${esc(d[1])}" target="_blank" rel="noopener">📄 ${esc(d[0])}</a>`).join("")||`<span class="nt">None yet. Add the policy, certificate or letter.</span>`}
  <label class="b up">＋ Add photo or PDF<input type="file" accept="image/*,application/pdf" data-doc="${row}"></label><span class="nt" id="ds${row}"></span></div>`}}
 let MODE="light",LSEL=0;
+const VN={rec:null,stream:null,chunks:[],blob:null,wav:null,t0:0,tm:null,url:""};
+function vnSheet(state){const sec=VN.t0?Math.round((Date.now()-VN.t0)/1000):0,mm=Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0");
+ let h='<p class="eh">Voice note</p>';
+ if(state==="rec")h+=`<div class="vnbox"><button class="vnbig on" data-vnstop="1" aria-label="Stop recording"><span></span></button><p class="vnt" id="vnt">${mm}</p><p class="note">Recording… tap to stop.</p></div>`;
+ else if(state==="done")h+=`<div class="vnbox"><audio controls src="${VN.url}" class="vnaud"></audio><p class="note" id="vnmsg">Happy with it? Send it, then pick WhatsApp and who it's for.</p></div><button class="b p vnsend" data-vnsend="1">Send on WhatsApp</button><button class="b vnagain" data-vn="1">Record again</button>`;
+ else h+=`<div class="vnbox"><button class="vnbig" data-vnrec="1" aria-label="Start recording"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><p class="note">Tap to start recording.</p></div>`;
+ sheetOpen(h)}
+function vnStopTracks(){try{VN.stream&&VN.stream.getTracks().forEach(t=>t.stop())}catch{}VN.stream=null;clearInterval(VN.tm)}
+async function vnStart(){try{VN.stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){sheetOpen('<p class="eh">Voice note</p><p class="note">I need your microphone for this. Allow it when your phone asks, or turn it on in your browser settings for wearelifeadmin.com.</p>');return}
+ VN.chunks=[];VN.rec=new MediaRecorder(VN.stream);VN.rec.ondataavailable=e=>{if(e.data.size)VN.chunks.push(e.data)};
+ VN.rec.onstop=async()=>{vnStopTracks();VN.blob=new Blob(VN.chunks,{type:VN.rec.mimeType||"audio/webm"});VN.wav=null;try{VN.wav=await vnWav(VN.blob)}catch{}if(VN.url)URL.revokeObjectURL(VN.url);VN.url=URL.createObjectURL(VN.wav||VN.blob);VN.t0=0;vnSheet("done")};
+ VN.rec.start();VN.t0=Date.now();vnSheet("rec");VN.tm=setInterval(()=>{const el=$("vnt");if(!el)return;const s=Math.round((Date.now()-VN.t0)/1000);el.textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");if(s>=300)vnStop()},500)}
+function vnStop(){try{VN.rec&&VN.rec.state!=="inactive"&&VN.rec.stop()}catch{}}
+async function vnWav(blob){const ac=new(window.AudioContext||window.webkitAudioContext)();const buf=await ac.decodeAudioData(await blob.arrayBuffer());try{ac.close()}catch{}
+ const rate=16000,len=Math.ceil(buf.duration*rate),oc=new OfflineAudioContext(1,len,rate),src=oc.createBufferSource();src.buffer=buf;src.connect(oc.destination);src.start();const out=(await oc.startRendering()).getChannelData(0);
+ const dv=new DataView(new ArrayBuffer(44+out.length*2)),w=(o,t)=>{for(let i=0;i<t.length;i++)dv.setUint8(o+i,t.charCodeAt(i))};
+ w(0,"RIFF");dv.setUint32(4,36+out.length*2,true);w(8,"WAVE");w(12,"fmt ");dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);dv.setUint32(24,rate,true);dv.setUint32(28,rate*2,true);dv.setUint16(32,2,true);dv.setUint16(34,16,true);w(36,"data");dv.setUint32(40,out.length*2,true);
+ for(let i=0;i<out.length;i++){const v=Math.max(-1,Math.min(1,out[i]));dv.setInt16(44+i*2,v<0?v*32768:v*32767,true)}return new Blob([dv],{type:"audio/wav"})}
+async function vnSend(){const b=VN.wav||VN.blob;if(!b)return;const ext=VN.wav?"wav":"weba",nm=`Voice note ${new Date().toLocaleDateString("en-GB",{day:"numeric",month:"short"})}.${ext}`;
+ const f=new File([b],nm,{type:b.type});const say=t=>{const m=$("vnmsg");if(m)m.textContent=t};
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:"Voice note"});sheetClose();flash("Voice note sent to your share menu.");return}catch(e){if(e&&e.name==="AbortError")return}}
+ const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=nm;document.body.appendChild(a);a.click();a.remove();
+ say("Your phone can't hand the file straight to WhatsApp here, so I've saved it to your downloads. In WhatsApp tap the paperclip, then Audio, and pick it.");setTimeout(()=>{location.href="https://wa.me/"},1800)}
 function setMode(m,quiet){MODE=m;document.body.classList.toggle("lite",m==="light");document.querySelectorAll("#modesw [data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===m));if(m==="light"){LSEL=0;renderLight()}if(!quiet)window.scrollTo({top:0})}
 function lDays(d){return Math.round((d-today())/864e5)}
 function renderLight(){const el=$("light");if(!el||!D.ren)return;const t0=today(),end=new Date(t0.getTime()+30*864e5);
@@ -758,6 +791,7 @@ function renderLight(){const el=$("light");if(!el||!D.ren)return;const t0=today(
  <div class="lsec"><div class="lhead"><h3>Your next 30 days.</h3><span>${sd.toLocaleDateString("en-GB",{month:"long"})}</span></div>
  <div class="lstrip" id="lstrip">${strip}</div><div class="lday-list">${dayTxt}</div></div>
  ${card}
+ <button class="lvoice" data-vn="1"><span class="lvic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span>Send a voice note<small>Record it here, send it on WhatsApp</small></span><i>→</i></button>
  <div class="ltiles"><button class="ltile" data-ldeep="tab:1"><b>£${Math.round(pm).toLocaleString("en-GB")}</b><span>a month on bills and renewals</span></button><button class="ltile" data-ldeep="tab:4"><b>${nd.length}</b><span>${nd.length===1?"date":"dates"} coming${fd?`. ${esc(fd.r[0])}${/birthday/i.test(fd.r[1]||"")?"'s birthday":fd.r[1]?" · "+esc(fd.r[1]):""}, ${fd.o.d.toLocaleDateString("en-GB",{day:"numeric",month:"short"})}`:""}</span></button></div>
  ${found?`<button class="lfound" data-ldeep="tab:2"><b>${found}</b><span>Things I found. Yours?<small>From your emails and statement</small></span><i>→</i></button>`:""}
  ${rest.length?`<div class="lsec"><h3>Little things, sorted.</h3>${rest.map(x=>`<button class="lrow" data-ldeep="ren:${x.row}"><span class="ld"><b>${x.c.d.getDate()}</b><i>${MON[x.c.d.getMonth()]}</i></span><span class="lw"><b>${esc(x.r[0])}</b><small>${esc(x.r[2]||"")}${money(x.r[6])?" · "+gbp(money(x.r[6])):""}</small></span><span class="lt">${lDays(x.c.d)} day${lDays(x.c.d)===1?"":"s"}</span></button>`).join("")}</div>`:""}
@@ -1094,9 +1128,9 @@ function itemLine(k,row){const r=(D[k]||[])[row-1]||[];
  if(k==="rev")return[r[1],money(r[2])&&gbp(money(r[2])),r[3],r[9]&&"due "+r[9]].filter(Boolean).join(", ");
  const o=nextOcc(r);return[r[0]+(r[1]?" "+r[1]:""),o&&o.d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})].filter(Boolean).join(", ")}
 function sheetOpen(html){let m=$("esheet");if(!m){m=document.createElement("div");m.id="esheet";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");document.body.appendChild(m);
-  m.addEventListener("click",e=>{if(e.target===m){sheetClose();return}if(m.querySelector("input,textarea,select"))return;if(!e.target.closest("button,a,input,textarea,select,label"))sheetClose()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!m.hidden)sheetClose()})}
+  m.addEventListener("click",e=>{if(e.target===m){sheetClose();return}if(m.querySelector("input,textarea,select"))return;if(!e.target.closest("button,a,input,textarea,select,label,audio,.vnbox"))sheetClose()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!m.hidden)sheetClose()})}
  m.innerHTML=`<div class="esh"><div class="egrip"></div>${html}<button class="b ecl" data-eclose="1">Close</button></div>`;m.hidden=false;requestAnimationFrame(()=>m.classList.add("on"))}
-function sheetClose(){const m=$("esheet");if(!m)return;m.classList.remove("on");setTimeout(()=>{m.hidden=true},220)}
+function sheetClose(){try{if(VN.rec&&VN.rec.state==="recording"){VN.rec.onstop=()=>vnStopTracks();VN.rec.stop()}}catch{}const m=$("esheet");if(!m)return;m.classList.remove("on");setTimeout(()=>{m.hidden=true},220)}
 function eOpt(act,ico,t,sub,cls){return`<button class="eopt${cls?" "+cls:""}" data-eact="${act}"><span class="ei" aria-hidden="true">${ico}</span><span><b>${t}</b>${sub?`<small>${sub}</small>`:""}</span></button>`}
 function menuFor(k,row){const s=shGet(k,row),t=esc(itemTitle(k,row));let h=`<p class="eh">${t}</p>`;
  if(k==="ren")h+=eOpt(`done:ren:${row}`,"✓","Done","Sorted for now. It moves down to next time")+eOpt(`fin:ren:${row}`,"✓✓","All done","Finished for good, off your list")+eOpt(`det:ren:${row}`,EDI,"Edit details","Name, provider, date or price");
@@ -1137,6 +1171,7 @@ async function noteRem(row,btn){const on=noteRems(row),tag=noteTag(row);
   if(window.LA_calConnect&&!window.LA_NOCAL&&!calOn())sheetOpen('<p class="eh">Nearly there</p><p class="note">To email you 2 weeks before, Life Admin adds the dates to your Google Calendar and Google sends the email. Google will ask you once.</p><button class="b p calgo" data-calgo="1">Continue</button>');
   else{sheetClose();flash(rows.length+" date"+(rows.length>1?"s":"")+" added, with reminders.")}
  }catch(e){btn.disabled=false;flash(errText(e,GS))}}
+document.addEventListener("click",e=>{const v=e.target.closest&&e.target.closest("[data-vn],[data-vnrec],[data-vnstop],[data-vnsend]");if(v){if(v.dataset.vnrec)vnStart();else if(v.dataset.vnstop)vnStop();else if(v.dataset.vnsend)vnSend();else vnSheet("ready");return}});
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-mode],[data-lday],[data-ldeep]");if(!t)return;
  if(t.dataset.mode){setMode(t.dataset.mode);return}
  if(t.dataset.lday!=null){const sc=$("lstrip")?.scrollLeft||0;LSEL=+t.dataset.lday;renderLight();const st=$("lstrip");if(st)st.scrollLeft=sc;return}
