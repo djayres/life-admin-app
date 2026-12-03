@@ -409,6 +409,10 @@ a.b.cmp,a.b.cmp:visited{background:#111!important;border-color:#111!important;co
 .mic{background:#111!important;box-shadow:none!important}.mic.on{background:#d6336c!important}
 .bar .t{background:#eee!important;height:6px!important}.bar .t i{background:#111!important}.bar .n{font-weight:500!important}
 /* Light admin */
+.shvia{display:grid;gap:10px;margin-top:16px}
+.shvia button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border-radius:999px;border:0;font:600 16px Inter,system-ui,sans-serif;cursor:pointer;color:#fff}
+.shvia .shwa{background:#25d366!important;border-color:#25d366!important}.shvia .shem{background:#0fb5ae}.shvia button:disabled{opacity:.6}
+#esheet .el small{font-weight:400;color:#6f6f6f}
 #esheet .el{color:#111!important;font-weight:600!important}#esheet .wpick.on{background:#0fb5ae!important;color:#fff!important}
 /* Share me: always bright teal */
 .lb[data-eact^="share:"],button[data-shsend],:root #esheet button.b.p[data-shsend],:root:not([data-theme=light]) #esheet button.b.p[data-shsend]{background:#0fb5ae!important;border-color:#0fb5ae!important;color:#fff!important;font-weight:600!important}
@@ -1216,8 +1220,8 @@ function menuFor(k,row){const s=shGet(k,row),t=esc(itemTitle(k,row));let h=`<p c
  sheetOpen(h)}
 function shareFor(k,row){const ps=peopleList().filter(p=>p.toLowerCase()!==String(firstName()||"").toLowerCase());let mails={};try{mails=JSON.parse(localStorage.getItem("la_shmail")||"{}")}catch(e){}
  sheetOpen(`<p class="eh">Share me</p><p class="es">${esc(itemTitle(k,row))}</p><p class="el">Who's taking this?</p><div class="ewho">${ps.map(p=>`<button class="b sm wpick" data-wpick="${esc(p)}">${esc(p)}</button>`).join("")}</div>
- <label class="el" for="shName">Name</label><input id="shName" placeholder="e.g. Jo" autocomplete="off"><label class="el" for="shMail">Their email</label><input id="shMail" type="email" placeholder="name@example.com" autocomplete="email"><label class="el" for="shNote">A note (optional)</label><input id="shNote" placeholder="Can you book this one?">
- <button class="b p esend" data-shsend="${k}:${row}">Send it over</button><p class="nt" id="shMsg">They get an email from you with the details. When they say yes, tap “said yes” and it turns green.</p>`);
+ <label class="el" for="shName">Name</label><input id="shName" placeholder="e.g. Jo" autocomplete="off"><label class="el" for="shMail">Their email <small>(only for email)</small></label><input id="shMail" type="email" placeholder="name@example.com" autocomplete="email"><label class="el" for="shNote">A note (optional)</label><input id="shNote" placeholder="Can you book this one?">
+ <div class="shvia"><button class="shwa" data-shsend="${k}:${row}" data-via="wa"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>Send on WhatsApp</span></button><button class="shem" data-shsend="${k}:${row}" data-via="em"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Send by email</span></button></div><p class="nt" id="shMsg">Pick how to send it. When they say yes, tap “said yes” and it turns green.</p>`);
  window.__shm=mails}
 function firstName(){try{return String(localStorage.getItem("la_name")||"").trim().split(/\s+/)[0]}catch(e){return""}}
 function shLink(k,row,note){const t=String(itemTitle(k,row)||""),full=String(itemLine(k,row)||"");let body=full.startsWith(t)?full.slice(t.length).replace(/^[\s,:]+/,""):full;if(body.length>700)body=body.slice(0,700)+"…";
@@ -1227,6 +1231,9 @@ function shLink(k,row,note){const t=String(itemTitle(k,row)||""),full=String(ite
 function shMail(k,row,who,em,note){const me=firstName()||"me";const sub="Can you take this one? "+itemTitle(k,row);
  const body=`Hi ${who},\n\n${note?note+"\n\n":""}Could you take this off my plate?\n\n${itemLine(k,row)}\n\nPlease reply to this email to say yes, and it's yours.\n\nThanks,\n${me}\n\n(Sent with Life Admin, wearelifeadmin.com)`;
  const a=document.createElement("a");a.href="mailto:"+encodeURIComponent(em)+"?subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(body);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()}
+function shWa(k,row,who,note){const me=firstName()||"me";
+ const txt=`Hi ${who}, ${note?note+" ":""}could you take this off my plate?\n\n*${itemTitle(k,row)}*\n${(()=>{const t=String(itemTitle(k,row)),l=String(itemLine(k,row));let b=l.startsWith(t)?l.slice(t.length).replace(/^[\s,:·-]+/,""):l;return b.charAt(0).toUpperCase()+b.slice(1)})().slice(0,700)}\n\nJust reply yes and it's yours. Thanks, ${me} 💚\n(Sent with Life Admin)`;
+ location.href="https://wa.me/?text="+encodeURIComponent(txt)}
 let EUNDO=null;
 function noteTag(row){const r=D.notes[row-1]||[];return"From "+r[0]+"'s note: "+r[1]}
 function noteDates(row){const r=D.notes[row-1]||[],t=today(),out=[];
@@ -1272,9 +1279,10 @@ async function eAct(t){const [act,k,rs]=t.dataset.eact.split(":"),row=+rs;
 async function eUndo(btn){const u=EUNDO;if(!u)return;btn.disabled=true;EUNDO=null;try{const r=u.r.slice();while(r.length<SHC[u.k]+1)r.push("");await put(q(TABS[u.k])+"!A"+u.row+":"+u.L+u.row,[r.slice(0,u.L.charCodeAt(0)-64)]);D[u.k][u.row-1]=r;$("snack")?.classList.remove("on");render();flash("Undone.")}catch(e){flash(errText(e,GS))}}
 async function shSend(btn){const [k,rs]=btn.dataset.shsend.split(":"),row=+rs;const who=String($("shName").value||"").trim(),em=String($("shMail").value||"").trim(),note=String($("shNote").value||"").trim();const say=x=>$("shMsg").textContent=x;
  if(!who){say("Who's taking it? Tap a name or type one.");return}
- if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){say("Add their email so it can go over to them.");return}
- btn.disabled=true;try{const m=window.__shm||{};m[who]=em;localStorage.setItem("la_shmail",JSON.stringify(m))}catch(e){}
- try{await shSet(k,row,{st:"off",who,em,at:new Date().toISOString()});shMail(k,row,who,em,note);sheetClose();Promise.resolve(log("Shared",who+": "+itemTitle(k,row))).catch(()=>{});render();flash("Sent to "+who+". It turns green when they say yes.")}catch(e){btn.disabled=false;say(errText(e,GS))}}
+ const via=btn.dataset.via||"em";
+ if(via==="em"&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){say("Add their email, or send it on WhatsApp instead.");return}
+ btn.disabled=true;if(em)try{const m=window.__shm||{};m[who]=em;localStorage.setItem("la_shmail",JSON.stringify(m))}catch(e){}
+ try{await shSet(k,row,{st:"off",who,em,at:new Date().toISOString()});if(via==="wa")shWa(k,row,who,note);else shMail(k,row,who,em,note);sheetClose();Promise.resolve(log("Shared",who+": "+itemTitle(k,row))).catch(()=>{});render();flash("Sent to "+who+". It turns green when they say yes.")}catch(e){btn.disabled=false;say(errText(e,GS))}}
 async function sorted(row,btn){btn.disabled=true;const v="Sorted "+uk(new Date());
  try{await put(q(TABS.ren)+"!I"+row,[[v]]);D.ren[row-1][8]=v;render()}catch(e){btn.disabled=false;flash(errText(e,GS))}}
 document.addEventListener("click",ev=>{{const c=ev.target.closest&&ev.target.closest("[data-qfold]");if(c&&!ev.target.closest(".edbtn,input,textarea,[data-dec],a,.shb")){const r=+c.dataset.qfold;QOPEN.has(r)?QOPEN.delete(r):QOPEN.add(r);renderReview();return}}const t=ev.target.closest("button");if(!t)return;
