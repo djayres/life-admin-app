@@ -6,7 +6,7 @@
   var DARREN = "https://claude.ai/artifact/37YJK3ing21Rw7bVb3PY54";
   var SHARED = "https://claude.ai/artifact/CzS2amz5zPkn7o5wCZkEPY";
   var HERE = location.origin + location.pathname;
-  var CAL = "https://www.googleapis.com/auth/calendar.events";
+  var CAL = "https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/calendar.calendarlist.readonly";
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
 
   // 1. Coming back from Google with a token in the URL
@@ -15,6 +15,7 @@
     ls("la_tok", hp.get("access_token"));
     ls("la_exp", String(Date.now() + (Number(hp.get("expires_in")) || 3600) * 1000 - 60000));
     if ((hp.get("scope") || "").indexOf("calendar.events") >= 0) ls("la_cal", "1");
+    if ((hp.get("scope") || "").indexOf("calendarlist") >= 0) ls("la_callist", "1");
     var back = hp.get("state") || "";
     history.replaceState(null, "", HERE + (back && back.charAt(0) === "#" ? back : ""));
   } else if (hp.get("error")) {
@@ -103,6 +104,11 @@
           reminders:{useDefault:false, overrides:[{method:"email", minutes:20160}, {method:"popup", minutes:20160}]}};
         if (i.yearly) ev.recurrence = ["RRULE:FREQ=YEARLY"];
         return capi(CA, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(ev)}).then(function(j){ return {id:j.id, link:j.htmlLink}; }); },
+      list_calendars: function(){ return fetch("https://www.googleapis.com/calendar/v3/users/me/calendarList?minAccessRole=reader&maxResults=100", {headers:{Authorization:"Bearer " + token()}})
+          .then(function(r){ return r.json().then(function(j){ if (!r.ok) { ls("la_callist", null); return {items:[{id:"primary", summary:"My calendar", primary:true}], limited:true}; }
+            ls("la_callist", "1"); return {items:(j.items || []).filter(function(c){ return !c.hidden; }).map(function(c){ return {id:c.id, summary:c.summaryOverride || c.summary || "", primary:!!c.primary}; })}; }); }); },
+      list_events: function(i){ var u = "https://www.googleapis.com/calendar/v3/calendars/" + encodeURIComponent(i.calendarId) + "/events?singleEvents=true&orderBy=startTime&maxResults=250&timeMin=" + enc(i.timeMin) + "&timeMax=" + enc(i.timeMax) + "&fields=" + enc("items(id,summary,description,start,end,status,recurringEventId,attendees(self,responseStatus))");
+          return fetch(u, {headers:{Authorization:"Bearer " + token()}}).then(function(r){ return r.json().then(function(j){ if (!r.ok) throw {code:"tool_error", server:"Google Calendar", message:(j.error && j.error.message) || ("HTTP " + r.status)}; return {items:j.items || []}; }); }); },
       delete_event: function(i){ return capi(CA + "/" + encodeURIComponent(i.eventId), {method:"DELETE"}).then(function(){ return {ok:true}; }); }
     },
     "Google Sheets": {

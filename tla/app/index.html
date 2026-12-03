@@ -599,6 +599,41 @@ async function addFindings(items,source){
  const rows=items.map(x=>[uk(new Date()),String(x.payee).slice(0,80),x.amount?Number(x.amount)||"":"",String(x.how_often||"").slice(0,60),String(x.last_seen||"").slice(0,20),String(x.question||"").slice(0,240),"","",x.kind==="renewal"?"renewal":x.kind==="date"?"date":"bill",String(x.due_date||"").slice(0,20),String(x.provider||"").slice(0,80)]);
  if(rows.length)await append("rev",rows);return rows.length}
 
+/* ---------- Calendar sweep: weekly, once Calendar is connected ---------- */
+const CAL_SKIP=/\b(christmas (eve|day)|boxing day|new year'?s? (eve|day)|bank holiday|good friday|easter (sunday|monday)|whit monday|early may|spring bank|summer bank|mother'?s day|father'?s day|valentine'?s day|halloween|bonfire night|guy fawkes|remembrance|daylight saving|clocks? go|st (patrick|david|george|andrew)'?s day|burns night|pancake day|shrove tuesday|chinese new year|diwali|eid|hanukkah|ramadan)\b/i;
+function calKey(t){return String(t||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim()}
+async function sweepCalendar(auto){
+ if(window.LA_NOCAL||!calOn()||!SHEET)return 0;
+ const t0=today(),t1=new Date(t0.getTime()+120*864e5);
+ const cals=await call(GC,"list_calendars",{});
+ const use=(cals.items||[]).filter(c=>!/#holiday@|holiday@group\.v\.calendar|#weeknum|#weather/i.test(c.id));
+ const mine=new Set();["ren","fam"].forEach(k=>(D[k]||[]).slice(1).forEach(r=>{const v=String(r[k==="ren"?14:8]||"").split("|")[0];if(v)mine.add(v)}));
+ const have=new Set();(D.fam||[]).slice(1).forEach(r=>{have.add(calKey(r[0]+" "+r[1]));have.add(calKey(r[0]));have.add(calKey(r[1]))});
+ (D.ren||[]).slice(1).forEach(r=>have.add(calKey(r[0])));(D.rev||[]).slice(1).forEach(r=>have.add(calKey(r[1])));
+ const seenRec=new Set(),out=[];
+ for(const c of use){let ev;try{ev=await call(GC,"list_events",{calendarId:c.id,timeMin:t0.toISOString(),timeMax:t1.toISOString()})}catch(e){continue}
+  for(const e of ev.items||[]){const t=String(e.summary||"").trim();if(!t||e.status==="cancelled")continue;
+   if(mine.has(e.id)||mine.has(e.recurringEventId)||/reminder from life admin/i.test(e.description||""))continue;
+   if(CAL_SKIP.test(t))continue;
+   if((e.attendees||[]).some(a=>a.self&&a.responseStatus==="declined"))continue;
+   if(e.recurringEventId){if(seenRec.has(e.recurringEventId))continue;seenRec.add(e.recurringEventId)}
+   const k=calKey(t);if(have.has(k))continue;have.add(k);
+   const sd=e.start?.date||String(e.start?.dateTime||"").slice(0,10);if(!sd)continue;const d=new Date(sd+"T12:00:00");
+   const ed=e.end?.date?new Date(new Date(e.end.date+"T12:00:00").getTime()-864e5):null;
+   const span=ed&&ed-d>=864e5?` to ${ed.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})}`:"";
+   const tm=e.start?.dateTime?" at "+new Date(e.start.dateTime).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}):"";
+   out.push({payee:t.slice(0,80),provider:c.primary?"Your calendar":(c.summary||"Calendar"),kind:"date",due_date:d.toLocaleDateString("en-GB"),amount:null,how_often:e.recurringEventId?"Repeats":"",last_seen:uk(new Date()),
+    question:`In your ${c.primary?"":(c.summary?c.summary+" ":"")}calendar: ${t}, ${d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})}${span}${tm}. Add it to your dates?`});
+   if(out.length>=25)break}
+  if(out.length>=25)break}
+ const n=out.length?await addFindings(out,"Calendar"):0;
+ try{localStorage.setItem("la_calsweep",String(Date.now()))}catch{}
+ await setStatus("Calendar",(cals.limited?"Your main calendar":use.length+" calendars")+" checked; "+(n?n+" new to check":"nothing new"));
+ await log("Calendar sweep",(n||"Nothing")+" new to check");
+ if(n){render();flash(`${n} thing${n>1?"s":""} from your calendar to check. See To check.`)}else if(!auto)flash("Calendar checked: nothing you've missed.");
+ return n}
+function calSweepDue(){const st=(D.stamp||[]).find(r=>r[0]==="Calendar"),d=st&&pdate(st[1]);let l=0;try{l=+localStorage.getItem("la_calsweep")||0}catch{}
+ const last=Math.max(l,d?d.getTime():0);return !last||Date.now()-last>=7*864e5}
 let DEMO=null;
 const TLA_DEMO_EMAILS=["2026-11-18 | Plympton Motor Centre | Your MOT is due soon - Ford Focus AB19 KLM | This is a friendly reminder that the MOT on your Ford Focus (AB19 KLM) is due on 14 January 2027. You can book up to a month early and keep the same expiry date. MOT test fee: £54.85.", "2026-11-20 | Lighthouse Car Insurance | Your car insurance renewal - policy LCI-4471902 | Your comprehensive car insurance for the Ford Focus AB19 KLM renews on 22 February 2027. Last year you paid £468.20. Your renewal price this year is £512.40 (or 12 monthly payments of £44.83). If you do nothing, your policy will auto renew using your saved card.", "2026-06-02 | Anchor Home Insurance | Your policy schedule - buildings and contents AHI-208833 | Your buildings and contents cover for 14 Harbour View, Plymouth runs from 2 June 2026 to 1 June 2027. Annual premium: £312.00, paid in full by card. Policy number AHI-208833.", "2026-03-04 | PawsCover Pet Insurance | Biscuit's pet insurance is confirmed - PC-55120 | Biscuit (Cocker Spaniel) is covered with PawsCover Lifetime from 4 March 2026 to 3 March 2027. You pay £16.40 a month by Direct Debit on the 4th. Your renewal invitation will arrive about 3 weeks before the renewal date.", "2026-11-10 | Tamar Energy | Your fixed tariff ends on 30 April 2027 | Your Tamar Fix 18 tariff for gas and electricity ends on 30 April 2027. Your monthly Direct Debit is £142.00, taken on the 8th. You can switch without exit fees from 49 days before your end date.", "2026-10-15 | Fibrelink Broadband | Your Fibrelink bill is ready - October | Your Fibrelink 500 bill for October is £34.99, collected by Direct Debit on the 15th. Your 24-month minimum term ends on 15 August 2027. After that your price goes up to £46.00 a month unless you re-contract.", "2026-11-21 | Pebble Mobile | Thanks for your payment - 30 day SIM plan | We've taken £12.00 for your Pebble 40GB SIM plan. It renews every month on the 21st and you can cancel any time.", "2026-02-03 | Vehicle Tax Service | Vehicle tax Direct Debit set up - AB19 KLM | Your vehicle tax for AB19 KLM is now paid by monthly Direct Debit of £15.75 on the 1st of each month, from 1 March 2026. Your tax renews automatically each year as long as the vehicle has a valid MOT.", "2026-03-12 | Tamarton District Council | Your council tax bill for 2026/27 | Your council tax for 14 Harbour View (Band C) for April 2026 to March 2027 is £1,780.00. You pay by Direct Debit: 10 instalments of £178.00 on the 1st of each month.", "2026-04-02 | Westcountry Water | Your water and sewerage charges 2026/27 | Your charges for 2026/27 are £498.00. Your Direct Debit is £41.50 a month on the 22nd.", "2026-11-12 | Streamly | Your Streamly Standard subscription will renew | Your Streamly Standard plan renews on 12 December 2026 for £10.99 a month. From January the price goes up to £12.99 a month.", "2026-02-09 | Coastline Gym | Welcome to Coastline Gym - your membership confirmation | Your 12-month membership starts on 10 February 2026. You'll pay £29.00 a month by Direct Debit on the 10th. Your minimum term ends on 9 February 2027.", "2026-11-05 | TV Licence Service | Your TV licence renews on 1 March 2027 | Your TV licence for 14 Harbour View expires on 28 February 2027. The renewal fee is £174.50.", "2026-11-16 | Tax Office Reminders | Self Assessment: your tax return is due by 31 January 2027 | Your 2025 to 2026 Self Assessment tax return must be filed online by 31 January 2027. Any tax you owe is due on the same day.", "2026-10-12 | The Daily Ledger Subscriptions | Confirmation of your Digital subscription | One year for £39, paid today by PayPal. Your subscription renews automatically on 12 October 2027 at the standard price of £119 a year unless you cancel auto-renewal.", "2026-05-06 | RoadAid Breakdown | Your RoadAid breakdown cover is active | Your RoadAid Roadside and Home Start cover runs from 6 May 2026 to 5 May 2027. You paid £89.00 by card.", "2026-11-22 | ShopSmart Compare | Is your car insurance due? Compare 100+ insurers and save up to £300 | Thousands of drivers are overpaying on renewal. Compare car, home and pet insurance in minutes. (marketing email)", "2026-09-01 | Splash Academy | Swimming lessons for Ellie - autumn term booking | Ellie is booked into Stage 4 lessons on Tuesdays at 4.30pm. Lessons are £38.00 a month by Direct Debit on the 1st. Spring term bookings open on 1 December 2026.", "2026-11-24 | Grandma Pat | Ellie's birthday party - 19 December 2026 | Just a reminder that Ellie's 9th birthday party is on 19 December 2026 at the soft play. Present ideas: art set or a scooter helmet.", "2026-11-26 | Harbour Restaurant | Your anniversary table - 14 February 2027 | Thanks for booking your wedding anniversary dinner for 14 February 2027 at 7.30pm, table for two."];
 async function demoLines(){return DEMO||(DEMO=TLA_DEMO_EMAILS.slice().sort())}
@@ -629,6 +664,7 @@ ${lines.join("\n").slice(0,60000)}`;
   const stmt=" Next: tap \u201cUse the demo statement\u201d to read the sample bank statement.";
   busy("");flash((n?n+" new thing"+(n>1?"s":"")+" to check. Swipe to To check.":"Emails checked: nothing new.")+stmt);render();
   await readEmailedStatements();
+  try{await sweepCalendar(false)}catch(e){}
  }catch(e){busy("");flash(e?.code?errText(e,GD):"The sweep didn't finish: "+(e?.message||e))}
  finally{$("sweepBtn").disabled=false}}
 
@@ -1323,6 +1359,7 @@ async function boot(){
  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){awayAt=Date.now();return}const gone=awayAt?Date.now()-awayAt:0;awayAt=0;if(pickAt&&Date.now()-pickAt<600000){pickAt=0;return}
   if(gone>=120000){try{location.replace(location.pathname+location.search)}catch{location.reload()}return}
   if(gone>=30000){try{setMode("light",true);const sp=$("setp");if(sp){sp.remove();document.body.style.overflow=""}document.getElementById("wtour")?.remove();go(0,true);window.scrollTo({top:0})}catch{}}});
+if(calOn()&&calSweepDue())setTimeout(()=>sweepCalendar(true).catch(()=>{}),2500);
  if(!d||(today()-d)/864e5>=7)flash("It's been a week since the last demo sweep. Tap “Sweep the demo emails” to check for anything new.");
 }
 window.LA_api={get sheet(){return SHEET},get mcp(){return mcp},call,put,q,TABS,HEAD,setStatus,get D(){return D}};
@@ -1379,7 +1416,7 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
     '<label class="srow"><span>Next up reminders<small>Renewals, bills and MOTs</small></span><input type="checkbox" class="tgl" id="sRem"'+(r.on?" checked":"")+'></label>'+
     '<label class="srow"><span>Dates reminders<small>Birthdays and anniversaries</small></span><input type="checkbox" class="tgl" id="sRemD"'+(r.dates?" checked":"")+'></label>'+
     '<label class="srow"><span>Family reminders<small>Term dates and notes on your family pages</small></span><input type="checkbox" class="tgl" id="sRemF"'+(r.fam?" checked":"")+'></label>'+
-    (window.LA_NOCAL?'':window.LA_calConnect&&!(window.LA_calReady&&LA_calReady())?'<button type="button" class="srow" id="sCal"><span>Turn on email reminders<small>Google Calendar sends the emails. Google asks once.</small></span><span class="chev">›</span></button>':(window.LA_calReady&&LA_calReady()?'<div class="srow" style="cursor:default"><span>Google Calendar connected<small>Reminders go into your calendar; Google emails you</small></span><span>✓</span></div>':''))+
+    (window.LA_NOCAL?'':window.LA_calConnect&&!(window.LA_calReady&&LA_calReady())?'<button type="button" class="srow" id="sCal"><span>Turn on email reminders<small>Google Calendar sends the emails. Google asks once.</small></span><span class="chev">›</span></button>':(window.LA_calReady&&LA_calReady()?'<div class="srow" style="cursor:default"><span>Google Calendar connected<small>Reminders go into your calendar; Google emails you</small></span><span>✓</span></div>'+(localStorage.getItem("la_callist")==="1"?'':'<button type="button" class="srow" id="sCalAll"><span>Check all my calendars<small>Let the weekly check see your Family and other calendars too, not just your main one</small></span><span class="chev">›</span></button>')+'<button type="button" class="srow" id="sCalNow"><span>Check my calendar now<small>Life Admin checks it once a week for things you\'ve missed</small></span><span class="chev">›</span></button>':''))+
    '</div><p id="sRemMsg" style="color:var(--muted);font-size:13px;margin:6px 4px 0"></p></div>'+
    '<div class="sgrp"><h3>About us</h3><div class="slist">'+row("sWhy","Why we built this","Our mission, in plain English")+'</div></div>'+
    '<div class="sgrp"><h3>Spread the word</h3><div class="slist">'+row("sShare","Tell your friends","Send Life Admin to someone drowning in bills")+'</div></div>'+
@@ -1391,7 +1428,7 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
   const tg=$("sRem"),td=$("sRemD"),tf=$("sRemF"),msg=$("sRemMsg");
   const save=async()=>{const v=await remSet(tg.checked,14,td.checked,tf.checked);const k=[v.on&&"Next up",v.dates&&"Dates",v.fam&&"Family"].filter(Boolean);msg.textContent=k.length?"Saved. We'll email you 14 days before: "+k.join(", ")+".":"All reminders are off.";window.LA_calSync&&LA_calSync()};
   tg.onchange=save;td.onchange=save;tf.onchange=save;
-  if($("sCal"))$("sCal").onclick=()=>window.LA_calConnect();
+  if($("sCal"))$("sCal").onclick=()=>window.LA_calConnect();if($("sCalAll"))$("sCalAll").onclick=()=>window.LA_calConnect();if($("sCalNow"))$("sCalNow").onclick=async e=>{e.currentTarget.disabled=true;try{await sweepCalendar(false)}catch(er){flash(errText(er,GC))}e.currentTarget.disabled=false};
   $("sShare").onclick=share;$("sIdea").onclick=suggest;if($("sReview"))$("sReview").onclick=review;
   $("sTerms").onclick=()=>page("Terms and conditions",TERMS,openSet);
   if($("sWhy"))$("sWhy").onclick=()=>window.open("https://wearelifeadmin.com/mission.html","_blank","noopener");$("sPriv").onclick=()=>page("Privacy policy",PRIVACY,openSet);
