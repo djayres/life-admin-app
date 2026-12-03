@@ -4,7 +4,7 @@ A complete, working snapshot of BOTH apps:
 - **LA**: Life Admin, your real app (pink "LA" icon).
 - **TLA**: Training Life Admin, the demo copy for testing and pitching (green "TLA" icon).
 
-Earlier snapshots are in `version-1/` to `version-11/`. The number in Settings (bottom of the page) matches the save point: v1.11 = version-11.
+Earlier snapshots are in `version-1/` to `version-10/`. The number in Settings (bottom of the page) matches the save point: v1.11 = version-11.
 
 **Easiest way to restore:** tell Claude
 "Restore Life Admin and TLA to Version 11 from the version-11 folder in djayres/life-admin-app."
