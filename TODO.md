@@ -35,8 +35,8 @@ Store listings for each: screenshots, short description, icon.
 
 ## Ideas parked (3 Dec)
 - **Hook is shifting to "sharing the family's mental load"**, not just life admin. New main logo (overwhelmed woman, public-domain picture from publicdomainpictures.net) is in as the app tile, splash and icons. Darren may want the full-size original from that site for sharper icons.
-- **Review the 5 welcome slides**: they still have Foxy, the sunny face etc. Restyle to the new look and the mental-load message.
-- **Light admin banner**: now a greeting ("Afternoon, Darren. How's your afternoon going?"). Next: rotate little sayings, ideas, mementos and pictures in that banner.
+- **Review the 5 welcome slides**: they still have Foxy, the sunny face etc. Restyle to the new look and the mental-load message. Darren's dotted-print pictures are ready to use: panel1/2/3.webp (tall: cream, pink, grey) in the app folder. Slide 1 and the loading screen already use the teal print (hero.webp).
+- **Light admin banner**: dotted-print strip (banner1/2/3.webp: cream, pink, grey) that changes each time you come back, plus a greeting ("Afternoon, Darren. How's your afternoon going?"). Next: rotate little sayings, ideas, mementos and pictures in that banner.
 
 ## Waiting on Darren
 - **Weekly calendar check (added 3 Dec):** (1) In Google Cloud > Google Auth Platform > Data access, add the scope `calendar.calendarlist.readonly` (sensitive, read-only) next to `calendar.events`, before we submit verification. (2) In the app, Settings > "Check all my calendars" once, so the check includes the Family calendar, not just the main one. Show this in the retaken demo video too.

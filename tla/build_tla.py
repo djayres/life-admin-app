@@ -34,7 +34,7 @@ header{padding-top:max(14px,env(safe-area-inset-top))}
 
 /* clean splash (3 Dec): white, the new picture, thin black type */
 #splash{background:#fff!important;color:#111!important}
-#splash .spt{background:#639da5!important}
+#splash .spt{background:#5b97a0!important}
 #splash .spf{left:0!important;top:0!important;bottom:0!important;width:100%!important;height:100%!important;max-height:none!important;object-fit:cover!important;object-position:50% 30%!important}
 #splash .spb{background:#fff!important;box-shadow:none!important;margin-top:-24px!important;border-radius:24px 24px 0 0!important}
 #splash h1{font:400 clamp(30px,9vw,42px)/1.05 Inter,system-ui,sans-serif!important;letter-spacing:-.04em!important;color:#111!important}
@@ -82,7 +82,7 @@ tail='''<script>
 h=h.replace('</body>',tail,1)
 os.makedirs(OUT,exist_ok=True)
 open(OUT+'/index.html','w').write(h)
-for f in ['shell.js','pdf.min.js','pdf.worker.min.js','family.jpg','sun.svg','family2.webp','pom.webp','logo-tile.webp','hero.webp','icon-192.png','icon-512.png','apple-touch-icon.png','ad.mp4','ad-poster.jpg','la-badge.png','splash-192.png','splash-512.png','privacy.html','mission.html','s.html']: shutil.copy(SRC+'/'+f,OUT+'/'+f)
+for f in ['shell.js','pdf.min.js','pdf.worker.min.js','family.jpg','sun.svg','family2.webp','pom.webp','logo-tile.webp','hero.webp','banner1.webp','banner2.webp','banner3.webp','panel1.webp','panel2.webp','panel3.webp','icon-192.png','icon-512.png','apple-touch-icon.png','ad.mp4','ad-poster.jpg','la-badge.png','splash-192.png','splash-512.png','privacy.html','mission.html','s.html']: shutil.copy(SRC+'/'+f,OUT+'/'+f)
 if not os.path.exists(OUT+'/config.js'): open(OUT+'/config.js','w').write('window.LA_CLIENT_ID="";\n')
 open(OUT+'/manifest.json','w').write('{"name":"TLA: Training Life Admin","short_name":"TLA","id":"/","start_url":"/","scope":"/","display":"standalone","background_color":"#ffffff","theme_color":"#ffffff","icons":[{"src":"splash-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"splash-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"maskable"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}')
 open(OUT+'/sw.js','w').write("self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('activate',e=>self.clients.claim());self.addEventListener('fetch',e=>{if(e.request.mode==='navigate')e.respondWith(fetch(e.request,{cache:'no-cache'}).catch(()=>fetch(e.request)))});\n")

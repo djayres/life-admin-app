@@ -375,7 +375,7 @@ a.b.cmp,a.b.cmp:visited{background:#111!important;border-color:#111!important;co
 .mic{background:#111!important;box-shadow:none!important}.mic.on{background:#d6336c!important}
 .bar .t{background:#eee!important;height:6px!important}.bar .t i{background:#111!important}.bar .n{font-weight:500!important}
 /* Light admin */
-#onb.ob-s1 .ob-fam{left:0!important;right:0!important;top:0!important;bottom:auto!important;width:100%!important;height:96%!important;max-height:none!important;object-fit:cover!important;object-position:50% 20%!important}#onb.ob-s1 .ob-cream,#onb.ob-s1 .ob-bg{background:#639da5!important}#onb.ob-s1 .ob-flw{opacity:0!important}
+#onb.ob-s1 .ob-fam{left:0!important;right:0!important;top:0!important;bottom:auto!important;width:100%!important;height:96%!important;max-height:none!important;object-fit:cover!important;object-position:50% 30%!important}#onb.ob-s1 .ob-cream,#onb.ob-s1 .ob-bg{background:#5b97a0!important}#onb.ob-s1 .ob-flw{opacity:0!important}
 header .brand .logo{box-shadow:0 1px 3px rgba(0,0,0,.12)!important;border-radius:12px!important}
 .egrip{background:#ddd!important}#esheet input{border-color:#dcdcdc!important;color:#111!important}
 .lvoice{display:flex;align-items:center;gap:14px;width:100%;margin-top:12px;border:0;background:#111;color:#fff;border-radius:20px;padding:16px;text-align:left;cursor:pointer;font-family:Inter,system-ui,sans-serif}
@@ -394,7 +394,7 @@ header .brand .logo{box-shadow:0 1px 3px rgba(0,0,0,.12)!important;border-radius
 body.lite #light{display:block}
 body.lite #nav,body.lite #pages{display:none!important}
 .lhi{padding:14px 0 6px}.lgr{margin:0 0 6px;font-size:16px;color:#6f6f6f}
-.lhi h1{margin:0;font:500 22px Inter,system-ui,sans-serif!important;letter-spacing:-.03em}.lbanner{margin-top:14px;padding:22px 20px;border-radius:24px;background:#f5f5f5}.lbig{margin:0;font:400 34px/1.05 Inter,system-ui,sans-serif;letter-spacing:-.04em;color:#111}
+.lhi h1{margin:0;font:500 22px Inter,system-ui,sans-serif!important;letter-spacing:-.03em}.lbanner{margin-top:14px;border-radius:24px;background:#f5f5f5;overflow:hidden}.lbimg{display:block;width:100%;aspect-ratio:868/385;object-fit:cover}.lbtxt{padding:18px 20px 20px}.lbig{margin:0;font:400 34px/1.05 Inter,system-ui,sans-serif;letter-spacing:-.04em;color:#111}
 .lline{margin:8px 0 0;font-size:17px;color:#555}
 .lsec{margin-top:28px}.lhead{display:flex;align-items:baseline;justify-content:space-between}.lhead span{color:#6f6f6f;font-size:14px}
 .lsec h3{margin:0 0 12px;font:500 22px Inter,system-ui,sans-serif!important;letter-spacing:-.03em}
@@ -448,7 +448,7 @@ function lay(){try{var nav=document.getElementById("nav"),hd=nav&&!nav.hidden?na
 window.addEventListener("resize",lay);window.addEventListener("load",lay);setInterval(lay,1500);
 document.addEventListener("scroll",function(){clearTimeout(window.__hsT);window.__hsT=setTimeout(lay,90)},true);lay()})()</script>
 <header>
-  <div class="brand"><img class="logo" src="logo-tile.webp?v=4" alt=""><h1>Life admin <span class="tlab">TLA</span></h1></div>
+  <div class="brand"><img class="logo" src="logo-tile.webp?v=5" alt=""><h1>Life admin <span class="tlab">TLA</span></h1></div>
   <div class="hbtns"><button class="sharebtn" id="shareBtn" type="button" aria-label="Tell a friend about Life Admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span class="lbl">Share</span></button><button class="sharebtn heart" id="loveBtn" type="button" aria-label="Love Life Admin? Leave a review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.2 5.2 3 1.6-1.8 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z" fill="#ec4899"/></svg></button></div>
   <p class="sub" id="stamp">Opening…</p>
   <div class="modesw" id="modesw" role="group" aria-label="View" hidden><button type="button" data-mode="light" aria-pressed="true">Light admin</button><button type="button" data-mode="deep" aria-pressed="false">Deep admin</button></div>
@@ -772,7 +772,7 @@ function priceCheck(r,row,c){const links=compareLinks(r[0]);const last=money(r[6
 function docList(r,row){const items=String(r[12]||"").split("\n").map(s=>s.trim()).filter(Boolean).map(s=>{const i=s.lastIndexOf("|");return i>0?[s.slice(0,i),s.slice(i+1)]:["Document",s]}).filter(d=>/^https:\/\//.test(d[1]));
  return{n:items.length,html:`<div class="docs"><h4>Documents</h4>${items.map(d=>`<a href="${esc(d[1])}" target="_blank" rel="noopener">📄 ${esc(d[0])}</a>`).join("")||`<span class="nt">None yet. Add the policy, certificate or letter.</span>`}
  <label class="b up">＋ Add photo or PDF<input type="file" accept="image/*,application/pdf" data-doc="${row}"></label><span class="nt" id="ds${row}"></span></div>`}}
-let MODE="light",LSEL=0;
+let MODE="light",LSEL=0,LBAN=1+Math.floor(Math.random()*3);
 const VN={rec:null,stream:null,chunks:[],blob:null,wav:null,t0:0,tm:null,url:""};
 function vnSheet(state){const sec=VN.t0?Math.round((Date.now()-VN.t0)/1000):0,mm=Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0");
  let h='<p class="eh">Voice note</p>';
@@ -826,7 +826,7 @@ function renderLight(){const el=$("light");if(!el||!D.ren)return;const t0=today(
  else card=`<div class="lcard calm"><p class="lk">Coming up</p><h2>Nothing.</h2><p class="lsub">Nothing due in the next 30 days. Enjoy it.</p></div>`;
  const nd=dts.filter(x=>x.o.d<end),fd=dts[0];
  const part=h<12?"morning":h<18?"afternoon":"evening",gl=[`How's your ${part} going?`,`Hope your ${part}'s a good one.`,`How's your day going?`][new Date().getDate()%3];
- el.innerHTML=`<div class="lhi"><h1>Life, sorted.</h1><div class="lbanner"><p class="lbig">${gr}${nm?", "+esc(nm):""}.</p><p class="lline">${gl}</p></div></div>
+ el.innerHTML=`<div class="lhi"><h1>Life, sorted.</h1><div class="lbanner"><img class="lbimg" src="banner${LBAN}.webp" alt=""><div class="lbtxt"><p class="lbig">${gr}${nm?", "+esc(nm):""}.</p><p class="lline">${gl}</p></div></div></div>
  <div class="lsec"><div class="lhead"><h3>Your next 30 days.</h3><span>${sd.toLocaleDateString("en-GB",{month:"long"})}</span></div>
  <div class="lstrip" id="lstrip">${strip}</div><div class="lday-list">${dayTxt}</div></div>
  ${card}
@@ -1361,7 +1361,7 @@ async function boot(){
  let awayAt=0,pickAt=0;document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest('input[type=file],label:has(input[type=file]),[data-w="1"]'))pickAt=Date.now()},true);document.addEventListener("change",e=>{if(e.target.type==="file")pickAt=0},true);
  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){awayAt=Date.now();return}const gone=awayAt?Date.now()-awayAt:0;awayAt=0;if(pickAt&&Date.now()-pickAt<600000){pickAt=0;return}
   if(gone>=120000){try{location.replace(location.pathname+location.search)}catch{location.reload()}return}
-  if(gone>=30000){try{setMode("light",true);const sp=$("setp");if(sp){sp.remove();document.body.style.overflow=""}document.getElementById("wtour")?.remove();go(0,true);window.scrollTo({top:0})}catch{}}});
+  if(gone>=30000){try{LBAN=LBAN%3+1;setMode("light",true);const sp=$("setp");if(sp){sp.remove();document.body.style.overflow=""}document.getElementById("wtour")?.remove();go(0,true);window.scrollTo({top:0})}catch{}}});
 if(calOn()&&calSweepDue())setTimeout(()=>sweepCalendar(true).catch(()=>{}),2500);
  if(!d||(today()-d)/864e5>=7)flash("It's been a week since the last demo sweep. Tap “Sweep the demo emails” to check for anything new.");
 }
