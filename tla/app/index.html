@@ -182,21 +182,7 @@ body{background:linear-gradient(180deg,#ffb066 0,#ffbf80 160px,#ffcd96 340px,#ff
 nav button{background:rgba(255,255,255,.7)!important}
 .card.hero{background:#fff6e0}
 .item{background:#fff}
-.item.ok{background:#e4f6ec}
-#list{touch-action:pan-y}
-.mergebar{display:flex;align-items:center;gap:10px;justify-content:space-between;margin:2px 2px 12px;padding:8px 8px 8px 16px;background:rgba(255,255,255,.55);border-radius:999px;font-size:14px;color:#0f3d24}
-.mergebar small{display:block;font-size:12px;color:var(--muted)}.mergebar b{font-weight:800}
-.mbtn{border:0;background:#0f3d24;color:#fff;font:700 13px Inter,sans-serif;border-radius:999px;padding:9px 16px;cursor:pointer}
-.item.cmp{grid-template-columns:46px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:9px 10px 9px 10px;border-radius:20px;margin-bottom:7px;box-shadow:0 4px 14px rgba(120,60,90,.06)}
-.item.cmp .date{padding:4px 0;border-radius:14px}.item.cmp .date b{font-size:18px;line-height:1.1}.item.cmp .date i{font-size:10px}
-.item.cmp .chips,.item.cmp .due,.item.cmp .act,.item.cmp .more{display:none!important}
-.item.cmp .what b{font-size:15px;line-height:1.25}.item.cmp .what span{font-size:12.5px;line-height:1.3;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.item.cmp .tag{font-size:11px;padding:3px 8px;align-self:center}.item.cmp .tag:empty{display:none}
-.item.cmp .donerow{grid-column:auto;margin:0;flex-wrap:nowrap}.item.cmp .shb{display:none}
-.item.cmp .edbtn{padding:6px 11px;font-size:13px;min-height:0}
-.item.dti .date{background:#fff0f6!important;color:#d6336c}.item.dti{background:#fffaf7}
-#list.mz>*{animation:mz .38s cubic-bezier(.2,.8,.2,1) both}
-@keyframes mz{from{opacity:0;transform:translateY(-6px) scale(.98)}}.card.q[data-qfold]{cursor:pointer}.card.q.fold{padding-top:14px;padding-bottom:14px}.card.q .top{align-items:center}.qchev{color:#0f3d24;opacity:.55;font-size:14px;width:14px;flex:none}.qhint{display:block;background:none;border:0;padding:4px 0 0 22px;font:inherit;font-size:14px;color:var(--muted);text-align:left;cursor:pointer;width:100%}.nfoot{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;padding:0 14px 12px}.nfoot .shb{margin-right:auto}.note-card.shok{background:#e8f8ef!important;box-shadow:inset 0 0 0 2px #7fd1ae}.note-card.shwait{box-shadow:inset 0 0 0 2px #ffc9a3}
+.item.ok{background:#e4f6ec}.card.q[data-qfold]{cursor:pointer}.card.q.fold{padding-top:14px;padding-bottom:14px}.card.q .top{align-items:center}.qchev{color:#0f3d24;opacity:.55;font-size:14px;width:14px;flex:none}.qhint{display:block;background:none;border:0;padding:4px 0 0 22px;font:inherit;font-size:14px;color:var(--muted);text-align:left;cursor:pointer;width:100%}.nfoot{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;padding:0 14px 12px}.nfoot .shb{margin-right:auto}.note-card.shok{background:#e8f8ef!important;box-shadow:inset 0 0 0 2px #7fd1ae}.note-card.shwait{box-shadow:inset 0 0 0 2px #ffc9a3}
 .fsub{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px 6px;scrollbar-width:none}.fsub::-webkit-scrollbar{display:none}
 .fchip{flex:none;min-height:40px;padding:0 16px;border-radius:20px;border:1.5px solid #e9dcc8;background:#fff;color:#0f3d24;font:700 15px Inter,system-ui,sans-serif;cursor:pointer}
 .fchip.on{background:#0f3d24;border-color:#0f3d24;color:#fff}.fchip.add{min-width:44px;padding:0 12px;font-size:18px}
@@ -623,20 +609,6 @@ function priceCheck(r,row,c){const links=compareLinks(r[0]);const last=money(r[6
 function docList(r,row){const items=String(r[12]||"").split("\n").map(s=>s.trim()).filter(Boolean).map(s=>{const i=s.lastIndexOf("|");return i>0?[s.slice(0,i),s.slice(i+1)]:["Document",s]}).filter(d=>/^https:\/\//.test(d[1]));
  return{n:items.length,html:`<div class="docs"><h4>Documents</h4>${items.map(d=>`<a href="${esc(d[1])}" target="_blank" rel="noopener">📄 ${esc(d[0])}</a>`).join("")||`<span class="nt">None yet. Add the policy, certificate or letter.</span>`}
  <label class="b up">＋ Add photo or PDF<input type="file" accept="image/*,application/pdf" data-doc="${row}"></label><span class="nt" id="ds${row}"></span></div>`}}
-let MERGED=true;
-function mergeBar(){const nd=famItems().filter(x=>x.o).length;if(!nd)return"";return`<div class="mergebar"><span>${MERGED?"<b>Bills + dates</b> together":"<b>Bills</b> only · dates are in Dates"}<small>${MERGED?"Pinch apart to split":"Pinch together to join"}</small></span><button class="mbtn" data-merge="1">${MERGED?"Split":"Join"}</button></div>`}
-function dtiHtml(x){const o=x.o,r=x.r,n=Math.round((o.d-today())/864e5),k=String(r[5]||r[1]||"");
- const ic=/birthday/i.test(k)?"🎂":/anniversary/i.test(k)?"💍":"📅",age=o.age&&/birthday/i.test(r[5]||"")&&o.born>1900?` (${o.age})`:"";
- return`<div class="item dti cmp ${n<=14?"soon":"ok"}${shCls("fam",x.row)?" sh"+shCls("fam",x.row):""}"><div class="date"><b>${o.d.getDate()}</b><i>${MON[o.d.getMonth()]} ${String(o.d.getFullYear()).slice(2)}</i></div><div class="what"><b>${ic} ${esc(r[0])}${r[1]?" · "+esc(r[1]):""}${age}</b><span>${inDays(o.d)}${r[6]?" · "+esc(r[6]):""}</span></div><span class="tag">${n<=14?"Soon":""}</span><div class="donerow">${shBadge("fam",x.row)}${edBtn("fam",x.row,r[0])}</div></div>`}
-function nextHtml(rows,RC){if(!MERGED)return rows.map(RC).join("");
- const ds=famItems().filter(x=>x.o).map(x=>({t:x.o.d.getTime(),h:dtiHtml(x)}));
- const rs=rows.map(x=>({t:x.c.d?x.c.d.getTime():9e15,h:RC(x)}));
- return rs.concat(ds).sort((a,b)=>a.t-b.t).map(z=>z.h).join("")}
-function setMerged(v){if(MERGED===v)return;MERGED=v;renderNext();const l=$("list");l.classList.remove("mz");void l.offsetWidth;l.classList.add("mz");try{navigator.vibrate&&navigator.vibrate(12)}catch{}}
-let TK_last=0,TK_i=-1,TK_ac=null;
-function tick(){if(localStorage.getItem("la_tick")==="off")return;const n=performance.now();if(n-TK_last<40)return;TK_last=n;
- try{navigator.vibrate&&navigator.vibrate(4)}catch{}
- try{TK_ac=TK_ac||new(window.AudioContext||window.webkitAudioContext)();if(TK_ac.state==="suspended")TK_ac.resume();const t=TK_ac.currentTime,o=TK_ac.createOscillator(),g=TK_ac.createGain();o.type="triangle";o.frequency.setValueAtTime(2400,t);o.frequency.exponentialRampToValueAtTime(900,t+.02);g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.0001,t+.03);o.connect(g).connect(TK_ac.destination);o.start(t);o.stop(t+.035)}catch{}}
 function renderNext(){
  const rows=D.ren.slice(1).map((r,i)=>({r,row:i+2,c:classify(r)})).filter(x=>x.r[0]&&!/^(ended|finished)/i.test(x.r[8]||""));
  rows.sort((a,b)=>(a.c.d||9e15)-(b.c.d||9e15));
@@ -649,18 +621,17 @@ function renderNext(){
  $("headline").textContent=!total&&!open?"Nothing tracked yet":need?need+(need===1?" thing needs":" things need")+" action":"All sorted";
  const nx=rows.find(x=>x.c.d&&x.c.d>=today()&&x.c.cls!=="none");
  $("heroSub").textContent=nx?"Next: "+nx.r[0].split(":")[0]+" on "+nx.c.d.toLocaleDateString("en-GB",{day:"numeric",month:"short"}):open?open+" found, waiting in To check":"";
- const RC=x=>{const r=x.r,c=x.c;
+ $("list").innerHTML=rows.map(x=>{const r=x.r,c=x.c;
   const dt=c.d?`<b>${c.d.getDate()}</b><i>${MON[c.d.getMonth()]} ${String(c.d.getFullYear()).slice(2)}</i>`:`<i>—</i>`;
   const btn=(c.cls==="late"||c.cls==="soon"||(/^sorted/i.test(r[8]||"")&&c.d&&c.d-today()<=30*864e5))?`<button class="dtick" data-done="${x.row}" aria-label="Done: ${esc(r[0])}"><span class="ring" aria-hidden="true">✓</span>Done</button>`:"";
   const pc=priceCheck(r,x.row,c), docs=docList(r,x.row);
   const nd="";
   const isTax=/^tax:/i.test(r[0]||""), hasRates=/p\/kWh|standing charge|claims line|cover/i.test(r[9]||"");
   const chips=[isTax?`<span class="chip tx">🧾 Tax deadline</span>`:"",hasRates?`<span class="chip in">📋 ${/kWh/.test(r[9])?"Your rates":"Policy details"}</span>`:"",`<span class="chip dc">📎 ${docs.n?docs.n+" doc"+(docs.n>1?"s":""):"Add document"}</span>`].filter(Boolean).join("");
-  return `<div class="item ${c.cls}${MERGED&&!OPEN.has(x.row)?" cmp":""}${shCls("ren",x.row)?" sh"+shCls("ren",x.row):""}" data-card="${x.row}"><div class="date">${dt}</div><button class="what tap" data-open="${x.row}" aria-expanded="${OPEN.has(x.row)}"><b>${esc(r[0])}</b><span>${esc(r[2])}${r[6]?" · "+esc(r[6]):""}${nd}</span><span class="chips">${chips}<em>${OPEN.has(x.row)?"Close ▴":"Tap for details ▾"}</em></span>${c.d?`<span class="due" aria-hidden="true"><i style="width:${Math.max(4,Math.min(100,Math.round(100-((c.d-today())/864e5)/365*100)))}%"></i></span>`:""}</button><span class="tag">${esc(c.tag)}</span>
+  return `<div class="item ${c.cls}${shCls("ren",x.row)?" sh"+shCls("ren",x.row):""}" data-card="${x.row}"><div class="date">${dt}</div><button class="what tap" data-open="${x.row}" aria-expanded="${OPEN.has(x.row)}"><b>${esc(r[0])}</b><span>${esc(r[2])}${r[6]?" · "+esc(r[6]):""}${nd}</span><span class="chips">${chips}<em>${OPEN.has(x.row)?"Close ▴":"Tap for details ▾"}</em></span>${c.d?`<span class="due" aria-hidden="true"><i style="width:${Math.max(4,Math.min(100,Math.round(100-((c.d-today())/864e5)/365*100)))}%"></i></span>`:""}</button><span class="tag">${esc(c.tag)}</span>
    ${pc?`<div class="act">${pc}</div>`:acctBtn(r)?`<div class="act"><div class="links">${acctBtn(r)}</div></div>`:""}
    <div class="more" ${OPEN.has(x.row)?"":"hidden"}>${r[9]?`<p class="nt">${esc(r[9])}</p>`:""}${docs.html}${renEdit(r,x.row)}</div>
-   <div class="donerow">${shBadge("ren",x.row)}${edBtn("ren",x.row,r[0])}</div></div>`};
- $("list").innerHTML=mergeBar()+(nextHtml(rows,RC)||`<div class="empty">Renewals you add will appear here in date order.</div>`);
+   <div class="donerow">${shBadge("ren",x.row)}${edBtn("ren",x.row,r[0])}</div></div>`}).join("")||`<div class="empty">Renewals you add will appear here in date order.</div>`;
  $("list").innerHTML+=stopped.length?`<details class="stopped"><summary>Finished or stopped (${stopped.length})</summary>${stopped.map(x=>`<div class="stop1"><span><b>${esc(x.r[0])}</b><small>${esc(x.r[8])}</small></span><button class="b sm" data-rback="${x.row}">Track again</button></div>`).join("")}</details>`:"";
  const checks=D.stamp.slice(1).filter(r=>r[0]&&r[0]!=="Next check"&&r[0]!=="Email reminders");const nextRow=D.stamp.find(r=>r[0]==="Next check");
  $("sweep").innerHTML=checks.map(r=>{const d=pdate(r[1]);const age=d?Math.round((today()-d)/864e5):null;
@@ -1157,24 +1128,11 @@ async function boot(){
  let awayAt=0,pickAt=0;document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest('input[type=file],label:has(input[type=file]),[data-w="1"]'))pickAt=Date.now()},true);document.addEventListener("change",e=>{if(e.target.type==="file")pickAt=0},true);
  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){awayAt=Date.now();return}const gone=awayAt?Date.now()-awayAt:0;awayAt=0;if(pickAt&&Date.now()-pickAt<600000){pickAt=0;return}
   if(gone>=120000){try{location.replace(location.pathname+location.search)}catch{location.reload()}return}
-  if(gone>=30000){try{if(!MERGED){MERGED=true;renderNext()}OPEN.clear&&OPEN.clear();const sp=$("setp");if(sp){sp.remove();document.body.style.overflow=""}document.getElementById("wtour")?.remove();go(0,true);window.scrollTo({top:0})}catch{}}});
+  if(gone>=30000){try{const sp=$("setp");if(sp){sp.remove();document.body.style.overflow=""}document.getElementById("wtour")?.remove();go(0,true);window.scrollTo({top:0})}catch{}}});
  if(!d||(today()-d)/864e5>=7)flash("It's been a week since the last demo sweep. Tap “Sweep the demo emails” to check for anything new.");
 }
 window.LA_api={get sheet(){return SHEET},get mcp(){return mcp},call,put,q,TABS,HEAD,setStatus,get D(){return D}};
 let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return setTimeout(wait,150);$("setup").hidden=false;$("noclaude").hidden=false;$("stamp").textContent=""})();
-
-(function(){const L=$("list");if(!L)return;const pg=L.closest(".page")||document;let d0=0,fired=false;
- const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
- pg.addEventListener("touchstart",e=>{if(e.touches.length===2){d0=dist(e.touches);fired=false}},{passive:true});
- pg.addEventListener("touchmove",e=>{if(e.touches.length!==2||!d0)return;e.preventDefault();if(fired)return;const k=dist(e.touches)/d0;
-  if(k>1.3&&MERGED){fired=true;setMerged(false)}else if(k<0.75&&!MERGED){fired=true;setMerged(true)}},{passive:false});
- pg.addEventListener("touchend",e=>{if(e.touches.length<2)d0=0},{passive:true});
- document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-merge]");if(b)setMerged(!MERGED)});
- let raf=0;window.addEventListener("scroll",()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;
-  if(!MERGED)return;const t0=document.querySelector('nav [data-i="0"]');if(t0&&t0.getAttribute("aria-selected")!=="true")return;
-  const mid=innerHeight*0.5,its=L.querySelectorAll(".item");let idx=-1;for(let j=0;j<its.length;j++){const r=its[j].getBoundingClientRect();if(r.top<=mid&&r.bottom>=mid){idx=j;break}}
-  if(idx>=0&&idx!==TK_i){if(TK_i>=0)tick();TK_i=idx}})},{passive:true})})();
-
 }
 </script>
 
@@ -1229,7 +1187,6 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
     '<label class="srow"><span>Family reminders<small>Term dates and notes on your family pages</small></span><input type="checkbox" class="tgl" id="sRemF"'+(r.fam?" checked":"")+'></label>'+
     (window.LA_NOCAL?'':window.LA_calConnect&&!(window.LA_calReady&&LA_calReady())?'<button type="button" class="srow" id="sCal"><span>Turn on email reminders<small>Google Calendar sends the emails. Google asks once.</small></span><span class="chev">›</span></button>':(window.LA_calReady&&LA_calReady()?'<div class="srow" style="cursor:default"><span>Google Calendar connected<small>Reminders go into your calendar; Google emails you</small></span><span>✓</span></div>':''))+
    '</div><p id="sRemMsg" style="color:var(--muted);font-size:13px;margin:6px 4px 0"></p></div>'+
-   '<div class="sgrp"><h3>Feel</h3><div class="slist"><label class="srow"><span>Scroll clicks<small>A little tick as you scroll Next up</small></span><input type="checkbox" class="tgl" id="sTick"'+(localStorage.getItem("la_tick")==="off"?"":" checked")+'></label></div></div>'+
    '<div class="sgrp"><h3>About us</h3><div class="slist">'+row("sWhy","Why we built this","Our mission, in plain English")+'</div></div>'+
    '<div class="sgrp"><h3>Spread the word</h3><div class="slist">'+row("sShare","Tell your friends","Send Life Admin to someone drowning in bills")+'</div></div>'+
    '<div class="sgrp"><h3>Help us improve</h3><div class="slist">'+(REVIEW_URL?row("sReview","Leave a review",""):"")+row("sIdea","Suggest an improvement","Tell us what would make it better")+'</div></div>'+
@@ -1243,7 +1200,7 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
   if($("sCal"))$("sCal").onclick=()=>window.LA_calConnect();
   $("sShare").onclick=share;$("sIdea").onclick=suggest;if($("sReview"))$("sReview").onclick=review;
   $("sTerms").onclick=()=>page("Terms and conditions",TERMS,openSet);
-  if($("sTick"))$("sTick").onchange=e=>{try{localStorage.setItem("la_tick",e.target.checked?"on":"off")}catch{}if(e.target.checked)tick()};if($("sWhy"))$("sWhy").onclick=()=>window.open("https://wearelifeadmin.com/mission.html","_blank","noopener");$("sPriv").onclick=()=>page("Privacy policy",PRIVACY,openSet);
+  if($("sWhy"))$("sWhy").onclick=()=>window.open("https://wearelifeadmin.com/mission.html","_blank","noopener");$("sPriv").onclick=()=>page("Privacy policy",PRIVACY,openSet);
   $("sWipe").onclick=wipe;
  }
 
