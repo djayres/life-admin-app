@@ -31,6 +31,15 @@ header{padding-top:max(14px,env(safe-area-inset-top))}
 @keyframes sp-pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}@keyframes sp-fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes sp-load{to{width:100%}}
 #a2hs .inst{display:inline-block;margin-top:8px;background:#4cc13a;color:#04210f;border:0;border-radius:20px;padding:8px 18px;font:700 15px system-ui,sans-serif;position:static;min-height:40px}
 .signout{display:block;margin:24px auto 8px;background:none;border:0;color:var(--muted);text-decoration:underline;font:14px inherit;min-height:44px}
+
+/* clean splash (3 Dec): white, the new picture, thin black type */
+#splash{background:#fff!important;color:#111!important}
+#splash .spt{background:#639da5!important}
+#splash .spf{left:0!important;top:0!important;bottom:0!important;width:100%!important;height:100%!important;max-height:none!important;object-fit:cover!important;object-position:50% 30%!important}
+#splash .spb{background:#fff!important;box-shadow:none!important;margin-top:-24px!important;border-radius:24px 24px 0 0!important}
+#splash h1{font:400 clamp(30px,9vw,42px)/1.05 Inter,system-ui,sans-serif!important;letter-spacing:-.04em!important;color:#111!important}
+#splash p{color:#6f6f6f!important;font-weight:400!important;font-family:Inter,system-ui,sans-serif!important}
+#splash .bar{background:#eee!important;height:4px!important;min-height:0!important;padding:0!important;border:0!important;border-radius:2px!important}#splash .bar i{background:#111!important;box-shadow:none!important;height:4px!important}
 '''
 h=h.replace('</style>',css+'</style>',1)
 tail='''<script>
@@ -43,7 +52,7 @@ tail='''<script>
  var greet=function(n){var h=new Date().getHours();var g=h<5?"Up late":h<12?"Good morning":h<17?"Good afternoon":"Good evening";return n?g+",\\n"+n:g};
  function splash(){var old=document.getElementById("splash");if(old)old.remove();
   var sp=document.createElement("div");sp.id="splash";document.body.appendChild(sp);
-  var SCENE='<div class="spt"><svg class="spc" style="left:-26px;top:7%;width:138px" viewBox="0 0 120 60"><path d="M24 54h72a20 20 0 0 0 2-40 26 26 0 0 0-48-6 20 20 0 0 0-26 46z"/></svg><svg class="spc" style="left:40%;top:3%;width:78px" viewBox="0 0 120 60"><path d="M24 54h72a20 20 0 0 0 2-40 26 26 0 0 0-48-6 20 20 0 0 0-26 46z"/></svg><svg class="spc" style="right:-34px;top:17%;width:122px" viewBox="0 0 120 60"><path d="M24 54h72a20 20 0 0 0 2-40 26 26 0 0 0-48-6 20 20 0 0 0-26 46z"/></svg><img class="spf" src="family2.webp" alt=""></div>';
+  var SCENE='<div class="spt"><img class="spf" src="hero.webp" alt=""></div>';
   var show=function(n){sp.innerHTML=SCENE+'<div class="spb"><h1>'+greet(n).replace(/[<>&]/g,"")+'</h1><p>TLA demo · loading the Morgan family…</p><div class="bar"><i></i></div></div>';
   (function(){var f=sp.querySelector('.bar i'),w=0;if(!f)return;clearInterval(window.__laBar);window.__laBar=setInterval(function(){if(!document.body.contains(f)){clearInterval(window.__laBar);return}w+=1.2;if(w>100)w=100;f.style.width=w+'%';if(w>=100)clearInterval(window.__laBar)},40)})();
    var gone=false,done=function(){if(gone)return;gone=true;sp.classList.add("out");setTimeout(function(){sp.remove()},500)};
@@ -73,7 +82,7 @@ tail='''<script>
 h=h.replace('</body>',tail,1)
 os.makedirs(OUT,exist_ok=True)
 open(OUT+'/index.html','w').write(h)
-for f in ['shell.js','pdf.min.js','pdf.worker.min.js','family.jpg','sun.svg','family2.webp','pom.webp','logo-tile.webp','icon-192.png','icon-512.png','apple-touch-icon.png','ad.mp4','ad-poster.jpg','la-badge.png','splash-192.png','splash-512.png','privacy.html','mission.html','s.html']: shutil.copy(SRC+'/'+f,OUT+'/'+f)
+for f in ['shell.js','pdf.min.js','pdf.worker.min.js','family.jpg','sun.svg','family2.webp','pom.webp','logo-tile.webp','hero.webp','icon-192.png','icon-512.png','apple-touch-icon.png','ad.mp4','ad-poster.jpg','la-badge.png','splash-192.png','splash-512.png','privacy.html','mission.html','s.html']: shutil.copy(SRC+'/'+f,OUT+'/'+f)
 if not os.path.exists(OUT+'/config.js'): open(OUT+'/config.js','w').write('window.LA_CLIENT_ID="";\n')
 open(OUT+'/manifest.json','w').write('{"name":"TLA: Training Life Admin","short_name":"TLA","id":"/","start_url":"/","scope":"/","display":"standalone","background_color":"#ffffff","theme_color":"#ffffff","icons":[{"src":"splash-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"splash-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"maskable"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}')
 open(OUT+'/sw.js','w').write("self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('activate',e=>self.clients.claim());self.addEventListener('fetch',e=>{if(e.request.mode==='navigate')e.respondWith(fetch(e.request,{cache:'no-cache'}).catch(()=>fetch(e.request)))});\n")
