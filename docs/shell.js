@@ -56,7 +56,7 @@
       var s = document.createElement("div");
       s.id = "gsignin";
       s.innerHTML = '<div class="gs-in"><img src="icon-192.png" alt="" width="96" height="96"><h1>Life Admin</h1>'
-        + '<p><b>Stop carrying it all in your head.</b><br>Life Admin keeps track of the family\u2019s bills, renewals and birthdays, and lets you share the load with one tap.</p>'
+        + '<p><b>Less admin. More life.</b><br>The bills, birthdays and renewals that live in your head, sorted and shared. There\u2019s a lot of talk about the mental load. Well, we\u2019ve got you.</p>'
         + (CLIENT_ID ? '<button id="gsbtn">Sign in with Google</button>' : '<p><b>Not set up yet:</b> the Google sign-in key hasn’t been added.</p>')
         + '<small>Only you can see your data. It stays in your Google account.</small>'
         + '<p class="gs-priv"><a href="mission.html" target="_blank" rel="noopener">Why we built this</a> &nbsp;·&nbsp; <a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></p></div>';
