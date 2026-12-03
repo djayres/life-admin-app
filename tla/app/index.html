@@ -394,7 +394,7 @@ header .brand .logo{box-shadow:0 1px 3px rgba(0,0,0,.12)!important;border-radius
 body.lite #light{display:block}
 body.lite #nav,body.lite #pages{display:none!important}
 .lhi{padding:14px 0 6px}.lgr{margin:0 0 6px;font-size:16px;color:#6f6f6f}
-.lhi h1{margin:0;font:500 22px Inter,system-ui,sans-serif!important;letter-spacing:-.03em}.lbanner{margin-top:14px;border-radius:24px;background:#f5f5f5;overflow:hidden}.lbimg{display:block;width:100%;aspect-ratio:868/385;object-fit:cover}.lbtxt{padding:18px 20px 20px}.lbig{margin:0;font:400 34px/1.05 Inter,system-ui,sans-serif;letter-spacing:-.04em;color:#111}
+.lhi h1{margin:0;font:500 22px Inter,system-ui,sans-serif!important;letter-spacing:-.03em}.lhi h1 span{font-weight:300;color:#555}.lbanner{margin-top:14px;border-radius:24px;background:#f5f5f5;overflow:hidden}.lbimg{display:block;width:100%;aspect-ratio:868/385;object-fit:cover}.lbtxt{padding:18px 20px 20px}.lbig{margin:0;font:400 34px/1.05 Inter,system-ui,sans-serif;letter-spacing:-.04em;color:#111}
 .lline{margin:8px 0 0;font-size:17px;color:#555}
 .lsec{margin-top:28px}.lhead{display:flex;align-items:baseline;justify-content:space-between}.lhead span{color:#6f6f6f;font-size:14px}
 .lsec h3{margin:0 0 12px;font:500 22px Inter,system-ui,sans-serif!important;letter-spacing:-.03em}
@@ -826,7 +826,7 @@ function renderLight(){const el=$("light");if(!el||!D.ren)return;const t0=today(
  else card=`<div class="lcard calm"><p class="lk">Coming up</p><h2>Nothing.</h2><p class="lsub">Nothing due in the next 30 days. Enjoy it.</p></div>`;
  const nd=dts.filter(x=>x.o.d<end),fd=dts[0];
  const part=h<12?"morning":h<18?"afternoon":"evening",gl=[`How's your ${part} going?`,`Hope your ${part}'s a good one.`,`How's your day going?`][new Date().getDate()%3];
- el.innerHTML=`<div class="lhi"><h1>Life, sorted.</h1><div class="lbanner"><img class="lbimg" src="banner${LBAN}.webp" alt=""><div class="lbtxt"><p class="lbig">${gr}${nm?", "+esc(nm):""}.</p><p class="lline">${gl}</p></div></div></div>
+ el.innerHTML=`<div class="lhi"><h1>Less admin. <span>More life.</span></h1><div class="lbanner"><img class="lbimg" src="banner${LBAN}.webp" alt=""><div class="lbtxt"><p class="lbig">${gr}${nm?", "+esc(nm):""}.</p><p class="lline">${gl}</p></div></div></div>
  <div class="lsec"><div class="lhead"><h3>Your next 30 days.</h3><span>${sd.toLocaleDateString("en-GB",{month:"long"})}</span></div>
  <div class="lstrip" id="lstrip">${strip}</div><div class="lday-list">${dayTxt}</div></div>
  ${card}
