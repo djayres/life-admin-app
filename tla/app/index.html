@@ -374,6 +374,48 @@ a.b.cmp,a.b.cmp:visited{background:#111!important;border-color:#111!important;co
 .fpn{font:400 24px Inter,system-ui,sans-serif!important;color:#111!important;letter-spacing:-.02em}
 .mic{background:#111!important;box-shadow:none!important}.mic.on{background:#d6336c!important}
 .bar .t{background:#eee!important;height:6px!important}.bar .t i{background:#111!important}.bar .n{font-weight:500!important}
+/* Light admin */
+.modesw{display:flex;gap:4px;background:#f3f3f3;border-radius:999px;padding:4px;margin:10px 0 8px;width:max-content}
+.modesw button{border:0;background:none;border-radius:999px;padding:8px 16px;font:500 14px Inter,system-ui,sans-serif;color:#555;cursor:pointer}
+.modesw button[aria-pressed=true]{background:#111;color:#fff}
+#light{display:none;padding:4px max(5vw,16px) 40px}
+body.lite #light{display:block}
+body.lite #nav,body.lite #pages{display:none!important}
+.lhi{padding:14px 0 6px}.lgr{margin:0 0 6px;font-size:16px;color:#6f6f6f}
+.lhi h1{margin:0;font:400 58px/.95 Inter,system-ui,sans-serif!important;letter-spacing:-.05em}
+.lline{margin:14px 0 0;font-size:17px;color:#111}
+.lsec{margin-top:28px}.lhead{display:flex;align-items:baseline;justify-content:space-between}.lhead span{color:#6f6f6f;font-size:14px}
+.lsec h3{margin:0 0 12px;font:500 22px Inter,system-ui,sans-serif!important;letter-spacing:-.03em}
+.lstrip{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 6px;margin:0 -2px;scroll-snap-type:x proximity}
+.lstrip::-webkit-scrollbar{display:none}
+.lday{flex:0 0 50px;height:76px;border:1px solid #ececec;background:#fff;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;scroll-snap-align:start;color:#111;font-family:Inter,system-ui,sans-serif}
+.lday i{font-style:normal;font-size:12px;color:#8a8a8a}.lday b{font-size:20px;font-weight:500}
+.lday.m1{border-left:2px solid #111}
+.lday.on{background:#111;border-color:#111;color:#fff}.lday.on i{color:#bbb}
+.ldots{display:flex;gap:3px;height:6px}.ldots em{width:6px;height:6px;border-radius:50%;background:#111}.ldots em.d{background:#e94d8b}.lday.on .ldots em.b{background:#fff}
+.lday-list{margin-top:10px;display:grid;gap:6px}
+.lev{display:flex;align-items:center;gap:10px;border:0;background:#f7f7f7;border-radius:12px;padding:10px 12px;text-align:left;font:400 15px Inter,system-ui,sans-serif;color:#111;cursor:pointer}
+.lev em{width:8px;height:8px;border-radius:50%;background:#111;flex:none}.lev em.d{background:#e94d8b}.lev small{color:#6f6f6f;margin-left:auto}
+.lnone{margin:2px 2px;color:#6f6f6f;font-size:15px}.lnone b{color:#111;font-weight:500}
+.lcard{margin-top:26px;background:#111;color:#fff;border-radius:24px;padding:22px 20px}
+.lcard.late{background:#b3261e}.lcard.calm{background:#f5f5f5;color:#111}
+.lcard .lk{margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.lcard h2{margin:6px 0 4px;font:500 32px/1.05 Inter,system-ui,sans-serif!important;letter-spacing:-.04em;color:inherit!important}
+.lcard .lsub{margin:0;opacity:.85;font-size:15px}.lprice{margin:12px 0 0;font-size:16px}
+.lbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.lb{border:1px solid rgba(255,255,255,.45);background:none;color:#fff;border-radius:999px;padding:10px 16px;font:500 14px Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.lb.dark{background:#fff;color:#111;border-color:#fff}.lb.ghost{border-color:transparent;text-decoration:underline;padding-left:6px;padding-right:6px}
+.ltiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.ltile{border:1px solid #ececec;background:#fff;border-radius:20px;padding:18px 16px;text-align:left;cursor:pointer;color:#111;font-family:Inter,system-ui,sans-serif}
+.ltile b{display:block;font-size:34px;font-weight:400;letter-spacing:-.04em;line-height:1}.ltile span{display:block;margin-top:8px;font-size:13.5px;color:#555;line-height:1.35}
+.lfound{display:flex;align-items:center;gap:14px;width:100%;margin-top:12px;border:1.5px dashed #cfcfcf;background:#fafafa;border-radius:20px;padding:14px 16px;text-align:left;cursor:pointer;color:#111;font-family:Inter,system-ui,sans-serif}
+.lfound b{width:38px;height:38px;border-radius:12px;background:#111;color:#fff;display:grid;place-items:center;font-weight:500;flex:none}
+.lfound span{flex:1;font-weight:500}.lfound small{display:block;font-weight:400;color:#6f6f6f;font-size:13px}.lfound i{font-style:normal;font-size:20px}
+.lrow{display:flex;align-items:center;gap:14px;width:100%;border:0;border-bottom:1px solid #eee;background:none;padding:12px 2px;text-align:left;cursor:pointer;color:#111;font-family:Inter,system-ui,sans-serif}
+.lrow .ld{width:42px;text-align:center;flex:none}.lrow .ld b{display:block;font-size:20px;font-weight:500;line-height:1}.lrow .ld i{font-style:normal;font-size:11px;color:#8a8a8a;text-transform:uppercase}
+.lrow .lw{flex:1;min-width:0}.lrow .lw b{display:block;font-weight:500}.lrow .lw small{color:#6f6f6f;font-size:13px}
+.lrow .lt{font-size:12px;background:#f3f3f3;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.lfoot{margin:28px 0 0;text-align:center;color:#6f6f6f;font-size:14px}.lfoot button{border:0;background:none;font:500 14px Inter,system-ui,sans-serif;color:#111;text-decoration:underline;cursor:pointer}
 .tlab{display:inline-block;vertical-align:middle;margin-left:6px;padding:3px 8px 2px;border-radius:999px;background:#0f3d24;color:#fff;font:800 11px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.06em}
 .tlanote{font-size:13px!important;color:var(--muted);margin:6px 0 0}
 </style>
@@ -397,6 +439,7 @@ document.addEventListener("scroll",function(){clearTimeout(window.__hsT);window.
   <div class="brand"><img class="logo" src="logo-tile.webp?v=3" alt=""><h1>Life admin <span class="tlab">TLA</span></h1></div>
   <div class="hbtns"><button class="sharebtn" id="shareBtn" type="button" aria-label="Tell a friend about Life Admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span class="lbl">Share</span></button><button class="sharebtn heart" id="loveBtn" type="button" aria-label="Love Life Admin? Leave a review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.2 5.2 3 1.6-1.8 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z" fill="#ec4899"/></svg></button></div>
   <p class="sub" id="stamp">Opening…</p>
+  <div class="modesw" id="modesw" role="group" aria-label="View" hidden><button type="button" data-mode="light" aria-pressed="true">Light admin</button><button type="button" data-mode="deep" aria-pressed="false">Deep admin</button></div>
   <nav role="tablist" id="nav" hidden>
     <button role="tab" aria-selected="true" data-i="0">Next up</button>
     <button role="tab" aria-selected="false" data-i="1">Costs</button>
@@ -422,6 +465,7 @@ document.addEventListener("scroll",function(){clearTimeout(window.__hsT);window.
   </div>
 </section>
 
+<section id="light" hidden></section>
 <div class="pages" id="pages" hidden>
   <section class="page"><div class="inner">
     <div class="hello"><p class="tl"><em>Less admin.</em><span>More life.</span></p><svg class="sw" viewBox="0 0 120 14" aria-hidden="true"><path d="M4 10C40 4 80 2 116 4" fill="none" stroke="#ec4899" stroke-width="5" stroke-linecap="round"/></svg><div class="sky" aria-hidden="true"><svg class="lf lfl" viewBox="0 0 120 160" aria-hidden="true"><path d="M60 158C58 120 50 80 24 40" stroke="#0f3d24" stroke-width="4" fill="none"/><path d="M40 70C8 64-6 36 4 10c26 6 42 30 36 60z" fill="#2e9e6b"/><path d="M54 112C28 116 4 100 0 76c22-4 46 8 54 36z" fill="#7fd1ae"/><path d="M48 92c18-22 44-30 66-22-10 22-38 32-66 22z" fill="#1f7a4f"/></svg><svg class="lf lfr" viewBox="0 0 120 160" aria-hidden="true"><path d="M60 158C62 118 72 80 98 44" stroke="#0f3d24" stroke-width="4" fill="none"/><path d="M80 76c30-8 42-36 30-60-24 8-38 32-30 60z" fill="#7fd1ae"/><path d="M66 112c26 2 48-16 50-40-22-2-44 12-50 40z" fill="#2e9e6b"/><path d="M70 96C50 76 24 72 4 82c12 20 40 26 66 14z" fill="#1f7a4f"/></svg><div class="sunm"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="sunG" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#ffd25a"/><stop offset="1" stop-color="#f2b33d"/></radialGradient></defs><g stroke="#f2b33d" stroke-width="7" stroke-linecap="round" opacity=".9"><path d="M100 6v18M100 176v18M6 100h18M176 100h18M33 33l13 13M154 154l13 13M33 167l13-13M154 46l13-13"/></g><circle cx="100" cy="100" r="64" fill="url(#sunG)"/><path d="M80 96q6-8 12 0M108 96q6-8 12 0" fill="none" stroke="#0f3d24" stroke-width="5" stroke-linecap="round"/><path d="M82 116q18 18 36 0" fill="none" stroke="#0f3d24" stroke-width="5" stroke-linecap="round"/></svg></div><div class="cl cl1"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M24 54h72a20 20 0 0 0 2-40 26 26 0 0 0-48-6 20 20 0 0 0-26 46z" fill="#fff"/></svg></div><div class="cl cl2"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M24 54h72a20 20 0 0 0 2-40 26 26 0 0 0-48-6 20 20 0 0 0-26 46z" fill="#fff"/></svg></div><svg class="tw" viewBox="0 0 20 20" style="left:24%;top:14px"><path d="M10 0l2.5 7.5L20 10l-7.5 2.5L10 20l-2.5-7.5L0 10l7.5-2.5z" fill="#fff"/></svg><svg class="tw" viewBox="0 0 20 20" style="right:26%;top:132px;animation-delay:-2s"><path d="M10 0l2.5 7.5L20 10l-7.5 2.5L10 20l-2.5-7.5L0 10l7.5-2.5z" fill="#fff"/></svg></div></div>
@@ -680,6 +724,45 @@ function priceCheck(r,row,c){const links=compareLinks(r[0]);const last=money(r[6
 function docList(r,row){const items=String(r[12]||"").split("\n").map(s=>s.trim()).filter(Boolean).map(s=>{const i=s.lastIndexOf("|");return i>0?[s.slice(0,i),s.slice(i+1)]:["Document",s]}).filter(d=>/^https:\/\//.test(d[1]));
  return{n:items.length,html:`<div class="docs"><h4>Documents</h4>${items.map(d=>`<a href="${esc(d[1])}" target="_blank" rel="noopener">📄 ${esc(d[0])}</a>`).join("")||`<span class="nt">None yet. Add the policy, certificate or letter.</span>`}
  <label class="b up">＋ Add photo or PDF<input type="file" accept="image/*,application/pdf" data-doc="${row}"></label><span class="nt" id="ds${row}"></span></div>`}}
+let MODE="light",LSEL=0;
+function setMode(m,quiet){MODE=m;document.body.classList.toggle("lite",m==="light");document.querySelectorAll("#modesw [data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===m));if(m==="light"){LSEL=0;renderLight()}if(!quiet)window.scrollTo({top:0})}
+function lDays(d){return Math.round((d-today())/864e5)}
+function renderLight(){const el=$("light");if(!el||!D.ren)return;const t0=today(),end=new Date(t0.getTime()+30*864e5);
+ const h=new Date().getHours(),gr=h<12?"Morning":h<18?"Afternoon":"Evening",nm=firstName();
+ const rows=D.ren.slice(1).map((r,i)=>({r,row:i+2,c:classify(r)})).filter(x=>x.r[0]&&x.c.d&&!/^(ended|finished)/i.test(x.r[8]||"")).sort((a,b)=>a.c.d-b.c.d);
+ const late=rows.filter(x=>x.c.d<t0&&x.c.cls==="late"),up=rows.filter(x=>x.c.d>=t0);
+ const dts=famItems().filter(x=>x.o&&x.o.d>=t0).sort((a,b)=>a.o.d-b.o.d);
+ const need=late.length+up.filter(x=>x.c.d<end).length;
+ const lead=late[0]||up[0],rest=up.filter(x=>x!==lead).slice(0,3);
+ const found=(D.rev||[]).slice(1).filter(r=>r[1]&&!r[6]).length;
+ const bills=(D.bills||[]).slice(1).filter(r=>r[0]&&r[1]&&money(r[4])>0),yearly=D.ren.slice(1).filter(r=>r[0]&&money(r[6])>0&&!/monthly/i.test(r[7]||"")&&!/^(ended|finished)/i.test(r[8]||""));
+ const pm=bills.reduce((a,r)=>a+money(r[4]),0)+yearly.reduce((a,r)=>a+money(r[6])/12,0);
+ const DOW=["S","M","T","W","T","F","S"],ev={};
+ const add=(d,o)=>{const k=lDays(d);if(k<0||k>29)return;(ev[k]=ev[k]||[]).push(o)};
+ rows.forEach(x=>add(x.c.d,{k:"b",t:x.r[0].split(":")[0],s:money(x.r[6])?gbp(money(x.r[6])):"",go:"ren:"+x.row}));
+ dts.forEach(x=>add(x.o.d,{k:"d",t:x.r[0]+(x.r[1]?" · "+x.r[1]:""),s:"",go:"tab:4"}));
+ let strip="";for(let i=0;i<30;i++){const d=new Date(t0.getTime()+i*864e5),e=ev[i]||[];
+  strip+=`<button class="lday${i===LSEL?" on":""}${d.getDate()===1&&i?" m1":""}" data-lday="${i}" aria-label="${d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})}${e.length?", "+e.length+" thing"+(e.length>1?"s":""):""}"><i>${DOW[d.getDay()]}</i><b>${d.getDate()}</b><span class="ldots">${e.slice(0,3).map(o=>`<em class="${o.k}"></em>`).join("")}</span></button>`}
+ const sd=new Date(t0.getTime()+LSEL*864e5),se=ev[LSEL]||[];
+ let dayTxt;if(se.length)dayTxt=se.map(o=>`<button class="lev" data-ldeep="${o.go}"><em class="${o.k}"></em>${esc(o.t)}${o.s?` <small>${esc(o.s)}</small>`:""}</button>`).join("");
+ else{let nx=null;for(let i=LSEL+1;i<30;i++)if(ev[i]){nx=[i,ev[i][0]];break}
+  dayTxt=`<p class="lnone">Nothing ${LSEL?"on "+sd.toLocaleDateString("en-GB",{weekday:"long"}):"today"}.${nx?` Next: <b>${esc(nx[1].t)}</b>, ${new Date(t0.getTime()+nx[0]*864e5).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})}.`:" A quiet month."}</p>`}
+ let card="";if(lead){const r=lead.r,c=lead.c,n=lDays(c.d),last=money(r[6]),q=money(r[11]),lk=compareLinks(r[0]).filter(l=>!/gov\.uk/.test(l[1]))[0];
+  const when=n<0?`Overdue by ${-n} day${n===-1?"":"s"}`:n===0?"Due today":`${/insurance|broadband|energy|mobile|sim|tv/i.test(r[0])?"Renews":"Due"} in ${n} day${n===1?"":"s"}`;
+  const pl=last&&q&&q-last>0.005?`<p class="lprice">${gbp(last)} → ${gbp(q)}. That's ${gbp((q-last)*(/monthly/i.test(r[7]||"")?12:1))} a year more.</p>`:last?`<p class="lprice">Last time: ${gbp(last)}</p>`:"";
+  card=`<div class="lcard${n<0?" late":""}"><p class="lk">Coming up</p><h2>${esc(r[0])}</h2><p class="lsub">${when}${r[2]?" · "+esc(r[2]):""}</p>${pl}
+  <div class="lbtns">${lk?`<a class="lb dark" href="${lk[1]}" target="_blank" rel="noopener">Compare deals ↗</a>`:""}<button class="lb" data-eact="done:ren:${lead.row}">✓ Done</button><button class="lb" data-eact="share:ren:${lead.row}">Share me</button><button class="lb ghost" data-ldeep="ren:${lead.row}">Details</button></div></div>`}
+ else card=`<div class="lcard calm"><p class="lk">Coming up</p><h2>Nothing.</h2><p class="lsub">Nothing due in the next 30 days. Enjoy it.</p></div>`;
+ const nd=dts.filter(x=>x.o.d<end),fd=dts[0];
+ el.innerHTML=`<div class="lhi"><p class="lgr">${gr}${nm?", "+esc(nm):""}.</p><h1>Life,<br>sorted.</h1><p class="lline">${need?`${need} little thing${need>1?"s":""} need${need>1?"":"s"} you this month.`:"Nothing needs you this month."}</p></div>
+ <div class="lsec"><div class="lhead"><h3>Your next 30 days.</h3><span>${sd.toLocaleDateString("en-GB",{month:"long"})}</span></div>
+ <div class="lstrip" id="lstrip">${strip}</div><div class="lday-list">${dayTxt}</div></div>
+ ${card}
+ <div class="ltiles"><button class="ltile" data-ldeep="tab:1"><b>£${Math.round(pm).toLocaleString("en-GB")}</b><span>a month on bills and renewals</span></button><button class="ltile" data-ldeep="tab:4"><b>${nd.length}</b><span>${nd.length===1?"date":"dates"} coming${fd?`. ${esc(fd.r[0])}${/birthday/i.test(fd.r[1]||"")?"'s birthday":fd.r[1]?" · "+esc(fd.r[1]):""}, ${fd.o.d.toLocaleDateString("en-GB",{day:"numeric",month:"short"})}`:""}</span></button></div>
+ ${found?`<button class="lfound" data-ldeep="tab:2"><b>${found}</b><span>Things I found. Yours?<small>From your emails and statement</small></span><i>→</i></button>`:""}
+ ${rest.length?`<div class="lsec"><h3>Little things, sorted.</h3>${rest.map(x=>`<button class="lrow" data-ldeep="ren:${x.row}"><span class="ld"><b>${x.c.d.getDate()}</b><i>${MON[x.c.d.getMonth()]}</i></span><span class="lw"><b>${esc(x.r[0])}</b><small>${esc(x.r[2]||"")}${money(x.r[6])?" · "+gbp(money(x.r[6])):""}</small></span><span class="lt">${lDays(x.c.d)} day${lDays(x.c.d)===1?"":"s"}</span></button>`).join("")}</div>`:""}
+ <p class="lfoot">Want the full picture? <button data-mode="deep">Go deep →</button></p>`;
+ const st=$("lstrip");if(st){const on=st.querySelector(".on");if(on&&LSEL>4)st.scrollLeft=on.offsetLeft-st.clientWidth/2+on.offsetWidth/2}}
 function renderNext(){
  const rows=D.ren.slice(1).map((r,i)=>({r,row:i+2,c:classify(r)})).filter(x=>x.r[0]&&!/^(ended|finished)/i.test(x.r[8]||""));
  rows.sort((a,b)=>(a.c.d||9e15)-(b.c.d||9e15));
@@ -872,7 +955,7 @@ function wtTour(){const nav=$("nav"),btns=[...nav.querySelectorAll("button")];co
   bub.querySelectorAll(".dots i").forEach((d,j)=>d.className=j===i?"on":"");bub.querySelector(".nx").textContent=i===items.length-1?"Done":"Next"};
  const end=()=>{o.remove();wtSet("tour");try{nav.scrollTo({left:0,behavior:"smooth"})}catch(e){}};
  bub.querySelector(".nx").onclick=()=>{if(++i>=items.length)end();else show()};bub.querySelector(".sk").onclick=end;show()}
-function render(){renderWT();renderNext();renderCosts();renderReview();renderExtras();renderFamily();renderDates();calSoon()}
+function render(){renderLight();renderWT();renderNext();renderCosts();renderReview();renderExtras();renderFamily();renderDates();calSoon()}
 /* ---------- Google Calendar reminders: Google emails 14 days before ---------- */
 let CALBUSY=false,CALT=0;
 window.LA_NOCAL=1;function calOn(){return false}
@@ -1054,6 +1137,11 @@ async function noteRem(row,btn){const on=noteRems(row),tag=noteTag(row);
   if(window.LA_calConnect&&!window.LA_NOCAL&&!calOn())sheetOpen('<p class="eh">Nearly there</p><p class="note">To email you 2 weeks before, Life Admin adds the dates to your Google Calendar and Google sends the email. Google will ask you once.</p><button class="b p calgo" data-calgo="1">Continue</button>');
   else{sheetClose();flash(rows.length+" date"+(rows.length>1?"s":"")+" added, with reminders.")}
  }catch(e){btn.disabled=false;flash(errText(e,GS))}}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-mode],[data-lday],[data-ldeep]");if(!t)return;
+ if(t.dataset.mode){setMode(t.dataset.mode);return}
+ if(t.dataset.lday!=null){const sc=$("lstrip")?.scrollLeft||0;LSEL=+t.dataset.lday;renderLight();const st=$("lstrip");if(st)st.scrollLeft=sc;return}
+ const [k,v]=t.dataset.ldeep.split(":");setMode("deep");
+ if(k==="tab"){go(+v,true)}else{const row=+v;go(0,true);OPEN.add(row);render();setTimeout(()=>document.querySelector(`#list [data-card="${row}"]`)?.scrollIntoView({block:"center"}),80)}});
 async function eAct(t){const [act,k,rs]=t.dataset.eact.split(":"),row=+rs;
  try{
  if(act==="share")return shareFor(k,row);
@@ -1176,7 +1264,7 @@ let st;pages.addEventListener("scroll",()=>{clearTimeout(st);st=setTimeout(()=>{
 document.addEventListener("keydown",e=>{const i=tabs.findIndex(b=>b.getAttribute("aria-selected")==="true");if(e.key==="ArrowRight"&&i<tabs.length-1)go(i+1);if(e.key==="ArrowLeft"&&i>0)go(i-1)});
 
 /* ---------- boot ---------- */
-function showApp(){const first=!!wtGet().new&&!wtGet().intro;$("setup").hidden=true;$("pages").hidden=false;$("nav").hidden=false;if(first){window.__wtHold=Date.now();try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}const home=()=>{try{$("pages").scrollLeft=0;go(0,true);window.scrollTo({top:0})}catch(e){}};home();[60,300,800,1500].forEach(t=>setTimeout(home,t))}render();const i=names.indexOf(location.hash.slice(1));if(!first&&i>0)setTimeout(()=>go(i,true),50)}
+function showApp(){const first=!!wtGet().new&&!wtGet().intro;$("setup").hidden=true;$("pages").hidden=false;$("nav").hidden=false;$("modesw").hidden=false;$("light").hidden=false;setMode(first?"deep":MODE,true);if(first){window.__wtHold=Date.now();try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}const home=()=>{try{$("pages").scrollLeft=0;go(0,true);window.scrollTo({top:0})}catch(e){}};home();[60,300,800,1500].forEach(t=>setTimeout(home,t))}render();const i=names.indexOf(location.hash.slice(1));if(!first&&i>0)setTimeout(()=>go(i,true),50)}
 async function findMine(btn){btn.disabled=true;
  try{const id=await window.LA_pickFile({query:TITLE,title:"Pick your "+TITLE});if(!id){btn.disabled=false;return}
   try{localStorage.setItem("la_sheet_id",id)}catch(e){}busy("Opening your tracker…");setTimeout(()=>location.reload(),400)}
@@ -1199,7 +1287,7 @@ async function boot(){
  let awayAt=0,pickAt=0;document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest('input[type=file],label:has(input[type=file]),[data-w="1"]'))pickAt=Date.now()},true);document.addEventListener("change",e=>{if(e.target.type==="file")pickAt=0},true);
  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){awayAt=Date.now();return}const gone=awayAt?Date.now()-awayAt:0;awayAt=0;if(pickAt&&Date.now()-pickAt<600000){pickAt=0;return}
   if(gone>=120000){try{location.replace(location.pathname+location.search)}catch{location.reload()}return}
-  if(gone>=30000){try{const sp=$("setp");if(sp){sp.remove();document.body.style.overflow=""}document.getElementById("wtour")?.remove();go(0,true);window.scrollTo({top:0})}catch{}}});
+  if(gone>=30000){try{setMode("light",true);const sp=$("setp");if(sp){sp.remove();document.body.style.overflow=""}document.getElementById("wtour")?.remove();go(0,true);window.scrollTo({top:0})}catch{}}});
  if(!d||(today()-d)/864e5>=7)flash("It's been a week since the last demo sweep. Tap “Sweep the demo emails” to check for anything new.");
 }
 window.LA_api={get sheet(){return SHEET},get mcp(){return mcp},call,put,q,TABS,HEAD,setStatus,get D(){return D}};
