@@ -1214,7 +1214,7 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
  const TEXT="I use Life Admin to run my finances. It finds every renewal, bill and subscription for me and tells me before anything auto-renews at a rip-off price. Try it:";
  const FEEDBACK="hello@wearelifeadmin.com";
  const REVIEW_URL=""; // set once the app has a Google Play / App Store listing
- const VERSION="1.10";
+ const VERSION="1.11";
  const $=id=>document.getElementById(id);
  const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}};
  const esc=t=>String(t||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
