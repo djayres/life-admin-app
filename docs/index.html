@@ -820,10 +820,10 @@ function docList(r,row){const items=String(r[12]||"").split("\n").map(s=>s.trim(
  return{n:items.length,html:`<div class="docs"><h4>Documents</h4>${items.map(d=>`<a href="${esc(d[1])}" target="_blank" rel="noopener">📄 ${esc(d[0])}</a>`).join("")||`<span class="nt">None yet. Add the policy, certificate or letter.</span>`}
  <label class="b up">＋ Add photo or PDF<input type="file" accept="image/*,application/pdf" data-doc="${row}"></label><span class="nt" id="ds${row}"></span></div>`}}
 const isHappy=r=>/birthday|anniversary|wedding|engagement|christening|baby|graduation|party|celebrat/i.test(String(r[1]||"")+" "+String(r[5]||"")+" "+String(r[0]||""));
-let MODE="light",LSEL=0,LBAN=1+Math.floor(Math.random()*4),LBPLAY=0;
+let MODE="light",LSEL=0,LBAN=1+Math.floor(Math.random()*5),LBPLAY=0;
 /* play the melt-away only once it can actually be seen: no loading screen or welcome slides on top, page visible, banner on screen */
-function lbWatch(){if(LBPLAY||LBAN!==4)return;const im=document.querySelector(".lbimg.anim");const cover=document.getElementById("splash")||document.querySelector("#onb:not([hidden])")||document.getElementById("setp");
- if(im&&!cover&&document.visibilityState==="visible"&&MODE==="light"){const r=im.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){LBPLAY=Date.now();im.src="banner-anim.webp?p="+LBPLAY;return}}
+function lbWatch(){if(LBPLAY||LBAN<4)return;const im=document.querySelector(".lbimg.anim");const cover=document.getElementById("splash")||document.querySelector("#onb:not([hidden])")||document.getElementById("setp");
+ if(im&&!cover&&document.visibilityState==="visible"&&MODE==="light"){const r=im.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){LBPLAY=Date.now();im.src=(LBAN===4?"banner-anim":"banner-cat")+".webp?p="+LBPLAY;return}}
  setTimeout(lbWatch,250)}
 const VN={rec:null,stream:null,chunks:[],blob:null,wav:null,t0:0,tm:null,url:""};
 function vnSheet(state){const sec=VN.t0?Math.round((Date.now()-VN.t0)/1000):0,mm=Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0");
@@ -878,7 +878,7 @@ function renderLight(){const el=$("light");if(!el||!D.ren)return;const t0=today(
  else card=`<div class="lcard calm"><p class="lk">Coming up</p><h2>Nothing.</h2><p class="lsub">Nothing due in the next 30 days. Enjoy it.</p></div>`;
  const nd=dts.filter(x=>x.o.d<end),fd=dts[0];
  const part=h<12?"morning":h<18?"afternoon":"evening",gl=(h>=21||h<4)?"Hello, night owl.":(h>=4&&h<7)?"Good morning, early bird.":[`How's your ${part} going?`,`Hope your ${part}'s a good one.`,`How's your day going?`][new Date().getDate()%3];
- el.innerHTML=`<div class="lhi"><h1>Less admin. <span>More life.</span></h1><div class="lbanner"><img class="lbimg${LBAN===4?" anim":""}" src="${LBAN<4?"banner"+LBAN+".webp":LBPLAY&&Date.now()-LBPLAY<4500?"banner-anim.webp?p="+LBPLAY:LBPLAY?"banner-still.webp":"banner-first.webp"}" alt=""><div class="lbtxt"><p class="lline">${gl}</p></div></div></div>
+ el.innerHTML=`<div class="lhi"><h1>Less admin. <span>More life.</span></h1><div class="lbanner"><img class="lbimg${LBAN>=4?" anim":""}" src="${LBAN<4?"banner"+LBAN+".webp":(()=>{const b=LBAN===4?"banner-":"banner-cat";return LBPLAY&&Date.now()-LBPLAY<4500?(LBAN===4?"banner-anim":"banner-cat")+".webp?p="+LBPLAY:LBPLAY?b+(LBAN===4?"still":"-still")+".webp":b+(LBAN===4?"first":"-first")+".webp"})()}" alt=""><div class="lbtxt"><p class="lline">${gl}</p></div></div></div>
  <div class="lsec"><div class="lhead"><h3>Your next 30 days.</h3><span>${sd.toLocaleDateString("en-GB",{month:"long"})}</span></div>
  <div class="lstrip" id="lstrip">${strip}</div><div class="lday-list">${dayTxt}</div></div>
  ${card}
@@ -888,7 +888,7 @@ function renderLight(){const el=$("light");if(!el||!D.ren)return;const t0=today(
  ${rest.length?`<div class="lsec"><h3>Little things, sorted.</h3>${rest.map(x=>`<button class="lrow" data-ldeep="ren:${x.row}"><span class="ld"><b>${x.c.d.getDate()}</b><i>${MON[x.c.d.getMonth()]}</i></span><span class="lw"><b>${esc(x.r[0])}</b><small>${esc(x.r[2]||"")}${money(x.r[6])?" · "+gbp(money(x.r[6])):""}</small></span><span class="lt">${lDays(x.c.d)} day${lDays(x.c.d)===1?"":"s"}</span></button>`).join("")}</div>`:""}
  <p class="lfoot">Want the full picture? <button data-mode="deep">Go deep →</button></p>`;
  const st=$("lstrip");if(st){const on=st.querySelector(".on");if(on&&LSEL>4)st.scrollLeft=on.offsetLeft-st.clientWidth/2+on.offsetWidth/2}
- if(LBAN===4&&!LBPLAY)setTimeout(lbWatch,250)}
+ if(LBAN>=4&&!LBPLAY)setTimeout(lbWatch,250)}
 function renderNext(){
  const rows=D.ren.slice(1).map((r,i)=>({r,row:i+2,c:classify(r)})).filter(x=>x.r[0]&&!/^(ended|finished)/i.test(x.r[8]||""));
  rows.sort((a,b)=>(a.c.d||9e15)-(b.c.d||9e15));
@@ -1417,7 +1417,7 @@ async function boot(){
  let awayAt=0,pickAt=0;document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest('input[type=file],label:has(input[type=file]),[data-w="1"]'))pickAt=Date.now()},true);document.addEventListener("change",e=>{if(e.target.type==="file")pickAt=0},true);
  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){awayAt=Date.now();return}const gone=awayAt?Date.now()-awayAt:0;awayAt=0;if(pickAt&&Date.now()-pickAt<600000){pickAt=0;return}
   if(gone>=120000){try{location.replace(location.pathname+location.search)}catch{location.reload()}return}
-  if(gone>=30000){try{LBAN=LBAN%4+1;LBPLAY=0;setMode("light",true);setTimeout(lbWatch,300);const sp=$("setp");if(sp){sp.remove();document.body.style.overflow=""}document.getElementById("wtour")?.remove();go(0,true);window.scrollTo({top:0})}catch{}}});
+  if(gone>=30000){try{LBAN=LBAN%5+1;LBPLAY=0;setMode("light",true);setTimeout(lbWatch,300);const sp=$("setp");if(sp){sp.remove();document.body.style.overflow=""}document.getElementById("wtour")?.remove();go(0,true);window.scrollTo({top:0})}catch{}}});
 if(calOn()&&calSweepDue())setTimeout(()=>sweepCalendar(true).catch(()=>{}),2500);
  if(!d||(today()-d)/864e5>=7)flash("It's been a week since your last email sweep. Tap “Sweep my emails now” to check for anything new.");
 }
