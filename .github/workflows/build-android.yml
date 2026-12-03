@@ -29,6 +29,9 @@ jobs:
           distribution: temurin
           java-version: 21
 
+      - name: Cache Gradle downloads
+        uses: gradle/actions/setup-gradle@v4
+
       - name: Prepare Android tools
         run: |
           SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
@@ -65,7 +68,8 @@ jobs:
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          # Maven Central sometimes answers 429 (too many requests); wait and retry
+          for i in 1 2 3; do ./gradlew assembleDebug --no-daemon && break; [ $i = 3 ] && exit 1; echo "Retrying in $((i*45))s"; sleep $((i*45)); done
           cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/Life-Admin.apk"
 
       - uses: actions/upload-artifact@v4
