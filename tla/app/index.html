@@ -303,6 +303,77 @@ a.b.cmp{background:#0f6e56!important;border-color:#0f6e56!important;color:#fff!i
 .fi.dt{position:relative;padding-right:0;align-items:center}.fi.dt .dx{position:absolute;right:8px;top:50%;transform:translateY(-50%);min-height:30px;padding:0 14px;opacity:1;background:#ffe2c8!important;color:#111!important;border:0!important;box-shadow:none!important;font-weight:600}
 .fi.dt.ed{display:block;padding-right:0}.dform{display:grid;gap:8px;padding:6px 0}.dform input{min-height:44px;border-radius:12px;border:1px solid var(--line);padding:0 12px;font:inherit;background:#fff}.dform .row{display:flex;gap:8px;flex-wrap:wrap}.dform .del{color:#b42318;margin-left:auto}.dform .drem{justify-self:start;min-height:38px;padding:0 16px;background:#fff!important;color:#111!important;border:1px solid var(--line)!important;box-shadow:none!important;font-weight:600}.dform .drem.on{background:#bfe8cc!important;color:#0f3d24!important;border-color:#9fd9b2!important}.fi.dt .dx.set{background:#bfe8cc!important;color:#0f3d24!important}
 .dti .ed1{display:inline-flex;align-items:center;justify-content:center;margin-top:8px;min-height:32px;padding:0 14px;align-self:flex-start;line-height:1}.dti .what{display:flex;flex-direction:column;align-items:flex-start}.done{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.done .redo{margin-left:auto;min-height:30px;padding:0 14px;background:#ffe2c8!important;color:#111!important;border:0!important;box-shadow:none!important;font-weight:600}
+</style>
+<style id="clean">
+/* Clean theme (Dec 2026): white, black, thin type. Remove this block to go back to apricot. */
+:root{--deep:#111;--ink:#111;--bg:#fff;--card:#fff;--muted:#6f6f6f;--line:#ececec;--sand:#f4f4f4;--hot:#111}
+html,body{background:#fff!important;color:#111!important}
+body,button,input,textarea,select{font-family:Inter,system-ui,sans-serif!important}
+.hsky,.hello .sky,.hello .sw,.sunm,.lf,.cl{display:none!important}
+header{background:#fff!important;color:#111!important}
+.brand b,.brand h1,.brand span{color:#111!important;font-weight:600!important;letter-spacing:-.02em}
+.sharebtn{background:#111!important;color:#fff!important;border:0!important;font-weight:500!important;box-shadow:none!important}
+.sharebtn svg{stroke:#fff}
+.hbtns .heart{background:#f3f3f3!important;box-shadow:none!important}
+.hbtns .heart svg,.hbtns .heart path{fill:#111!important;stroke:#111!important}
+nav button{background:#f3f3f3!important;color:#111!important;font:500 14px Inter,system-ui,sans-serif!important;box-shadow:none!important}
+nav button[aria-selected=true]{background:#111!important;color:#fff!important}
+nav button .cnt,nav button b,nav button span{background:#fff!important;color:#111!important}
+nav button[aria-selected=false] .cnt,nav button[aria-selected=false] b,nav button[aria-selected=false] span{background:#111!important;color:#fff!important}
+.hello .tl{font-family:Inter,system-ui,sans-serif!important;font-weight:400!important;letter-spacing:-.045em!important;color:#111!important;line-height:1!important}
+.hello .tl em{font-style:normal!important;font-family:inherit!important;color:#111!important;font-weight:400!important}
+.hello .tl span{color:#111!important;font-weight:300!important}
+h1,h2,h3,h4{color:#111!important;font-family:Inter,system-ui,sans-serif!important;font-weight:500!important;letter-spacing:-.02em}
+.card,.note-card,.item,.card.hero,.msg,.fi,.stop1{background:#fff!important;box-shadow:none!important;border:1px solid #ececec!important;border-radius:18px!important;color:#111}
+.msg:empty{border:0!important}
+.item.late,.item.soon,.item.ok,.item.none{background:#fff!important}
+.item .date{background:#f5f5f5!important;border-radius:12px!important;color:#111}
+.item .what b,.fi b,.note-card b{color:#111!important;font-weight:500!important}
+.what .chip{background:#f3f3f3!important;color:#444!important;font-weight:500!important}
+.tag{font-weight:500!important}
+.ok .tag{background:#eef7f1!important;color:#1d6b40!important}
+.soon .tag{background:#fff4e5!important;color:#8a5200!important}
+.late .tag{background:#fdecec!important;color:#b3261e!important}
+.due{background:#eee!important}.due i{background:#111!important}
+button.b,.b{background:#f3f3f3!important;border:0!important;color:#111!important;font-weight:500!important;box-shadow:none!important}
+button.b.p,:root:not([data-theme=light]) button.b.p,:root[data-theme=dark] button.b.p,.b.p,.ob-cta,.mbtn{background:#111!important;border-color:#111!important;color:#fff!important}
+.edbtn,.fchip{border:1px solid #dcdcdc!important;background:#fff!important;color:#111!important;font-weight:500!important}
+.fchip[aria-pressed=true],.fchip.on{background:#111!important;color:#fff!important;border-color:#111!important}
+.edbtn.ok{background:#e9f6ee!important;border-color:#9fd6b5!important;color:#1d6b40!important}
+.edbtn.wait{background:#fff6ec!important;border-color:#f0cfa5!important;color:#7a4a00!important}
+.item.shok,.note-card.shok,.card.q.shok{box-shadow:inset 0 0 0 1.5px #9fd6b5!important}
+.dropz{border:1.5px dashed #cfcfcf!important;background:#fafafa!important}
+.dropz *{color:#111}
+.dropz [class*=dz-t],.dropz em,.dropz i{font-family:Inter,system-ui,sans-serif!important;font-style:normal!important;color:#111!important}
+.dz-ic{background:#fff!important;color:#111!important}
+.sw .ic{background:#111!important;color:#fff!important}.sw.warn .ic{background:#f3f3f3!important;color:#111!important}
+#arc{stroke:#111}
+.card.hero b{font-weight:500!important}
+#esheet .esh{background:#fff!important}
+.eopt{background:#f7f7f7!important;color:#111!important}
+.srow,.slist{background:#fff!important}
+.empty{color:#6f6f6f}
+a{color:#111}
+[style*="font-family:Lora"],.script,em.lora{font-family:Inter,system-ui,sans-serif!important;font-style:normal!important}
+/* Welcome slides: white sky, no sun or clouds; petals stay */
+#onb,#onb .ob-sky,#onb .ob-bg,#onb .ob-scene{background:#fff!important}
+#onb .ob-sun,#onb .ob-cloud,#onb .ob-cl,#onb [class*=cloud]{display:none!important}
+#onb h1,#onb h2,#onb .ob-t,#onb em{font-family:Inter,system-ui,sans-serif!important;font-style:normal!important;color:#111!important}
+#onb .ob-panel,#onb .ob-card,#onb .ob-cream{background:#fff!important}
+#onb .ob-skip{background:#f3f3f3!important;color:#111!important}
+#onb .ob-go,#onb .ob-next{background:#111!important;color:#fff!important}
+.hbtns .sharebtn#shareBtn{background:#111!important;box-shadow:none!important;font-weight:500!important}
+a.b.cmp,a.b.cmp:visited{background:#111!important;border-color:#111!important;color:#fff!important;font-weight:500!important;box-shadow:none!important}
+#onb .ob-bc{display:none!important}
+#onb .ob-dots i{background:#dcdcdc!important}#onb .ob-dots i.on{background:#111!important}
+.b.sm{font-weight:500!important}
+#esheet.on{background:rgba(0,0,0,.35)!important}
+.eh{color:#111!important;font-weight:600!important}
+.eopt .ei{background:#fff!important}
+.eopt b{font-weight:500!important;color:#111}
+.fpn{font:400 24px Inter,system-ui,sans-serif!important;color:#111!important;letter-spacing:-.02em}
+.mic{background:#111!important;box-shadow:none!important}.mic.on{background:#d6336c!important}
+.bar .t{background:#eee!important;height:6px!important}.bar .t i{background:#111!important}.bar .n{font-weight:500!important}
 .tlab{display:inline-block;vertical-align:middle;margin-left:6px;padding:3px 8px 2px;border-radius:999px;background:#0f3d24;color:#fff;font:800 11px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.06em}
 .tlanote{font-size:13px!important;color:var(--muted);margin:6px 0 0}
 </style>
