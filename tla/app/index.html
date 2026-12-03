@@ -966,7 +966,7 @@ function shLink(k,row,note){const t=String(itemTitle(k,row)||""),full=String(ite
  const enc=btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
  const base=/wearelifeadmin\.com$/.test(location.hostname)?location.origin+"/":"https://wearelifeadmin.com/";return base+"s.html#"+enc}
 function shMail(k,row,who,em,note){const me=firstName()||"me";const sub="Can you take this one? "+itemTitle(k,row);
- const body=`Hi ${who},\n\n${note?note+"\n\n":""}Could you take this off my plate?\n\n${itemLine(k,row)}\n\n👉 Tap to say yes or no:\n${shLink(k,row,note)}\n\n(Or just reply “yes”.)\n\nThanks,\n${me}\n\n(Sent with Life Admin, wearelifeadmin.com)`;
+ const body=`Hi ${who},\n\n${note?note+"\n\n":""}Could you take this off my plate?\n\n${itemLine(k,row)}\n\nPlease reply to this email to say yes, and it's yours.\n\nThanks,\n${me}\n\n(Sent with Life Admin, wearelifeadmin.com)`;
  const a=document.createElement("a");a.href="mailto:"+encodeURIComponent(em)+"?subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(body);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()}
 let EUNDO=null;
 function noteTag(row){const r=D.notes[row-1]||[];return"From "+r[0]+"'s note: "+r[1]}
@@ -1143,7 +1143,7 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
  const TEXT="I use Life Admin to run my finances. It finds every renewal, bill and subscription for me and tells me before anything auto-renews at a rip-off price. Try it:";
  const FEEDBACK="hello@wearelifeadmin.com";
  const REVIEW_URL=""; // set once the app has a Google Play / App Store listing
- const VERSION="1.9";
+ const VERSION="1.10";
  const $=id=>document.getElementById(id);
  const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}};
  const esc=t=>String(t||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
