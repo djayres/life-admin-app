@@ -855,7 +855,7 @@ function renderLight(){const el=$("light");if(!el||!D.ren)return;const t0=today(
   <div class="lbtns">${lk?`<a class="lb dark" href="${lk[1]}" target="_blank" rel="noopener">Compare deals ↗</a>`:""}<button class="lb" data-eact="done:ren:${lead.row}">✓ Done</button><button class="lb" data-eact="share:ren:${lead.row}">Share me</button><button class="lb ghost" data-ldeep="ren:${lead.row}">Details</button></div></div>`}
  else card=`<div class="lcard calm"><p class="lk">Coming up</p><h2>Nothing.</h2><p class="lsub">Nothing due in the next 30 days. Enjoy it.</p></div>`;
  const nd=dts.filter(x=>x.o.d<end),fd=dts[0];
- const part=h<12?"morning":h<18?"afternoon":"evening",gl=[`How's your ${part} going?`,`Hope your ${part}'s a good one.`,`How's your day going?`][new Date().getDate()%3];
+ const part=h<12?"morning":h<18?"afternoon":"evening",gl=(h>=21||h<4)?"Hello, night owl.":(h>=4&&h<7)?"Good morning, early bird.":[`How's your ${part} going?`,`Hope your ${part}'s a good one.`,`How's your day going?`][new Date().getDate()%3];
  el.innerHTML=`<div class="lhi"><h1>Less admin. <span>More life.</span></h1><div class="lbanner"><img class="lbimg${LBAN===4?" anim":""}" src="${LBAN<4?"banner"+LBAN+".webp":LBPLAY&&Date.now()-LBPLAY<4500?"banner-anim.webp?p="+LBPLAY:LBPLAY?"banner-still.webp":"banner-first.webp"}" alt=""><div class="lbtxt"><p class="lline">${gl}</p></div></div></div>
  <div class="lsec"><div class="lhead"><h3>Your next 30 days.</h3><span>${sd.toLocaleDateString("en-GB",{month:"long"})}</span></div>
  <div class="lstrip" id="lstrip">${strip}</div><div class="lday-list">${dayTxt}</div></div>
