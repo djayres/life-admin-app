@@ -1,5 +1,16 @@
 # Life Admin: to-do list
 
+## FIRST JOB NEXT SESSION (Darren, 3 Dec): Share me auto-accept on WhatsApp
+Goal: Jo says yes and the card turns green on its own, no "said yes" tap.
+Plan:
+1. Share me message (WhatsApp and email) gets a short link: "Tap here to say yes: wearelifeadmin.com/y/k7x2" (short, so it isn't ugly).
+2. A tiny Cloudflare Worker on wearelifeadmin.com/y/* shows a clean Yes / Not this time page (logo, teal) and records the answer (Cloudflare KV): who, item id, yes/no, time. No account needed for Jo.
+3. The app checks for answers when it opens (and every minute while open) and flips the card to mint green "Jo's got it · time", or back with "Jo can't this time".
+4. Same link later lets Jo tap "Done" so it gets the tick.
+Needs from Darren: a Cloudflare API token (Workers + KV edit) for the wearelifeadmin.com account. Privacy page: add a line about the answer being stored briefly.
+Tested 3 Dec: WhatsApp send works (message arrived in Jo's chat, formatted), and the voice note arrived as an audio file.
+
+
 Updated 1 Dec 2026. Backup point: `version-9/` (v1.9, last apricot look). Every hard save bumps the Settings version number by one (v1.10 next).
 
 ## First job, Tue 1 Dec
