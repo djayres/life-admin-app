@@ -25,7 +25,7 @@ Updated 1 Dec 2026. Backup point: `version-9/` (v1.9, last apricot look). Every 
 
 ## Next up (in order)
 1. ~~**Privacy policy and "Keep your AI private" page.**~~ Live 1 Dec at djayres.github.io/life-admin-app/privacy.html (also TLA/privacy.html), linked from the sign-in screen and Settings. Darren to read it. Contact is now hello@wearelifeadmin.com. Domain wearelifeadmin.com bought 1 Dec on Cloudflare (Email Routing: hello@ forwards to Darren's Gmail). Moved 1 Dec: LA at https://wearelifeadmin.com, TLA at https://tla.wearelifeadmin.com (GitHub Pages CNAME, Cloudflare DNS only). Google sign-in origins added; Search Console domain verified (TXT record, keep it); Branding home page + privacy link + authorised domain set. Not yet submitted for verification: narrow to drive.file first.
-2. **Google sign-in verification, with narrower permissions.** Removes the "unverified app" warning. Include the Calendar permission (`calendar.events`).
+2. **Google sign-in verification, with narrower permissions.** Removes the "unverified app" warning. Include both Calendar permissions (`calendar.events` and `calendar.calendarlist.readonly`, for the weekly calendar check).
 3. **Microsoft Store (Windows).** Free individual developer account (ID and selfie check). Package the existing app with PWABuilder ("Package For Stores"). Our first live store launch.
 4. **Google Play (Android).** One-off $25 developer fee. Same PWABuilder route (Android package).
 5. **App Store (iPhone): version 2.** $99 a year. Proper iPhone app (see `PLAN-v2-iPhone.md`): Siri, phone notifications for reminders, iCloud Mail.
@@ -34,6 +34,7 @@ Updated 1 Dec 2026. Backup point: `version-9/` (v1.9, last apricot look). Every 
 Store listings for each: screenshots, short description, icon.
 
 ## Waiting on Darren
+- **Weekly calendar check (added 3 Dec):** (1) In Google Cloud > Google Auth Platform > Data access, add the scope `calendar.calendarlist.readonly` (sensitive, read-only) next to `calendar.events`, before we submit verification. (2) In the app, Settings > "Check all my calendars" once, so the check includes the Family calendar, not just the main one. Show this in the retaken demo video too.
 - **Turn on Google Calendar for email reminders:** enable the Google Calendar API in Cloud project `life-admin-516013`, and add the `calendar.events` scope under Google Auth Platform > Data access. Then test it on Mum's birthday.
 - **Cloudflare:** account made 1 Dec (owns wearelifeadmin.com). Still need an API token for the AI relay and click tracking.
 - **ICO registration:** Darren pays the fee; Claude prepares the answers.
