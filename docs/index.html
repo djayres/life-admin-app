@@ -1183,8 +1183,8 @@ document.addEventListener("change",async ev=>{const inp=ev.target;if(!inp.datase
 
 /* ---------- tabs ---------- */
 const pages=$("pages");let tabs=[...document.querySelectorAll("nav button")],names=["next","costs","review","docs","dates"];
-function mark(i){if(window.__wtPtEl)window.__wtPtEl.style.visibility=i===0?"":"hidden";if(i===2)setTimeout(()=>{if((D.stamp||[]).some(r=>r[0]==="Emails"&&r[1]))wtSet("check")},1500);tabs.forEach((b,j)=>b.setAttribute("aria-selected",j===i));try{tabs[i].scrollIntoView({block:"nearest",inline:"nearest"})}catch{}}
-function go(i,instant){pages.children[i].scrollIntoView({behavior:instant?"auto":"smooth",block:"nearest",inline:"start"});mark(i);try{history.replaceState(null,"","#"+names[i])}catch{}}
+function mark(i){if(window.__wtPtEl)window.__wtPtEl.style.visibility=i===0?"":"hidden";if(i===2)setTimeout(()=>{if((D.stamp||[]).some(r=>r[0]==="Emails"&&r[1]))wtSet("check")},1500);tabs.forEach((b,j)=>b.setAttribute("aria-selected",j===i));try{const t=tabs[i],nv=t.parentNode,a=t.getBoundingClientRect(),n=nv.getBoundingClientRect();nv.scrollTo({left:Math.max(0,nv.scrollLeft+a.left-n.left-(n.width-a.width)/2),behavior:"smooth"})}catch{}}
+function go(i,instant){pages.scrollTo({left:pages.children[i].offsetLeft-pages.children[0].offsetLeft,behavior:instant?"auto":"smooth"});mark(i);try{history.replaceState(null,"","#"+names[i])}catch{}}
 let st;pages.addEventListener("scroll",()=>{clearTimeout(st);st=setTimeout(()=>{const i=Math.round(pages.scrollLeft/pages.clientWidth);mark(i);try{history.replaceState(null,"","#"+names[i])}catch{}},80)});
 document.addEventListener("keydown",e=>{const i=tabs.findIndex(b=>b.getAttribute("aria-selected")==="true");if(e.key==="ArrowRight"&&i<tabs.length-1)go(i+1);if(e.key==="ArrowLeft"&&i>0)go(i-1)});
 
