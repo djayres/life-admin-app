@@ -409,6 +409,7 @@ a.b.cmp,a.b.cmp:visited{background:#111!important;border-color:#111!important;co
 .mic{background:#111!important;box-shadow:none!important}.mic.on{background:#d6336c!important}
 .bar .t{background:#eee!important;height:6px!important}.bar .t i{background:#111!important}.bar .n{font-weight:500!important}
 /* Light admin */
+#esheet .el{color:#111!important;font-weight:600!important}#esheet .wpick.on{background:#0fb5ae!important;color:#fff!important}
 /* Share me: always bright teal */
 .lb[data-eact^="share:"],button[data-shsend],:root #esheet button.b.p[data-shsend],:root:not([data-theme=light]) #esheet button.b.p[data-shsend]{background:#0fb5ae!important;border-color:#0fb5ae!important;color:#fff!important;font-weight:600!important}
 .eopt[data-eact^="share:"]{background:#0fb5ae!important;color:#fff!important}.eopt[data-eact^="share:"] b,.eopt[data-eact^="share:"] small{color:#fff!important}.eopt[data-eact^="share:"] .ei{background:rgba(255,255,255,.2)!important;color:#fff!important}
@@ -1290,7 +1291,7 @@ document.addEventListener("click",ev=>{{const c=ev.target.closest&&ev.target.clo
  if(t.dataset.eact)return eAct(t);
  if(t.dataset.eclose)return sheetClose();
  if(t.dataset.eundo)return eUndo(t);
- if(t.dataset.wpick){const n=t.dataset.wpick;$("shName").value=n;const m=window.__shm||{};if(m[n])$("shMail").value=m[n];document.querySelectorAll("[data-wpick]").forEach(b=>b.classList.toggle("on",b===t));$("shMail").focus();return}
+ if(t.dataset.wpick){const n=t.dataset.wpick;document.querySelectorAll(".wpick").forEach(b=>b.classList.toggle("on",b===t));$("shName").value=n;const m=window.__shm||{};if(m[n])$("shMail").value=m[n];document.querySelectorAll("[data-wpick]").forEach(b=>b.classList.toggle("on",b===t));$("shMail").focus();return}
  if(t.dataset.shsend)return shSend(t);
  if(t.dataset.sort)return sorted(+t.dataset.sort,t);
  if(t.id==="findMine")return findMine(t);
