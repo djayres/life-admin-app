@@ -2,7 +2,7 @@
 
 30-second 9:16 Instagram Reel, no sound (add a trending track in Instagram).
 Hook on the overwhelmed-woman picture, then the real app filmed on a fake "Morgan family":
-Light admin, Deep admin, Share me (Mum's birthday to Jo on WhatsApp, turns green), Costs, end card "We've got you."
+Light admin (kids first: nativity, party invite, concert), Deep admin Dates, Share me (the nativity to Jo on WhatsApp, turns green), then bills briefly, end card "We've got you."
 
 How it was made:
 1. Copy `docs/` to a local folder, swap `shell.js` for `demo-shell.js` (fake tracker, no Google), and in that copy's index.html

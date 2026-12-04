@@ -41,30 +41,22 @@ async def main():
       await loc.click(); await pg.wait_for_timeout(wait)
     async def wscroll(to,ms): await pg.evaluate(f"__scroll(window,{to},{ms})")
     mark('light'); await pg.evaluate("__lbReplay()"); await pg.wait_for_timeout(3600)
-    await tap('.lday >> nth=3',900)
-    mark('deck')            # Mon: Mum's birthday
-    # swipe the coming-up deck
-    await pg.evaluate("document.querySelector('.ldeck').scrollIntoView({block:'center'})") if False else None
-    await wscroll(430,900); await pg.wait_for_timeout(250)
-    await pg.evaluate("(async()=>{const d=document.querySelector('.ldeck');const w=d.clientWidth+12;await __scroll(d,w,700,'x');await new Promise(r=>setTimeout(r,500));await __scroll(d,2*w,700,'x')})()")
-    await pg.wait_for_timeout(1700)
-    mark('scroll')
-    await wscroll(1050,1200); await pg.wait_for_timeout(700)
-    await wscroll(0,800); await pg.wait_for_timeout(300)
-    mark('deep'); await tap('#modesw [data-mode=deep]',800)
-    await wscroll(2600,2600); await pg.wait_for_timeout(300)
-    await wscroll(0,600)
-    mark('dates'); await tap('#nav [data-i="4"]',900)
+    mark('days')
+    await tap('.lday >> nth=2',1400)            # nativity
+    await tap('.lday >> nth=3',1400)            # party invite
+    await tap('.lday >> nth=8',1300)            # concert
+    mark('deep')
+    await tap('.lev >> nth=0',1300)             # into Deep admin, Dates
+    await wscroll(500,1300); await pg.wait_for_timeout(500); await wscroll(0,700); await pg.wait_for_timeout(300)
     await tap('.fi.dt [data-emenu="fam:2"] >> visible=true',800)
-    await pg.screenshot(path='m1.jpg',quality=60)
     mark('share')
     await tap('.eopt[data-eact^="share:"]',700)
     await pg.locator('#shName').click(); await pg.keyboard.type('Jo',delay=180); await pg.wait_for_timeout(400)
-    await pg.locator('#shNote').click(); await pg.keyboard.type('Can you sort Mum\'s flowers?',delay=45); await pg.wait_for_timeout(400)
+    await pg.locator('#shNote').click(); await pg.keyboard.type('Can you do Ellie\'s nativity? 2pm',delay=45); await pg.wait_for_timeout(400)
     await tap('.shwa',1600)
     mark('accept')
     await pg.evaluate("(async()=>{await __shSet('fam',2,{st:'acc',who:'Jo',em:'',at:new Date().toISOString(),acc:new Date().toISOString()});__render()})()")
-    await pg.wait_for_timeout(2200)
+    await pg.wait_for_timeout(2400)
     mark('costs'); await tap('#nav [data-i="1"]',900)
     await wscroll(700,1400); await pg.wait_for_timeout(600)
     mark('end')

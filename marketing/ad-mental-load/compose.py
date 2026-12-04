@@ -24,12 +24,12 @@ def src(t):
         _cache[best]=Image.open(R+f'frames/{best:05d}.jpg').convert('RGB')
     return _cache[best]
 # ---------- app timeline: (src_start, src_end, speed, caption line1, line2)
-SEG=[(0.0,MK['scroll'],1.0,"Light admin.","Just what’s next."),
-     (MK['scroll'],MK['deep']-0.05,1.8,"Light admin.","Just what’s next."),
-     (MK['deep'],MK['dates'],1.9,"Deep admin.","Everything, when you want it."),
-     (MK['dates'],MK['accept'],1.25,"Share the load.","Hand Mum’s birthday to Jo."),
+SEG=[(0.0,MK['days'],1.0,"Light admin.","Just what’s next."),
+     (MK['days'],MK['deep'],1.0,"Nativity. Parties. Concerts.","All the little things."),
+     (MK['deep'],MK['share'],1.3,"Deep admin.","Every date, in one place."),
+     (MK['share'],MK['accept'],1.25,"Share the load.","Hand the nativity to Jo."),
      (MK['accept'],MK['costs'],1.0,"Jo’s got it.","One less thing on your mind."),
-     (MK['costs'],MK['end']-0.2,1.2,"Bills, birthdays, renewals.","All in one place.")]
+     (MK['costs'],MK['end']-0.2,1.4,"Bills and renewals too.","Quietly sorted.")]
 APP=[];t=0
 for a,b,s,l1,l2 in SEG:
     d=(b-a)/s; APP.append((t,t+d,a,s,l1,l2)); t+=d
@@ -112,8 +112,8 @@ def end_frame(t,last):
     k=a(0.2); ic=icon.copy(); ic.putalpha(im_.point(lambda v:int(v*k)))
     lay.paste(ic,((W-240)//2,470+int(30*(1-k))),ic)
     k=a(0.45); text_c(dl,800+int(30*(1-k)),"We’ve got you.",F('InterDisplay-Regular.otf',104),INK+(int(255*k),))
-    k=a(0.75); text_c(dl,960+int(30*(1-k)),"Birthdays, bills and renewals.",F('InterDisplay-Light.otf',54),GREY+(int(255*k),))
-    text_c(dl,1030+int(30*(1-k)),"All in one place.",F('InterDisplay-Light.otf',54),GREY+(int(255*k),))
+    k=a(0.75); text_c(dl,960+int(30*(1-k)),"School plays, birthdays, bills.",F('InterDisplay-Light.otf',54),GREY+(int(255*k),))
+    text_c(dl,1030+int(30*(1-k)),"Share the mental load.",F('InterDisplay-Light.otf',54),GREY+(int(255*k),))
     k=a(1.15)
     bw,bh=520,110; bx=(W-bw)//2; by=1200+int(30*(1-k))
     dl.rounded_rectangle((bx,by,bx+bw,by+bh),55,fill=(17,17,17,int(255*k)))
