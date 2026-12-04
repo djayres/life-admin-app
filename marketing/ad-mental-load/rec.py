@@ -40,13 +40,15 @@ async def main():
       await pg.evaluate(f"__tap({x},{y})"); await pg.wait_for_timeout(160)
       await loc.click(); await pg.wait_for_timeout(wait)
     async def wscroll(to,ms): await pg.evaluate(f"__scroll(window,{to},{ms})")
-    mark('light'); await pg.wait_for_timeout(1300)
-    await tap('.lday >> nth=3',900)            # Mon: Mum's birthday
+    mark('light'); await pg.evaluate("__lbReplay()"); await pg.wait_for_timeout(3600)
+    await tap('.lday >> nth=3',900)
+    mark('deck')            # Mon: Mum's birthday
     # swipe the coming-up deck
     await pg.evaluate("document.querySelector('.ldeck').scrollIntoView({block:'center'})") if False else None
     await wscroll(430,900); await pg.wait_for_timeout(250)
     await pg.evaluate("(async()=>{const d=document.querySelector('.ldeck');const w=d.clientWidth+12;await __scroll(d,w,700,'x');await new Promise(r=>setTimeout(r,500));await __scroll(d,2*w,700,'x')})()")
     await pg.wait_for_timeout(1700)
+    mark('scroll')
     await wscroll(1050,1200); await pg.wait_for_timeout(700)
     await wscroll(0,800); await pg.wait_for_timeout(300)
     mark('deep'); await tap('#modesw [data-mode=deep]',800)

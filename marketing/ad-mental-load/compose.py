@@ -24,9 +24,9 @@ def src(t):
         _cache[best]=Image.open(R+f'frames/{best:05d}.jpg').convert('RGB')
     return _cache[best]
 # ---------- app timeline: (src_start, src_end, speed, caption line1, line2)
-SEG=[(0.0,6.6,1.0,"Light admin.","Just what’s next."),
-     (6.6,10.35,1.8,"Light admin.","Just what’s next."),
-     (MK['deep'],MK['dates'],1.6,"Deep admin.","Everything, when you want it."),
+SEG=[(0.0,MK['scroll'],1.0,"Light admin.","Just what’s next."),
+     (MK['scroll'],MK['deep']-0.05,1.8,"Light admin.","Just what’s next."),
+     (MK['deep'],MK['dates'],1.9,"Deep admin.","Everything, when you want it."),
      (MK['dates'],MK['accept'],1.25,"Share the load.","Hand Mum’s birthday to Jo."),
      (MK['accept'],MK['costs'],1.0,"Jo’s got it.","One less thing on your mind."),
      (MK['costs'],MK['end']-0.2,1.2,"Bills, birthdays, renewals.","All in one place.")]

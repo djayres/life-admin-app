@@ -6,7 +6,7 @@ Light admin, Deep admin, Share me (Mum's birthday to Jo on WhatsApp, turns green
 
 How it was made:
 1. Copy `docs/` to a local folder, swap `shell.js` for `demo-shell.js` (fake tracker, no Google), and in that copy's index.html
-   expose `window.__shSet=shSet;window.__render=()=>render();` and stop `shWa` navigating to wa.me. Serve it on localhost:8765.
+   expose `window.__shSet=shSet;window.__render=()=>render();` stop `shWa` navigating to wa.me, set `LBAN=8` (the letter banner) and expose `window.__lbReplay` so it plays from the start of filming. Serve it on localhost:8765.
 2. `python3 rec.py` films the taps and scrolls (Chrome screencast frames).
 3. `python3 compose.py render` builds the hook, the phone scenes with captions and the end card, then concat.
 
