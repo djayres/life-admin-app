@@ -4,8 +4,8 @@ window.LA_SHELL=1;
 (function(){
   var CLIENT_ID = window.LA_CLIENT_ID || "";
   var SCOPES = "openid email profile https://www.googleapis.com/auth/drive.file";
-  var DARREN = "https://claude.ai/artifact/37YJK3ing21Rw7bVb3PY54";
-  var SHARED = "https://claude.ai/artifact/CzS2amz5zPkn7o5wCZkEPY";
+  var DARREN = "https://claude.ai/artifact/CwsuuFE2Q9RbHzYv3tapXF";
+  var SHARED = "https://claude.ai/artifact/CwsuuFE2Q9RbHzYv3tapXF";
   var HERE = location.origin + location.pathname;
   var CAL = "https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/calendar.calendarlist.readonly";
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
