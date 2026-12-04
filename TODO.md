@@ -45,6 +45,7 @@ Updated 1 Dec 2026. Backup point: `version-9/` (v1.9, last apricot look). Every 
 Store listings for each: screenshots, short description, icon.
 
 ## Ideas parked (3 Dec)
+- **One Life Admin only (4 Dec):** the Claude-hosted copies of LA were deleted. The real app is wearelifeadmin.com; update and save as we go. (TLA still has a Claude copy.)
 - **Design rule:** all comms buttons (Share me, WhatsApp, email, voice note, Share the app) are bright teal #0fb5ae; WhatsApp keeps its logo. Everything else stays black, white and grey. Score ring stays bright green. Happy dates (birthdays, anniversaries, weddings, parties) are blush pink until shared and accepted, then green.
 - **Hook is shifting to "sharing the family's mental load"**, not just life admin. New main logo (overwhelmed woman, public-domain picture from publicdomainpictures.net) is in as the app tile, splash and icons. Darren may want the full-size original from that site for sharper icons.
 - **Review the 5 welcome slides**: they still have Foxy, the sunny face etc. Restyle to the new look and the mental-load message. Darren's dotted-print pictures are ready to use: panel1/2/3.webp (tall: cream, pink, grey) in the app folder. Slide 1 and the loading screen already use the teal print (hero.webp).
