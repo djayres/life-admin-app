@@ -1,3 +1,4 @@
+window.LA_SHELL=1;
 /* Life Admin standalone shell: Google sign-in + Google Sheets/Drive, standing in for Claude's connectors.
    The app's own code calls window.claude.use("mcp").callTool(server, tool, input) exactly as it does inside Claude. */
 (function(){

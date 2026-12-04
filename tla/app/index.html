@@ -1577,6 +1577,7 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
 (function(){
  let BACK=false;const TODAY=new Date().toDateString(),FORCE=/[?&]welcome/.test(location.search);try{BACK=!!localStorage.getItem("la_onboarded");if(BACK&&!FORCE&&localStorage.getItem("la_ob_day")===TODAY)return;localStorage.setItem("la_ob_day",TODAY)}catch(e){}
  if(/[?&]noonboard/.test(location.search))return;
+ if(window.claude&&!window.LA_SHELL&&BACK)return; /* inside Claude: the page can reload after a permission card, so don't replay the welcome slides */
  const css=`#onb{position:fixed;inset:0;z-index:200;touch-action:manipulation;background:#ffb066;overflow:hidden;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:#0f3d24;opacity:1;transition:opacity .9s ease}
 #onb.bye{opacity:0}
 #onb *{box-sizing:border-box}
