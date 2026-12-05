@@ -662,7 +662,7 @@ async function addFindings(items,source){
  const rows=items.map(x=>[uk(new Date()),String(x.payee).slice(0,80),x.amount?Number(x.amount)||"":"",String(x.how_often||"").slice(0,60),String(x.last_seen||"").slice(0,20),String(x.question||"").slice(0,240),"","",x.kind==="renewal"?"renewal":x.kind==="date"?"date":"bill",String(x.due_date||"").slice(0,20),String(x.provider||"").slice(0,80)]);
  if(rows.length)await append("rev",rows);return rows.length}
 
-/* ---------- Calendar sweep: weekly, once Calendar is connected ---------- */
+/* ---------- Calendar sweep: daily (first open of the day), once Calendar is connected ---------- */
 const CAL_SKIP=/\b(christmas (eve|day)|boxing day|new year'?s? (eve|day)|bank holiday|good friday|easter (sunday|monday)|whit monday|early may|spring bank|summer bank|mother'?s day|father'?s day|valentine'?s day|halloween|bonfire night|guy fawkes|remembrance|daylight saving|clocks? go|st (patrick|david|george|andrew)'?s day|burns night|pancake day|shrove tuesday|chinese new year|diwali|eid|hanukkah|ramadan)\b/i;
 function calKey(t){return String(t||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim()}
 async function sweepCalendar(auto){
@@ -696,7 +696,7 @@ async function sweepCalendar(auto){
  if(n){render();flash(`${n} thing${n>1?"s":""} from your calendar to check. See To check.`)}else if(!auto)flash("Calendar checked: nothing you've missed.");
  return n}
 function calSweepDue(){const st=(D.stamp||[]).find(r=>r[0]==="Calendar"),d=st&&pdate(st[1]);let l=0;try{l=+localStorage.getItem("la_calsweep")||0}catch{}
- const last=Math.max(l,d?d.getTime():0);return !last||Date.now()-last>=7*864e5}
+ const last=Math.max(l,d?d.getTime():0);return !last||new Date(last).toDateString()!==new Date().toDateString()}
 async function sweepEmails(){
  if(!sample&&window.LA_SHELL&&!window.LA_CLAUDE_URL){const em=(D.stamp||[]).find(r=>r[0]==="Emails");flash("Your emails are checked for you automatically every morning, so there's nothing to press."+(em&&em[1]?" Last checked "+em[1]+(em[2]?": "+em[2].replace(/^Gmail searched/,"searched")+".":"."):""));return}
  if(!sample){if(window.LA_openClaude)return LA_openClaude("Email sweeps");flash("Sweeping needs Claude's help, which this view doesn't have. Open the page on claude.ai.");return}
@@ -1489,7 +1489,7 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
     '<label class="srow"><span>Next up reminders<small>Renewals, bills and MOTs</small></span><input type="checkbox" class="tgl" id="sRem"'+(r.on?" checked":"")+'></label>'+
     '<label class="srow"><span>Dates reminders<small>Birthdays and anniversaries</small></span><input type="checkbox" class="tgl" id="sRemD"'+(r.dates?" checked":"")+'></label>'+
     '<label class="srow"><span>Family reminders<small>Term dates and notes on your family pages</small></span><input type="checkbox" class="tgl" id="sRemF"'+(r.fam?" checked":"")+'></label>'+
-    (window.LA_NOCAL?'':window.LA_calConnect&&!(window.LA_calReady&&LA_calReady())?'<button type="button" class="srow" id="sCal"><span>Turn on email reminders<small>Google Calendar sends the emails. Google asks once.</small></span><span class="chev">›</span></button>':(window.LA_calReady&&LA_calReady()?'<div class="srow" style="cursor:default"><span>Google Calendar connected<small>Reminders go into your calendar; Google emails you</small></span><span>✓</span></div>'+(localStorage.getItem("la_callist")==="1"?'':'<button type="button" class="srow" id="sCalAll"><span>Check all my calendars<small>Let the weekly check see your Family and other calendars too, not just your main one</small></span><span class="chev">›</span></button>')+'<button type="button" class="srow" id="sCalNow"><span>Check my calendar now<small>Life Admin checks it once a week for things you\'ve missed</small></span><span class="chev">›</span></button>':''))+
+    (window.LA_NOCAL?'':window.LA_calConnect&&!(window.LA_calReady&&LA_calReady())?'<button type="button" class="srow" id="sCal"><span>Turn on email reminders<small>Google Calendar sends the emails. Google asks once.</small></span><span class="chev">›</span></button>':(window.LA_calReady&&LA_calReady()?'<div class="srow" style="cursor:default"><span>Google Calendar connected<small>Reminders go into your calendar; Google emails you</small></span><span>✓</span></div>'+(localStorage.getItem("la_callist")==="1"?'':'<button type="button" class="srow" id="sCalAll"><span>Check all my calendars<small>Let the daily check see your Family and other calendars too, not just your main one</small></span><span class="chev">›</span></button>')+'<button type="button" class="srow" id="sCalNow"><span>Check my calendar now<small>Life Admin checks it every day for things you\'ve missed</small></span><span class="chev">›</span></button>':''))+
    '</div><p id="sRemMsg" style="color:var(--muted);font-size:13px;margin:6px 4px 0"></p></div>'+
    '<div class="sgrp"><h3>About us</h3><div class="slist">'+row("sWhy","Why we built this","Our mission, in plain English")+'</div></div>'+
    '<div class="sgrp"><h3>Spread the word</h3><div class="slist">'+row("sShare","Tell your friends","Send Life Admin to someone drowning in bills")+'</div></div>'+
