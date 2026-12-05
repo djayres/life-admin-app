@@ -698,6 +698,7 @@ async function sweepCalendar(auto){
 function calSweepDue(){const st=(D.stamp||[]).find(r=>r[0]==="Calendar"),d=st&&pdate(st[1]);let l=0;try{l=+localStorage.getItem("la_calsweep")||0}catch{}
  const last=Math.max(l,d?d.getTime():0);return !last||Date.now()-last>=7*864e5}
 async function sweepEmails(){
+ if(!sample&&window.LA_SHELL&&!window.LA_CLAUDE_URL){const em=(D.stamp||[]).find(r=>r[0]==="Emails");flash("Your emails are checked for you automatically every morning and evening, so there's nothing to press."+(em&&em[1]?" Last checked "+em[1]+(em[2]?": "+em[2].replace(/^Gmail searched/,"searched")+".":"."):""));return}
  if(!sample){if(window.LA_openClaude)return LA_openClaude("Email sweeps");flash("Sweeping needs Claude's help, which this view doesn't have. Open the page on claude.ai.");return}
  $("sweepBtn").disabled=true;
  try{
@@ -1091,7 +1092,7 @@ function wtTour(){const nav=$("nav"),btns=[...nav.querySelectorAll("button")];co
   bub.querySelectorAll(".dots i").forEach((d,j)=>d.className=j===i?"on":"");bub.querySelector(".nx").textContent=i===items.length-1?"Done":"Next"};
  const end=()=>{o.remove();wtSet("tour");try{nav.scrollTo({left:0,behavior:"smooth"})}catch(e){}};
  bub.querySelector(".nx").onclick=()=>{if(++i>=items.length)end();else show()};bub.querySelector(".sk").onclick=end;show()}
-function render(){renderLight();renderWT();renderNext();renderCosts();renderReview();renderExtras();renderFamily();renderDates();calSoon()}
+function render(){renderLight();if(window.LA_SHELL&&!window.LA_CLAUDE_URL&&!sample){const sb=$("sweepBtn");if(sb)sb.textContent="Emails checked automatically"}renderWT();renderNext();renderCosts();renderReview();renderExtras();renderFamily();renderDates();calSoon()}
 /* ---------- Google Calendar reminders: Google emails 14 days before ---------- */
 let CALBUSY=false,CALT=0;
 function calOn(){return !!(window.LA_calReady&&LA_calReady())}

@@ -1068,7 +1068,7 @@ function wtTour(){const nav=$("nav"),btns=[...nav.querySelectorAll("button")];co
   bub.querySelectorAll(".dots i").forEach((d,j)=>d.className=j===i?"on":"");bub.querySelector(".nx").textContent=i===items.length-1?"Done":"Next"};
  const end=()=>{o.remove();wtSet("tour");try{nav.scrollTo({left:0,behavior:"smooth"})}catch(e){}};
  bub.querySelector(".nx").onclick=()=>{if(++i>=items.length)end();else show()};bub.querySelector(".sk").onclick=end;show()}
-function render(){renderLight();renderWT();renderNext();renderCosts();renderReview();renderExtras();renderFamily();renderDates();calSoon()}
+function render(){renderLight();if(window.LA_SHELL&&!window.LA_CLAUDE_URL&&!sample){const sb=$("sweepBtn");if(sb)sb.textContent="Emails checked automatically"}renderWT();renderNext();renderCosts();renderReview();renderExtras();renderFamily();renderDates();calSoon()}
 /* ---------- Google Calendar reminders: Google emails 14 days before ---------- */
 let CALBUSY=false,CALT=0;
 window.LA_NOCAL=1;function calOn(){return false}
