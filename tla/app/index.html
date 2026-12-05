@@ -161,6 +161,7 @@ a.b{border-radius:999px;background:var(--sand);border-color:var(--sand)}
 .sw .ic{background:var(--ok)}
 .mic{background:linear-gradient(145deg,#4cc13a,#17853d)!important}
 .tell{background:linear-gradient(135deg,#0f3d24,#17853d)!important;border-radius:26px}.tell h2{color:#fff;font-size:24px}.tell button{background:var(--lime)!important;color:var(--deep)!important}
+.lsintro{font:300 17px/1.5 Inter,system-ui,sans-serif;color:#333;margin:0 0 10px}.lsintro.sub{font-size:15px;color:#666;margin-bottom:18px}.lsh{font:500 13px Inter,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:#888;margin:26px 4px 10px}.lscard{display:flex;flex-direction:column;align-items:flex-start;position:relative;width:100%;text-align:left;background:#fff;border:1px solid #eee;border-radius:20px;padding:16px 44px 16px 18px;margin:0 0 10px;cursor:pointer;font:inherit;color:#111;box-shadow:0 2px 10px rgba(0,0,0,.03)}.lscard b{font:500 19px/1.25 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em}.lscard span{color:#777;font-weight:300;font-size:14px;margin-top:3px}.lscard i{position:absolute;right:18px;top:50%;transform:translateY(-50%);font-style:normal;font-size:24px;color:#bbb}.lsnone{color:#888;font-weight:300;text-align:center;margin:28px 0}
 .famcard{position:relative;overflow:hidden;border-radius:26px;background:linear-gradient(135deg,#fff3c4,#fde3d3 55%,#fbe7ef);padding:20px;margin:24px 0 14px}
 .famcard h3{margin:0 0 4px;font:800 24px "Inter Tight",sans-serif;letter-spacing:-.04em;color:var(--deep)}.famcard p{margin:0 0 14px;color:var(--muted);font-size:14px;max-width:70%}
 .famcard .fpic{display:block;width:calc(100% + 20px);margin:-6px -10px 12px;max-height:220px;object-fit:contain}
@@ -487,6 +488,7 @@ document.addEventListener("scroll",function(){clearTimeout(window.__hsT);window.
     <button role="tab" aria-selected="false" data-i="2">To check<span class="pip" id="pip" hidden></span></button>
     <button role="tab" aria-selected="false" data-i="3">Docs</button>
     <button role="tab" aria-selected="false" data-i="4">Dates</button>
+    <button role="tab" aria-selected="false" data-i="5">Share list</button>
   </nav>
 </header>
 
@@ -555,20 +557,32 @@ document.addEventListener("scroll",function(){clearTimeout(window.__hsT);window.
     <p class="nt" id="dateMsg"></p>
     <div id="dlist"></div>
   </div></section>
+  <section class="page"><div class="inner" id="lsPage">
+    <div id="lsHome">
+    <h2 class="pname">Share list</h2>
+    <p class="lsintro">A birthday coming up? A family project, a house move, Christmas? Build the list here, invite the people helping by WhatsApp, and share the load.</p>
+    <p class="lsintro sub">Type it or talk it in. Everyone you invite can add ideas, comment, and say “I’ll take this”, so nobody ends up carrying it all.</p>
+    <div class="addbar"><input id="lsNew" placeholder="Name a new list, e.g. Jen’s birthday" aria-label="Name a new list" maxlength="80"><button class="b p" id="lsGo">Start</button></div>
+    <p class="nt" id="lsMsg"></p>
+    <div id="lsList"></div>
+    </div>
+    <div id="lsOne" hidden></div>
+  </div></section>
 </div>
 
 <script src="pdf.min.js"></script>
+<script src="lists.js?v=3"></script>
 <script>
 {
 const GM="Gmail", GD="Google Drive", GS="Google Sheets", GC="Google Calendar", TITLE="TLA Demo Tracker";
 /* TLA: training/demo clone. Reads demo emails from Drive folder "TLA Demo Emails", never Gmail, and uses its own TLA Demo Tracker sheet. */
-const TABS={ren:"Renewals",bills:"Monthly bills",rev:"To review",log:"Change log",stamp:"Status",fam:"Family",gifts:"Presents",notes:"Notes"};
+const TABS={ren:"Renewals",bills:"Monthly bills",rev:"To review",log:"Change log",stamp:"Status",fam:"Family",gifts:"Presents",notes:"Notes",lists:"Share lists"};
 const HEAD={ren:["Item","Who","Provider","Policy / reference","Due / renewal date","Days left","Last price (£)","How it's paid","Status","Notes","Source","Renewal quote (£)","Documents","Account link","Calendar","Shared"],
  bills:["Bill","Provider","Reference","Day of month","Latest amount (£)","Contract end / type","Notes"],
  rev:["Found on","Payee","Amount (£)","How often","Last seen","Question","Decision","Decided on","Kind","Due date","Provider","Shared"],
  log:["Date","Change","Detail"],stamp:["Check","When","Detail"],
- fam:["Person","What","Date","End date","Repeats","Kind","Notes","Reminder","Calendar","Shared"],gifts:["For","Present","Occasion","Price (£)","Status","Where from","Added","Notes"],notes:["Person","Title","Body","Updated","Shared"]};
-const D={ren:[],bills:[],rev:[],stamp:[],log:[],fam:[],gifts:[],notes:[]};const MISSING=new Set();
+ fam:["Person","What","Date","End date","Repeats","Kind","Notes","Reminder","Calendar","Shared"],gifts:["For","Present","Occasion","Price (£)","Status","Where from","Added","Notes"],notes:["Person","Title","Body","Updated","Shared"],lists:["List","Title","Key","Added","Role"]};
+const D={ren:[],bills:[],rev:[],stamp:[],log:[],fam:[],gifts:[],notes:[],lists:[]};const MISSING=new Set();
 let mcp=null,sample=null,SHEET=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -600,7 +614,7 @@ async function findSheet(){
  const p=await call(GD,"search_files",{query:"title = "+q(TITLE)+" and mimeType = 'application/vnd.google-apps.spreadsheet' and owner = 'me' and trashed = false",pageSize:5,excludeContentSnippets:true});
  const f=(p?.files||p?.items||p?.content?.files||[])[0];return f?.id||null}
 async function loadAll(){
- await Promise.all(Object.keys(TABS).map(async k=>{try{D[k]=vals(await call(GS,"get_values",{spreadsheetId:SHEET,range:q(TABS[k])+"!A1:P300"}));if(!D[k].length)D[k]=[HEAD[k]]}catch(e){D[k]=[HEAD[k]];if(k==="fam"||k==="gifts"||k==="notes")MISSING.add(k)}}));
+ await Promise.all(Object.keys(TABS).map(async k=>{try{D[k]=vals(await call(GS,"get_values",{spreadsheetId:SHEET,range:q(TABS[k])+"!A1:P300"}));if(!D[k].length)D[k]=[HEAD[k]]}catch(e){D[k]=[HEAD[k]];if(k==="fam"||k==="gifts"||k==="notes"||k==="lists")MISSING.add(k)}}));
  render()}
 async function put(range,values){return call(GS,"update_values",{spreadsheetId:SHEET,range,values})}
 async function ensureTab(k){if(!MISSING.has(k))return;try{await call(GS,"update_spreadsheet",{spreadsheetId:SHEET,requests:[{addSheet:{properties:{title:TABS[k],gridProperties:{frozenRowCount:1}}}}]})}catch(e){}
@@ -617,7 +631,7 @@ async function createSheet(){
  const meta=await call(GS,"get_spreadsheet",{spreadsheetId:SHEET,fields:["sheets.properties.sheetId"]});
  const first=meta?.sheets?.[0]?.properties?.sheetId??meta?.content?.sheets?.[0]?.properties?.sheetId??0;
  const reqs=[{updateSheetProperties:{properties:{sheetId:first,title:TABS.ren,gridProperties:{frozenRowCount:1}},fields:"title,gridProperties.frozenRowCount"}}];
- ["rev","bills","log","stamp","fam","gifts","notes"].forEach((k,i)=>reqs.push({addSheet:{properties:{sheetId:101+i,title:TABS[k],gridProperties:{frozenRowCount:1}}}}));
+ ["rev","bills","log","stamp","fam","gifts","notes","lists"].forEach((k,i)=>reqs.push({addSheet:{properties:{sheetId:101+i,title:TABS[k],gridProperties:{frozenRowCount:1}}}}));
  await call(GS,"update_spreadsheet",{spreadsheetId:SHEET,requests:reqs});
  for(const k of Object.keys(TABS)){await put(q(TABS[k])+"!A1",[HEAD[k]]);D[k]=[HEAD[k]]}
  await put(q(TABS.stamp)+"!A2:C3",[["Emails","",""],["Bank statement","","Not checked yet: drop in a statement PDF"]]);
@@ -960,7 +974,7 @@ function itemLine(x,showWho){const o=x.o,r=x.r;const ongoing=o.end&&o.d<=today()
 const DEFAULT_PEOPLE=[];const NOPEN=new Set(),NEDIT=new Set();let PEOPLE=[];
 const MIC='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg>';
 function peopleList(){const s=[];D.fam.slice(1).forEach(r=>{if(/^profile$/i.test(r[5]||"")){const p=String(r[0]||"").trim();if(p&&!s.includes(p))s.push(p)}});return s.length?s:DEFAULT_PEOPLE.slice()}
-const BASE=["next","costs","review","docs","dates"];
+const BASE=["next","costs","review","docs","dates","lists"];
 function buildPeople(){const ps=peopleList();if(ps.join("|")===PEOPLE.join("|")&&document.querySelector("[data-padd]"))return;PEOPLE=ps;
  document.querySelectorAll("nav button[data-pt],section[data-pt]").forEach(n=>n.remove());
  const nav=$("nav");{const b=document.createElement("button");b.setAttribute("role","tab");b.setAttribute("aria-selected","false");b.dataset.i=BASE.length;b.dataset.pt="1";b.textContent="Family";nav.appendChild(b);}
@@ -1068,7 +1082,40 @@ function wtTour(){const nav=$("nav"),btns=[...nav.querySelectorAll("button")];co
   bub.querySelectorAll(".dots i").forEach((d,j)=>d.className=j===i?"on":"");bub.querySelector(".nx").textContent=i===items.length-1?"Done":"Next"};
  const end=()=>{o.remove();wtSet("tour");try{nav.scrollTo({left:0,behavior:"smooth"})}catch(e){}};
  bub.querySelector(".nx").onclick=()=>{if(++i>=items.length)end();else show()};bub.querySelector(".sk").onclick=end;show()}
-function render(){renderLight();if(window.LA_SHELL&&!window.LA_CLAUDE_URL&&!sample){const sb=$("sweepBtn");if(sb)sb.textContent="Emails checked automatically"}renderWT();renderNext();renderCosts();renderReview();renderExtras();renderFamily();renderDates();calSoon()}
+/* ---------- Share list: shared lists (lists.js talks to api.wearelifeadmin.com) ---------- */
+let LSOPEN=null,LSV=null;const LSUM={};let LSUMAT=0,LSJOINED=false;
+function lsRows(){return(D.lists||[]).slice(1).map((r,i)=>({id:String(r[0]||""),title:r[1]||"",key:r[2]||"",added:r[3]||"",role:r[4]||"",row:i+2})).filter(x=>/^[A-Za-z0-9]{16,40}$/.test(x.id))}
+function lsKey(id){const x=lsRows().find(r=>r.id===id);return x?x.key:""}
+async function lsForget(id){const x=lsRows().find(r=>r.id===id);if(!x)return;try{await put(q(TABS.lists)+"!A"+x.row+":E"+x.row,[["","","","",""]]);D.lists[x.row-1]=["","","","",""]}catch(e){}}
+async function lsJoinedSync(){if(LSJOINED||!SHEET)return;LSJOINED=true;let j=[];try{j=JSON.parse(localStorage.getItem("la_lists_joined")||"[]")}catch(e){}
+ const have=new Set(lsRows().map(x=>x.id)),add=j.filter(x=>x&&x.id&&!have.has(x.id)).map(x=>[x.id,String(x.title||"").slice(0,80),"",uk(new Date()),"Joined"]);
+ if(add.length){try{await append("lists",add);renderLists()}catch(e){}}}
+function renderLists(){const el=$("lsList");if(!el||!window.LAL)return;lsJoinedSync();
+ const rows=lsRows().reverse();
+ el.innerHTML=rows.length?'<h3 class="lsh">Your lists</h3>'+rows.map(x=>{const m=LSUM[x.id];return`<button class="lscard" data-lsopen="${x.id}"><b>${esc((m&&m.title)||x.title)}</b><span>${m?(m.gone?"Deleted":(m.open?m.open+" to do":"All done")+(m.done?" · "+m.done+" done":"")+(m.members.length>1?" · with "+esc(m.members.filter(n=>n.toLowerCase()!==String(firstName()).toLowerCase()).join(", ")):"")):(x.role==="Joined"?"Shared with you":"")}</span><i aria-hidden="true">›</i></button>`}).join(""):'<p class="lsnone">Your lists will appear here.</p>';
+ if(Date.now()-LSUMAT>30000){LSUMAT=Date.now();Promise.all(rows.slice(0,20).map(x=>LAL.get(x.id).then(l=>{LSUM[x.id]={title:l.title,open:l.items.filter(i=>!i.done).length,done:l.items.filter(i=>i.done).length,members:l.members}}).catch(e=>{if(e.status===404)LSUM[x.id]={gone:1,members:[]}}))).then(()=>{if(!LSOPEN)renderLists()})}}
+function lsOpen(id){const one=$("lsOne"),home=$("lsHome");if(!one)return;if(LSV)LSV.stop();LSOPEN=id;home.hidden=true;one.hidden=false;one.innerHTML="";const box=document.createElement("div");one.appendChild(box);
+ LSV=LAL.mount(box,id,{me:()=>firstName(),key:()=>lsKey(id),onBack:lsBack,
+  onDeleted:async()=>{await lsForget(id);delete LSUM[id];lsBack();flash("List deleted.")},
+  onGone:async()=>{await lsForget(id)},
+  onChange:l=>{LSUM[id]={title:l.title,open:l.items.filter(i=>!i.done).length,done:l.items.filter(i=>i.done).length,members:l.members}}});
+ try{window.scrollTo({top:0})}catch(e){}}
+function lsBack(){if(LSV)LSV.stop();LSV=null;LSOPEN=null;$("lsOne").hidden=true;$("lsOne").innerHTML="";$("lsHome").hidden=false;LSUMAT=0;renderLists()}
+async function lsStart(title,note,items){const l=await LAL.create({title,note:note||"",items:items||[],by:firstName()||"Me"});
+ await append("lists",[[l.id,l.title,l.key,uk(new Date()),"Mine"]]);try{await log("Share list started",l.title)}catch(e){}return l}
+function toList(k,row){const t=String(itemTitle(k,row)||"").slice(0,80),ls=lsRows().reverse();
+ sheetOpen(`<p class="eh">Send to Share list</p><p class="es">${esc(t)}</p>${eOpt("lsnew:"+k+":"+row,"＋","Start a new list for it",esc(t),"sh")}${ls.map(x=>`<button class="eopt" data-lsto="${x.id}" data-k="${k}" data-row="${row}"><span class="ei" aria-hidden="true">📋</span><span><b>Add to ${esc((LSUM[x.id]&&LSUM[x.id].title)||x.title)}</b></span></button>`).join("")}`)}
+async function lsFromItem(k,row,id,btn){if(btn)btn.disabled=true;
+ try{const t=String(itemTitle(k,row)||"").slice(0,80),full=String(itemLine(k,row)||"");let body=full.startsWith(t)?full.slice(t.length).replace(/^[\s,:·-]+/,""):full;
+  let l;if(id){l=await LAL.add(id,[full.slice(0,300)],firstName())}else{l=await lsStart(t,body.charAt(0).toUpperCase()+body.slice(1))}
+  sheetClose();go(5);setTimeout(()=>lsOpen(l.id),350)}catch(e){if(btn)btn.disabled=false;flash("Couldn't reach Share list: "+(e.message||e))}}
+document.addEventListener("click",async e=>{const t=e.target.closest("[data-lsopen],[data-lsto],#lsGo");if(!t)return;
+ if(t.dataset.lsopen)return lsOpen(t.dataset.lsopen);
+ if(t.dataset.lsto)return lsFromItem(t.dataset.k,+t.dataset.row,t.dataset.lsto,t);
+ if(t.id==="lsGo"){const inp=$("lsNew"),v=inp.value.trim(),m=$("lsMsg");if(!v){inp.focus();m.textContent="Give your list a name first.";return}
+  t.disabled=true;m.textContent="";try{const l=await lsStart(v);inp.value="";lsOpen(l.id)}catch(er){m.textContent="Couldn't start the list: "+(er.message||er)}t.disabled=false}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&e.target.id==="lsNew"){e.preventDefault();$("lsGo").click()}});
+function render(){renderLight();try{if(!LSOPEN)renderLists()}catch(e){}if(window.LA_SHELL&&!window.LA_CLAUDE_URL&&!sample){const sb=$("sweepBtn");if(sb)sb.textContent="Emails checked automatically"}renderWT();renderNext();renderCosts();renderReview();renderExtras();renderFamily();renderDates();calSoon()}
 /* ---------- Google Calendar reminders: Google emails 14 days before ---------- */
 let CALBUSY=false,CALT=0;
 window.LA_NOCAL=1;function calOn(){return false}
@@ -1220,6 +1267,7 @@ function menuFor(k,row){const s=shGet(k,row),t=esc(itemTitle(k,row));let h=`<p c
  else if(s.st==="off")h+=eOpt(`acc:${k}:${row}`,"✓",`${esc(s.who)} said yes`,"Turns it green","sh")+eOpt(`nudge:${k}:${row}`,"✉",`Nudge ${esc(s.who)}`,"Send it again")+eOpt(`unshare:${k}:${row}`,"↩","Take it back","Stop sharing");
  else if(s.st==="acc")h+=eOpt(`shdone:${k}:${row}`,"✓",`${esc(s.who)}'s done it`,"Shows a tick","sh")+eOpt(`unshare:${k}:${row}`,"↩","Take it back","Stop sharing");
  else h+=eOpt(`unshare:${k}:${row}`,"↩","Clear the share","");
+ h+=eOpt(`tolist:${k}:${row}`,"📋","Send to Share list","Make it a shared list, or add it to one");
  h+=eOpt(`del:${k}:${row}`,"🗑","Delete","Not needed. Take it off the list","del");
  sheetOpen(h)}
 function shareFor(k,row){const ps=peopleList().filter(p=>p.toLowerCase()!==String(firstName()||"").toLowerCase());let mails={};try{mails=JSON.parse(localStorage.getItem("la_shmail")||"{}")}catch(e){}
@@ -1262,6 +1310,8 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
 async function eAct(t){const [act,k,rs]=t.dataset.eact.split(":"),row=+rs;
  try{
  if(act==="share")return shareFor(k,row);
+ if(act==="tolist")return toList(k,row);
+ if(act==="lsnew")return lsFromItem(k,row,"",t);
  if(act==="done"){sheetClose();const fake=document.createElement("button");return doneRen(row,fake)}
  if(act==="det"){sheetClose();OPEN.add(row);REDIT.add(row);render();setTimeout(()=>$("re_a"+row)?.scrollIntoView({behavior:"smooth",block:"center"}),60);return}
  if(act==="fed"){sheetClose();DEDIT.add(row);renderDates();setTimeout(()=>$("dn"+row)?.scrollIntoView({behavior:"smooth",block:"center"}),60);return}
@@ -1375,7 +1425,7 @@ document.addEventListener("change",async ev=>{const inp=ev.target;if(!inp.datase
 });
 
 /* ---------- tabs ---------- */
-const pages=$("pages");let tabs=[...document.querySelectorAll("nav button")],names=["next","costs","review","docs","dates"];
+const pages=$("pages");let tabs=[...document.querySelectorAll("nav button")],names=["next","costs","review","docs","dates","lists"];
 function mark(i){if(window.__wtPtEl)window.__wtPtEl.style.visibility=i===0?"":"hidden";if(i===2)setTimeout(()=>{if((D.stamp||[]).some(r=>r[0]==="Emails"&&r[1]))wtSet("check")},1500);tabs.forEach((b,j)=>b.setAttribute("aria-selected",j===i));try{const t=tabs[i],nv=t.parentNode,a=t.getBoundingClientRect(),n=nv.getBoundingClientRect();nv.scrollTo({left:Math.max(0,nv.scrollLeft+a.left-n.left-(n.width-a.width)/2),behavior:"smooth"})}catch{}}
 function go(i,instant){pages.scrollTo({left:pages.children[i].offsetLeft-pages.children[0].offsetLeft,behavior:instant?"auto":"smooth"});mark(i);try{history.replaceState(null,"","#"+names[i])}catch{}}
 let st;pages.addEventListener("scroll",()=>{clearTimeout(st);st=setTimeout(()=>{const i=Math.round(pages.scrollLeft/pages.clientWidth);mark(i);try{history.replaceState(null,"","#"+names[i])}catch{}},80)});
@@ -1424,7 +1474,7 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
  const TEXT="I use Life Admin to run my finances. It finds every renewal, bill and subscription for me and tells me before anything auto-renews at a rip-off price. Try it:";
  const FEEDBACK="hello@wearelifeadmin.com";
  const REVIEW_URL=""; // set once the app has a Google Play / App Store listing
- const VERSION="1.16";
+ const VERSION="1.17";
  const $=id=>document.getElementById(id);
  const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}};
  const esc=t=>String(t||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));

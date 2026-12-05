@@ -1,0 +1,20 @@
+name: Deploy share-list server
+
+# Puts the small Cloudflare Worker behind "Share list" live at api.wearelifeadmin.com.
+# Needs the repository secret CLOUDFLARE_API_TOKEN (Settings > Secrets and variables > Actions).
+on:
+  push:
+    branches: [main]
+    paths: ["worker/**", ".github/workflows/deploy-worker.yml"]
+  workflow_dispatch: {}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          workingDirectory: worker
+          command: deploy

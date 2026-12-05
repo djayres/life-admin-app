@@ -78,3 +78,9 @@ Store listings for each: screenshots, short description, icon.
 ## Business notes
 - Referral fees are mostly paid per completed sale, not per click. Rough rates seen: MoneySuperMarket car £4.20 and home £3.50; Compare the Market car £25 per policy; GoCompare about £3 per click-out.
 - A direct deal with one comparison site is worth far more than open affiliate links. See `marketing/AD-RULES.md`: no affiliate links in ads or reminder emails.
+
+## Share list (5 Dec, v1.17)
+- New Deep admin tab "Share list" (after Dates, before Family). Start a list, type or talk items in (commas, new lines or "next" split them), invite by WhatsApp, anyone with the link adds, comments, ticks off, or taps "I'll take it". Per item "Ask someone" sends a WhatsApp ask with the link. Edit menu on any item has "Send to Share list" (new list from it, or add to an existing one).
+- Guest page: wearelifeadmin.com/l.html#<id> (no sign-in; asks their first name once).
+- Lists live in a Cloudflare Worker + Durable Object: worker/ in this repo, deployed by .github/workflows/deploy-worker.yml to api.wearelifeadmin.com. Owner's list ids and delete keys are in the tracker tab "Share lists".
+- NEEDS: repository secret CLOUDFLARE_API_TOKEN (Darren creates it in Cloudflare, "Edit Cloudflare Workers" template, account + wearelifeadmin.com zone; pastes it into GitHub > Settings > Secrets and variables > Actions). Then re-run "Deploy share-list server". The same Worker can then also do Share me auto-accept.

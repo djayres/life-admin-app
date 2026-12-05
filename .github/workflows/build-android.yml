@@ -8,6 +8,8 @@ on:
     paths-ignore:
       - "data/**"
       - "README.md"
+      - "worker/**"
+      - ".github/workflows/deploy-worker.yml"
   workflow_dispatch: {}
 
 permissions:
