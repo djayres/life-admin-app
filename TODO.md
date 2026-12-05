@@ -2,6 +2,8 @@
 
 ## FIRST JOB (Darren, 5 Dec): review the email check and how it opens
 Darren doesn't think the email check is working properly. Review the whole email sweep end to end: how it opens and starts, what it reads, what it finds, and what lands in To check. Fix whatever is wrong, in LA and TLA.
+- 5 Dec, part 1 done: tapping "Sweep my emails now" on wearelifeadmin.com opened the whole app in Claude, which then just sat there, so the sweep never ran and the date stayed on Friday. The Claude copy now starts the sweep by itself as soon as it opens (unless today's is already done), jumps to To check, and the app shows the new date when you come back. Same in TLA.
+- Still to do: the brief Claude chat screen before the app is Claude's own way of opening an app link and can't be removed from our side. The proper fix is a sweep that runs by itself (e.g. a scheduled Claude task each morning writing into the tracker), so nobody has to open anything. Discuss with Darren.
 
 ## NEXT JOB (Darren, 3 Dec): Share me auto-accept on WhatsApp: Share me auto-accept on WhatsApp
 Goal: Jo says yes and the card turns green on its own, no "said yes" tap.

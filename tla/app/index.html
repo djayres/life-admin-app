@@ -1401,6 +1401,9 @@ async function boot(){
  showApp();$("stamp").textContent="Loading your tracker…";
  try{await loadAll()}catch(e){flash(errText(e,GS))}
  const em=D.stamp.find(r=>r[0]==="Emails");const d=em&&pdate(em[1]);
+ /* Inside Claude this copy is the email-sweep helper: the app on wearelifeadmin.com sends you here to sweep, so start straight away unless today's sweep is done (and not again within 5 minutes, so a reload after a permission card can't loop) */
+ if(sample&&!window.LA_SHELL&&(!d||d<today())){let la=0;try{la=+localStorage.getItem("la_autosweep")||0}catch{}
+  if(Date.now()-la>300000){try{localStorage.setItem("la_autosweep",String(Date.now()))}catch{}setMode("deep",true);go(2,true);flash("Sweeping your emails now. It takes about a minute, then go back to Life Admin.");setTimeout(()=>sweepEmails().catch(()=>{}),900)}}
  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&SHEET)loadAll().catch(()=>{})});
  let awayAt=0,pickAt=0;document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest('input[type=file],label:has(input[type=file]),[data-w="1"]'))pickAt=Date.now()},true);document.addEventListener("change",e=>{if(e.target.type==="file")pickAt=0},true);
  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){awayAt=Date.now();return}const gone=awayAt?Date.now()-awayAt:0;awayAt=0;if(pickAt&&Date.now()-pickAt<600000){pickAt=0;return}
