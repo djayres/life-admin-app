@@ -1137,7 +1137,7 @@ document.addEventListener("click",async e=>{const t=e.target.closest("[data-lsop
  if(t.dataset.lsopen)return lsOpen(t.dataset.lsopen);
  if(t.dataset.lsto)return lsFromItem(t.dataset.k,+t.dataset.row,t.dataset.lsto,t);
  if(t.id==="lsGo"){const inp=$("lsNew"),v=inp.value.trim(),m=$("lsMsg");if(!v){inp.focus();m.textContent="Give your list a name first.";return}
-  t.disabled=true;m.textContent="";try{const l=await lsStart(v);inp.value="";lsOpen(l.id)}catch(er){m.textContent="Couldn't start the list: "+(er.message||er)}t.disabled=false}});
+  t.disabled=true;m.textContent="";try{const l=await lsStart(v);inp.value="";lsOpen(l.id)}catch(er){m.textContent=/fetch|network/i.test(er.message||"")?"Couldn't reach Share list. Check your signal and try again.":"Couldn't start the list: "+(er.message||er)}t.disabled=false}});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&e.target.id==="lsNew"){e.preventDefault();$("lsGo").click()}});
 function render(){renderLight();try{if(!LSOPEN)renderLists()}catch(e){}if(window.LA_SHELL&&!window.LA_CLAUDE_URL&&!sample){const sb=$("sweepBtn");if(sb)sb.textContent="Emails checked automatically"}renderWT();renderNext();renderCosts();renderReview();renderExtras();renderFamily();renderDates();calSoon()}
 /* ---------- Google Calendar reminders: Google emails 14 days before ---------- */
