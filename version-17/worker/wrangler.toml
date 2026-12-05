@@ -1,0 +1,13 @@
+name = "life-admin-lists"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+routes = [{ pattern = "api.wearelifeadmin.com", custom_domain = true }]
+
+[[durable_objects.bindings]]
+name = "LIST"
+class_name = "ListDO"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ListDO"]
