@@ -1,6 +1,9 @@
 # Life Admin: to-do list
 
-## FIRST JOB NEXT SESSION (Darren, 3 Dec): Share me auto-accept on WhatsApp
+## FIRST JOB (Darren, 5 Dec): review the email check and how it opens
+Darren doesn't think the email check is working properly. Review the whole email sweep end to end: how it opens and starts, what it reads, what it finds, and what lands in To check. Fix whatever is wrong, in LA and TLA.
+
+## NEXT JOB (Darren, 3 Dec): Share me auto-accept on WhatsApp: Share me auto-accept on WhatsApp
 Goal: Jo says yes and the card turns green on its own, no "said yes" tap.
 Plan:
 1. Share me message (WhatsApp and email) gets a short link: "Tap here to say yes: wearelifeadmin.com/y/k7x2" (short, so it isn't ugly).
