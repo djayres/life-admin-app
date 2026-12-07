@@ -13,7 +13,7 @@ head='''<meta name="apple-mobile-web-app-capable" content="yes">
 '''
 assert '</title>' in h
 import re as _re
-h,_nf=_re.subn(r'<link rel="icon" href="data:image/svg\+xml[^"]*">','<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">',h,count=1)
+h,_nf=_re.subn(r'<link rel="icon" href="data:image/svg\+xml[^"]*">','<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">',h,count=1)
 assert _nf==1
 h=h.replace('</title>','</title>\n'+head,1)
 css='''#gsignin{position:fixed;inset:0;z-index:99;background:linear-gradient(180deg,#ffb066 0%,#ffc07f 35%,#ffcf98 65%,#ffe4c7 90%,#fbf6ea 100%);color:#0f3d24;display:grid;place-items:center;padding:24px;text-align:center}

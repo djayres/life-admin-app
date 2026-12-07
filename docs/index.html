@@ -14,7 +14,7 @@
 <script src="config.js"></script>
 <script src="shell.js?v=17"></script>
 
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,600;0,700;0,800;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,700&family=Inter:wght@300;400;500;600&family=Lora:ital,wght@1,500&display=swap" rel="stylesheet">
 <style>
@@ -1567,6 +1567,7 @@ async function boot(){
 if(calOn()&&calSweepDue())setTimeout(()=>sweepCalendar(true).catch(()=>{}),2500);
  if(!d||(today()-d)/864e5>=7)flash("It's been a week since your last email sweep. Tap “Sweep my emails now” to check for anything new.");
 }
+window.LA_calNow=async()=>{try{return await sweepCalendar(false)}catch(er){flash(errText(er,GC))}};
 window.LA_api={get sheet(){return SHEET},get mcp(){return mcp},call,put,q,TABS,HEAD,setStatus,get D(){return D}};
 let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return setTimeout(wait,150);$("setup").hidden=false;$("noclaude").hidden=false;$("stamp").textContent=""})();
 }
@@ -1633,7 +1634,7 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
   const tg=$("sRem"),td=$("sRemD"),tf=$("sRemF"),msg=$("sRemMsg");
   const save=async()=>{const v=await remSet(tg.checked,14,td.checked,tf.checked);const k=[v.on&&"Next up",v.dates&&"Dates",v.fam&&"Family"].filter(Boolean);msg.textContent=k.length?"Saved. We'll email you 14 days before: "+k.join(", ")+".":"All reminders are off.";window.LA_calSync&&LA_calSync()};
   tg.onchange=save;td.onchange=save;tf.onchange=save;
-  if($("sCal"))$("sCal").onclick=()=>window.LA_calConnect();if($("sCalAll"))$("sCalAll").onclick=()=>window.LA_calConnect();if($("sCalNow"))$("sCalNow").onclick=async e=>{e.currentTarget.disabled=true;try{await sweepCalendar(false)}catch(er){flash(errText(er,GC))}e.currentTarget.disabled=false};
+  if($("sCal"))$("sCal").onclick=()=>window.LA_calConnect();if($("sCalAll"))$("sCalAll").onclick=()=>window.LA_calConnect();if($("sCalNow"))$("sCalNow").onclick=async e=>{const b=e.currentTarget;b.disabled=true;try{await window.LA_calNow()}catch(er){}b.disabled=false};
   $("sShare").onclick=share;$("sIdea").onclick=suggest;if($("sReview"))$("sReview").onclick=review;
   $("sTerms").onclick=()=>page("Terms and conditions",TERMS,openSet);
   if($("sWhy"))$("sWhy").onclick=()=>window.open("https://wearelifeadmin.com/mission.html","_blank","noopener");$("sPriv").onclick=()=>page("Privacy policy",PRIVACY,openSet);
@@ -1746,7 +1747,7 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
 #onb .wl-sl{position:absolute;inset:0;opacity:0;transform:translateX(24px);transition:opacity .5s ease,transform .5s ease;pointer-events:none;overflow-y:auto}
 #onb .wl-sl.on{opacity:1;transform:none;pointer-events:auto}
 #onb .wl-k{font:500 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#0fb5ae;margin:0 0 10px}
-#onb h2{font:300 clamp(30px,8.4vw,40px)/1.06 "Inter Tight",Inter,sans-serif!important;letter-spacing:-.04em;margin:0 0 14px;color:#111!important}
+#onb h2{font:300 clamp(30px,8.4vw,40px)/1.08 Inter,system-ui,sans-serif!important;letter-spacing:-.035em;margin:0 0 14px;color:#111!important}
 #onb h2 b{font-weight:500}
 #onb .wl-sl p{font:300 16.5px/1.5 Inter,sans-serif;color:#555;margin:0 0 10px}
 #onb .wl-sl p b{font-weight:500;color:#111}
