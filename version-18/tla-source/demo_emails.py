@@ -1,0 +1,25 @@
+# TLA demo emails, bundled into the app (fictional Morgan family). Each: (date, from, subject, body)
+E=[
+("2026-11-18","Plympton Motor Centre","Your MOT is due soon - Ford Focus AB19 KLM","This is a friendly reminder that the MOT on your Ford Focus (AB19 KLM) is due on 14 January 2027. You can book up to a month early and keep the same expiry date. MOT test fee: £54.85."),
+("2026-11-20","Lighthouse Car Insurance","Your car insurance renewal - policy LCI-4471902","Your comprehensive car insurance for the Ford Focus AB19 KLM renews on 22 February 2027. Last year you paid £468.20. Your renewal price this year is £512.40 (or 12 monthly payments of £44.83). If you do nothing, your policy will auto renew using your saved card."),
+("2026-06-02","Anchor Home Insurance","Your policy schedule - buildings and contents AHI-208833","Your buildings and contents cover for 14 Harbour View, Plymouth runs from 2 June 2026 to 1 June 2027. Annual premium: £312.00, paid in full by card. Policy number AHI-208833."),
+("2026-03-04","PawsCover Pet Insurance","Biscuit's pet insurance is confirmed - PC-55120","Biscuit (Cocker Spaniel) is covered with PawsCover Lifetime from 4 March 2026 to 3 March 2027. You pay £16.40 a month by Direct Debit on the 4th. Your renewal invitation will arrive about 3 weeks before the renewal date."),
+("2026-11-10","Tamar Energy","Your fixed tariff ends on 30 April 2027","Your Tamar Fix 18 tariff for gas and electricity ends on 30 April 2027. Your monthly Direct Debit is £142.00, taken on the 8th. You can switch without exit fees from 49 days before your end date."),
+("2026-10-15","Fibrelink Broadband","Your Fibrelink bill is ready - October","Your Fibrelink 500 bill for October is £34.99, collected by Direct Debit on the 15th. Your 24-month minimum term ends on 15 August 2027. After that your price goes up to £46.00 a month unless you re-contract."),
+("2026-11-21","Pebble Mobile","Thanks for your payment - 30 day SIM plan","We've taken £12.00 for your Pebble 40GB SIM plan. It renews every month on the 21st and you can cancel any time."),
+("2026-02-03","Vehicle Tax Service","Vehicle tax Direct Debit set up - AB19 KLM","Your vehicle tax for AB19 KLM is now paid by monthly Direct Debit of £15.75 on the 1st of each month, from 1 March 2026. Your tax renews automatically each year as long as the vehicle has a valid MOT."),
+("2026-03-12","Tamarton District Council","Your council tax bill for 2026/27","Your council tax for 14 Harbour View (Band C) for April 2026 to March 2027 is £1,780.00. You pay by Direct Debit: 10 instalments of £178.00 on the 1st of each month."),
+("2026-04-02","Westcountry Water","Your water and sewerage charges 2026/27","Your charges for 2026/27 are £498.00. Your Direct Debit is £41.50 a month on the 22nd."),
+("2026-11-12","Streamly","Your Streamly Standard subscription will renew","Your Streamly Standard plan renews on 12 December 2026 for £10.99 a month. From January the price goes up to £12.99 a month."),
+("2026-02-09","Coastline Gym","Welcome to Coastline Gym - your membership confirmation","Your 12-month membership starts on 10 February 2026. You'll pay £29.00 a month by Direct Debit on the 10th. Your minimum term ends on 9 February 2027."),
+("2026-11-05","TV Licence Service","Your TV licence renews on 1 March 2027","Your TV licence for 14 Harbour View expires on 28 February 2027. The renewal fee is £174.50."),
+("2026-11-16","Tax Office Reminders","Self Assessment: your tax return is due by 31 January 2027","Your 2025 to 2026 Self Assessment tax return must be filed online by 31 January 2027. Any tax you owe is due on the same day."),
+("2026-10-12","The Daily Ledger Subscriptions","Confirmation of your Digital subscription","One year for £39, paid today by PayPal. Your subscription renews automatically on 12 October 2027 at the standard price of £119 a year unless you cancel auto-renewal."),
+("2026-05-06","RoadAid Breakdown","Your RoadAid breakdown cover is active","Your RoadAid Roadside and Home Start cover runs from 6 May 2026 to 5 May 2027. You paid £89.00 by card."),
+("2026-11-22","ShopSmart Compare","Is your car insurance due? Compare 100+ insurers and save up to £300","Thousands of drivers are overpaying on renewal. Compare car, home and pet insurance in minutes. (marketing email)"),
+("2026-09-01","Splash Academy","Swimming lessons for Ellie - autumn term booking","Ellie is booked into Stage 4 lessons on Tuesdays at 4.30pm. Lessons are £38.00 a month by Direct Debit on the 1st. Spring term bookings open on 1 December 2026."),
+("2026-11-24","Grandma Pat","Ellie's birthday party - 19 December 2026","Just a reminder that Ellie's 9th birthday party is on 19 December 2026 at the soft play. Present ideas: art set or a scooter helmet."),
+("2026-11-26","Harbour Restaurant","Your anniversary table - 14 February 2027","Thanks for booking your wedding anniversary dinner for 14 February 2027 at 7.30pm, table for two."),
+]
+import json
+print(json.dumps([" | ".join(x) for x in E],ensure_ascii=False))
