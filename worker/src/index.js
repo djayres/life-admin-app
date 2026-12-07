@@ -1,6 +1,6 @@
 // Life Admin "Share list" API. Each list lives in its own Durable Object, so edits from several people never clash.
 // Anyone with a list's id (a long random code in the invite link) can read and add to it. Only the creator's key can delete it.
-const ORIGINS = [/^https:\/\/(www\.|tla\.)?wearelifeadmin\.com$/, /^https:\/\/djayres\.github\.io$/, /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/, /^https:\/\/[a-z0-9-]+\.claudeusercontent\.com$/];
+const ORIGINS = [/^https:\/\/(www\.|tla\.)?wearelifeadmin\.com$/, /^https:\/\/djayres\.github\.io$/, /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/, /^https:\/\/[a-z0-9-]+\.claudeusercontent\.com$/, /^capacitor:\/\/localhost$/];
 const cors = (req) => {
   const o = req.headers.get("Origin") || "";
   return { "Access-Control-Allow-Origin": ORIGINS.some(r => r.test(o)) ? o : "https://wearelifeadmin.com",

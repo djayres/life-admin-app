@@ -2,6 +2,9 @@ window.LA_SHELL=1;
 /* Life Admin standalone shell: Google sign-in + Google Sheets/Drive, standing in for Claude's connectors.
    The app's own code calls window.claude.use("mcp").callTool(server, tool, input) exactly as it does inside Claude. */
 (function(){
+  /* iPhone app sign-in: Google sends the iPhone app's sign-in back here, so pass it straight on to the app */
+  if (/(^|&)state=la-iphone(%7C|\|)/i.test(location.hash.slice(1))) { location.replace("lifeadmin://auth" + location.hash);
+    document.addEventListener("DOMContentLoaded", function(){ document.body.innerHTML = '<p style="font:18px system-ui;text-align:center;margin-top:30vh"><a href="lifeadmin://auth' + location.hash.replace(/"/g, "") + '">Back to the Life Admin app</a></p>'; }); return; }
   var CLIENT_ID = window.LA_CLIENT_ID || "";
   var SCOPES = "openid email profile https://www.googleapis.com/auth/drive.file";
   var DARREN = "https://claude.ai/artifact/CwsuuFE2Q9RbHzYv3tapXF";

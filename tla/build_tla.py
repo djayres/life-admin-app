@@ -9,7 +9,7 @@ head='''<meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <script>/* TLA keeps its own phone storage, separate from LA on the same web address */(function(){try{var P="tla:",S=Storage.prototype,g=S.getItem,s=S.setItem,r=S.removeItem;S.getItem=function(k){return g.call(this,P+k)};S.setItem=function(k,v){return s.call(this,P+k,v)};S.removeItem=function(k){return r.call(this,P+k)}}catch(e){}})();</script><script src="config.js"></script><script>window.LA_CLAUDE_URL="https://claude.ai/artifact/WN52CMyUCF3DtJU1JxpdTN";</script>
-<script src="shell.js?v=17"></script>
+<script src="shell.js?v=18"></script>
 '''
 assert '</title>' in h
 import re as _re
