@@ -1565,7 +1565,7 @@ async function boot(){
  let awayAt=0,pickAt=0;document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest('input[type=file],label:has(input[type=file]),[data-w="1"]'))pickAt=Date.now()},true);document.addEventListener("change",e=>{if(e.target.type==="file")pickAt=0},true);
  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){awayAt=Date.now();return}const gone=awayAt?Date.now()-awayAt:0;awayAt=0;if(pickAt&&Date.now()-pickAt<600000){pickAt=0;return}
   if(gone>=120000){try{location.replace(location.pathname+location.search)}catch{location.reload()}return}
-  if(gone>=30000){try{LBAN=LBAN%33+1;LBPLAY=0;LBHOLD=0;setMode("light",true);setTimeout(lbWatch,300);const sp=$("setp");if(sp){sp.remove();document.body.style.overflow=""}document.getElementById("wtour")?.remove();go(0,true);window.scrollTo({top:0})}catch{}}});
+  if(gone>=60000){try{LBAN=LBAN%33+1;LBPLAY=0;LBHOLD=0;setMode("light",true);setTimeout(lbWatch,300);const sp=$("setp");if(sp){sp.remove();document.body.style.overflow=""}document.getElementById("wtour")?.remove();go(0,true);window.scrollTo({top:0})}catch{}}});
 if(calOn()&&calSweepDue())setTimeout(()=>sweepCalendar(true).catch(()=>{}),2500);
  if(!d||(today()-d)/864e5>=7)flash("It's been a week since your last email sweep. Tap “Sweep my emails now” to check for anything new.");
 }
