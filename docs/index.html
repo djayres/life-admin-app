@@ -557,7 +557,7 @@ document.addEventListener("scroll",function(){clearTimeout(window.__hsT);window.
       <div><b id="headline">Checking…</b><span id="heroSub"></span></div>
     </div>
     <div class="card sweep"><h3>This week's sweep</h3><div id="sweep"></div>
-      <div class="row"><button class="b p" id="sweepBtn">Sweep my emails now</button></div>
+      <div class="row"><button class="b p" id="sweepBtn">Sweep my emails now</button><button class="b" id="calNowBtn" hidden>Check my calendar now</button></div>
       <label class="dropz" id="dropz"><input type="file" id="pdf" accept="application/pdf"><span class="dz-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M12 11v6"/><path d="M9.5 13.5 12 11l2.5 2.5"/></svg></span><em class="dz-t1">Drop in your bank statement</em><span class="dz-t2">Slide a PDF here, or tap to choose one</span><span class="dz-t3">We find your bills, subscriptions and renewals from it. Any UK bank, no bank login needed. Or just email it to yourself: we read it on your next sweep.</span><span class="dz-bt">Choose a PDF</span></label>
       <details class="dz-help"><summary>How do I get my statement?</summary><p>In your banking app, open your current account and look for <b>Statements</b> (often under <b>⋯</b> or <b>More</b>). Pick the last 3 months, then <b>Download</b> or <b>Share as PDF</b>.</p><ul><li><b>Monzo:</b> account, then ⋯, then Statements</li><li><b>Starling:</b> account, then Statements</li><li><b>Barclays:</b> account, then Statements and documents</li><li><b>HSBC:</b> account, then Statements</li><li><b>Lloyds / Halifax:</b> account, then More, then Statements</li><li><b>Nationwide:</b> account, then Statements</li><li><b>Santander:</b> Statements and documents</li></ul><p>Menus move around between app updates. If you can't see it, search your banking app for "statement".</p></details>
       <p class="dz-priv">🔒 Stays on your phone and in your own Google Drive.</p>
@@ -1194,7 +1194,7 @@ document.addEventListener("click",async e=>{const t=e.target.closest("[data-lsop
  if(t.id==="lsGo"){const inp=$("lsNew"),v=inp.value.trim(),m=$("lsMsg");if(!v){inp.focus();m.textContent="Give your list a name first.";return}
   t.disabled=true;m.textContent="";try{const l=await lsStart(v);inp.value="";lsOpen(l.id)}catch(er){m.textContent=/fetch|network/i.test(er.message||"")?"Couldn't reach Share list. Check your signal and try again.":"Couldn't start the list: "+(er.message||er)}t.disabled=false}});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&e.target.id==="lsNew"){e.preventDefault();$("lsGo").click()}});
-function render(){renderLight();setTimeout(()=>askPoll(),1500);try{if(!LSOPEN)renderLists()}catch(e){}if(window.LA_SHELL&&!window.LA_CLAUDE_URL&&!sample){const sb=$("sweepBtn");if(sb)sb.textContent="Emails checked automatically"}renderWT();renderNext();renderCosts();renderReview();renderExtras();renderFamily();renderDates();calSoon()}
+function render(){renderLight();{const cb=$("calNowBtn");if(cb)cb.hidden=!(window.LA_calNow&&window.LA_calReady&&LA_calReady()&&!window.LA_NOCAL)}setTimeout(()=>askPoll(),1500);try{if(!LSOPEN)renderLists()}catch(e){}if(window.LA_SHELL&&!window.LA_CLAUDE_URL&&!sample){const sb=$("sweepBtn");if(sb)sb.textContent="Emails checked automatically"}renderWT();renderNext();renderCosts();renderReview();renderExtras();renderFamily();renderDates();calSoon()}
 /* ---------- Google Calendar reminders: Google emails 14 days before ---------- */
 let CALBUSY=false,CALT=0;
 function calOn(){return !!(window.LA_calReady&&LA_calReady())}
@@ -1473,6 +1473,7 @@ document.addEventListener("click",ev=>{{const c=ev.target.closest&&ev.target.clo
  if(t.dataset.rback)return backRen(+t.dataset.rback,t);
  if(t.dataset.dec)return decide(+t.dataset.row,t.dataset.dec,t);
  if(t.id==="sweepBtn")return sweepEmails();
+ if(t.id==="calNowBtn"){t.disabled=true;Promise.resolve(window.LA_calNow&&window.LA_calNow()).catch(()=>{}).finally(()=>{t.disabled=false});return}
  if(t.id==="dateGo")return addDate(t);
  if(t.dataset.ddel)return delDate(+t.dataset.ddel,t);
  if(t.dataset.dedit){DEDIT.add(+t.dataset.dedit);renderDates();return}
@@ -1622,7 +1623,7 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
     '<label class="srow"><span>Next up reminders<small>Renewals, bills and MOTs</small></span><input type="checkbox" class="tgl" id="sRem"'+(r.on?" checked":"")+'></label>'+
     '<label class="srow"><span>Dates reminders<small>Birthdays and anniversaries</small></span><input type="checkbox" class="tgl" id="sRemD"'+(r.dates?" checked":"")+'></label>'+
     '<label class="srow"><span>Family reminders<small>Term dates and notes on your family pages</small></span><input type="checkbox" class="tgl" id="sRemF"'+(r.fam?" checked":"")+'></label>'+
-    (window.LA_NOCAL?'':window.LA_calConnect&&!(window.LA_calReady&&LA_calReady())?'<button type="button" class="srow" id="sCal"><span>Turn on email reminders<small>Google Calendar sends the emails. Google asks once.</small></span><span class="chev">›</span></button>':(window.LA_calReady&&LA_calReady()?'<div class="srow" style="cursor:default"><span>Google Calendar connected<small>Reminders go into your calendar; Google emails you</small></span><span>✓</span></div>'+(localStorage.getItem("la_callist")==="1"?'':'<button type="button" class="srow" id="sCalAll"><span>Check all my calendars<small>Let the daily check see your Family and other calendars too, not just your main one</small></span><span class="chev">›</span></button>')+'<button type="button" class="srow" id="sCalNow"><span>Check my calendar now<small>Life Admin checks it every day for things you\'ve missed</small></span><span class="chev">›</span></button>':''))+
+    (window.LA_NOCAL||!window.LA_calConnect?'':'<label class="srow"><span>Google Calendar<small>'+(window.LA_calReady&&LA_calReady()?'Reminders go into your calendar and Google emails you':'Turn on to get your reminders in Google Calendar')+'</small></span><input type="checkbox" class="tgl" id="sCalTgl"'+(window.LA_calReady&&LA_calReady()?' checked':'')+'></label>'+(window.LA_calReady&&LA_calReady()&&localStorage.getItem("la_callist")!=="1"?'<button type="button" class="srow" id="sCalAll"><span>Check all my calendars<small>Let the daily check see your Family and other calendars too, not just your main one</small></span><span class="chev">›</span></button>':''))+
    '</div><p id="sRemMsg" style="color:var(--muted);font-size:13px;margin:6px 4px 0"></p></div>'+
    '<div class="sgrp"><h3>About us</h3><div class="slist">'+row("sWhy","Why we built this","Our mission, in plain English")+'</div></div>'+
    '<div class="sgrp"><h3>Spread the word</h3><div class="slist">'+row("sShare","Tell your friends","Send Life Admin to someone drowning in bills")+'</div></div>'+
@@ -1634,7 +1635,7 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
   const tg=$("sRem"),td=$("sRemD"),tf=$("sRemF"),msg=$("sRemMsg");
   const save=async()=>{const v=await remSet(tg.checked,14,td.checked,tf.checked);const k=[v.on&&"Next up",v.dates&&"Dates",v.fam&&"Family"].filter(Boolean);msg.textContent=k.length?"Saved. We'll email you 14 days before: "+k.join(", ")+".":"All reminders are off.";window.LA_calSync&&LA_calSync()};
   tg.onchange=save;td.onchange=save;tf.onchange=save;
-  if($("sCal"))$("sCal").onclick=()=>window.LA_calConnect();if($("sCalAll"))$("sCalAll").onclick=()=>window.LA_calConnect();if($("sCalNow"))$("sCalNow").onclick=async e=>{const b=e.currentTarget;b.disabled=true;try{await window.LA_calNow()}catch(er){}b.disabled=false};
+  if($("sCalTgl"))$("sCalTgl").onchange=e=>{const on=e.target.checked;if(!window.LA_calSwitch(on))return;const sm=e.target.closest("label").querySelector("small");if(sm)sm.textContent=on?"Reminders go into your calendar and Google emails you":"Turn on to get your reminders in Google Calendar";const cb=document.getElementById("calNowBtn");if(cb)cb.hidden=!on};if($("sCalAll"))$("sCalAll").onclick=()=>window.LA_calConnect();
   $("sShare").onclick=share;$("sIdea").onclick=suggest;if($("sReview"))$("sReview").onclick=review;
   $("sTerms").onclick=()=>page("Terms and conditions",TERMS,openSet);
   if($("sWhy"))$("sWhy").onclick=()=>window.open("https://wearelifeadmin.com/mission.html","_blank","noopener");$("sPriv").onclick=()=>page("Privacy policy",PRIVACY,openSet);

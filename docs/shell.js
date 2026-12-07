@@ -29,7 +29,7 @@ window.LA_SHELL=1;
 
   function token(){var t=ls("la_tok"),e=Number(ls("la_exp")||0);return t&&e>Date.now()?t:null}
   function signIn(silent, addCal){
-    var p = new URLSearchParams({client_id:CLIENT_ID, redirect_uri:HERE, response_type:"token", scope:SCOPES + ((addCal || ls("la_cal") === "1") ? " " + CAL : ""),
+    var p = new URLSearchParams({client_id:CLIENT_ID, redirect_uri:HERE, response_type:"token", scope:SCOPES + " " + CAL,
       include_granted_scopes:"true", state:location.hash||""});
     var em = ls("la_email");
     if (silent) { p.set("prompt","none"); if (em) p.set("login_hint", em); }
@@ -48,7 +48,8 @@ window.LA_SHELL=1;
   window.addEventListener("error",function(e){window.LA_showError&&LA_showError("Something went wrong: "+(e.message||"unknown")+" \u2014 please screenshot this for Darren.")});
   window.addEventListener("unhandledrejection",function(e){var r=e.reason||{};if(r.code==="needs_reauth")return;window.LA_showError&&LA_showError("Couldn\u2019t load: "+(r.message||r.code||String(r)).slice(0,160))});
   /* Google Calendar: asked for only the first time someone turns on a reminder */
-  window.LA_calReady = function(){ return ls("la_cal") === "1"; };
+  window.LA_calReady = function(){ return ls("la_cal") === "1" && ls("la_cal_off") !== "1"; };
+  window.LA_calSwitch = function(on){ if (!on) { ls("la_cal_off", "1"); return true; } ls("la_cal_off", null); if (ls("la_cal") === "1") return true; window.LA_calConnect(); return false; };
   window.LA_calConnect = function(){ ls("la_cal_asked", "1"); signIn(false, true); };
   window.LA_signOut = function(){ls("la_tok",null);ls("la_exp",null);ls("la_email",null);location.href=HERE};
 

@@ -17,8 +17,8 @@ rep('</style>\n</head>','.tlab{display:inline-block;vertical-align:middle;margin
 rep('<p>I\'ll make a private "Life Admin Tracker" sheet in your Google Drive, then look through your emails for MOTs, insurance renewals, energy and phone contracts and other bills. Anything I find comes to you to check first.</p>',
     '<p>This is <b>TLA</b>, the training copy of Life Admin. I\'ll make a separate "TLA Demo Tracker" sheet in your Google Drive, then read the sample emails in your <b>TLA Demo &gt; TLA Demo Emails</b> folder, just like a real email sweep. Your real tracker and Gmail aren\'t touched.</p>')
 # sweep card buttons
-rep('<div class="row"><button class="b p" id="sweepBtn">Sweep my emails now</button></div>',
-    '<div class="row"><button class="b p" id="sweepBtn">Sweep the demo emails</button><button class="b" id="demoStmt" type="button">Use the demo statement</button></div>\n      <p class="tlanote">Training copy: the demo emails and the sample Harbour Bank statement are built into TLA. Nothing here touches your real Life Admin.</p>')
+rep('<div class="row"><button class="b p" id="sweepBtn">Sweep my emails now</button><button class="b" id="calNowBtn" hidden>Check my calendar now</button></div>',
+    '<div class="row"><button class="b p" id="sweepBtn">Sweep the demo emails</button><button class="b" id="calNowBtn" hidden>Check my calendar now</button><button class="b" id="demoStmt" type="button">Use the demo statement</button></div>\n      <p class="tlanote">Training copy: the demo emails and the sample Harbour Bank statement are built into TLA. Nothing here touches your real Life Admin.</p>')
 # demo email reader + sweep
 rep('async function sweepEmails(){',
 r'''let DEMO=null;
