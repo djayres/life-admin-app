@@ -90,3 +90,8 @@ Store listings for each: screenshots, short description, icon.
 - Guest page: wearelifeadmin.com/l.html#<id> (no sign-in; asks their first name once).
 - Lists live in a Cloudflare Worker + Durable Object: worker/ in this repo, deployed by .github/workflows/deploy-worker.yml to api.wearelifeadmin.com. Owner's list ids and delete keys are in the tracker tab "Share lists".
 - NEEDS: repository secret CLOUDFLARE_API_TOKEN (Darren creates it in Cloudflare, "Edit Cloudflare Workers" template, account + wearelifeadmin.com zone; pastes it into GitHub > Settings > Secrets and variables > Actions). Then re-run "Deploy share-list server". The same Worker can then also do Share me auto-accept.
+
+## Google verification (7 Dec 2026)
+- SUBMITTED 7 Dec 11:44. Branding verified (name, teal LA logo, homepage, privacy). App published to Production. Data access (calendar.events, the only sensitive scope; calendarlist.readonly counted non-sensitive) under review. Demo video: https://youtu.be/w_jRjJA6vCA (unlisted). Justification text saved in the console.
+- Waiting on Google: watch djayres1@gmail.com for questions from Google's review team and reply quickly. Don't change scopes, domain or branding while it's under review.
+- Next: restyle the sign-in screen (still the old orange look) to the white design.
