@@ -1643,10 +1643,10 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
 
  function wipe(){
   const box=$("wipeBox");box.hidden=!box.hidden;if(box.hidden)return;
-  box.innerHTML='<div class="wipebox"><b>Delete everything in your tracker?</b><p style="color:var(--muted);margin:6px 0 0">This empties your Life Admin tracker: every renewal, bill, note, present and date. It can\'t be undone. Your saved documents stay in your Google Drive folder until you delete them there.</p><input id="wipeTxt" autocomplete="off" placeholder="Type D to confirm" maxlength="6" autocapitalize="characters"><button class="go" id="wipeGo" disabled>Delete all my data</button> <button class="b" id="wipeNo" type="button">Cancel</button><p id="wipeMsg" style="color:var(--muted);margin:8px 0 0"></p></div>';
+  box.innerHTML='<div class="wipebox"><b>Delete everything in your tracker?</b><p style="color:var(--muted);margin:6px 0 0">This empties your Life Admin tracker: every renewal, bill, note, present and date. It can\'t be undone. Your saved documents stay in your Google Drive folder until you delete them there.</p><input id="wipeTxt" autocomplete="off" placeholder="Type DELETE to confirm"><button class="go" id="wipeGo" disabled>Delete all my data</button> <button class="b" id="wipeNo" type="button">Cancel</button><p id="wipeMsg" style="color:var(--muted);margin:8px 0 0"></p></div>';
   box.scrollIntoView({block:"center"});
   const t=$("wipeTxt"),g=$("wipeGo"),m=$("wipeMsg");
-  t.addEventListener("input",()=>{g.disabled=!/^(D|DELETE)$/.test(t.value.trim().toUpperCase())});
+  t.addEventListener("input",()=>{g.disabled=t.value.trim().toUpperCase()!=="DELETE"});
   $("wipeNo").onclick=()=>{box.hidden=true};
   g.onclick=async()=>{
    const a=api();if(!a.sheet||!a.mcp){m.textContent="Can't reach your tracker right now. Try again in a moment.";return}
