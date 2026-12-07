@@ -1051,7 +1051,7 @@ function buildPeople(){const ps=peopleList();if(ps.join("|")===PEOPLE.join("|")&
  {const ab=document.createElement("button");ab.setAttribute("role","tab");ab.setAttribute("aria-selected","false");ab.dataset.i=BASE.length+2;ab.dataset.pt="1";ab.textContent="Our ad";nav.appendChild(ab);
   const as=document.createElement("section");as.className="page";as.dataset.pt="1";as.innerHTML='<div class="inner adpg"><h2 class="pname">Our ad</h2><p class="adlead">Carrying the mental load? <i>Hand it over.</i></p><video class="advid" src="ad2.mp4?v=3" poster="ad2-poster.jpg" controls playsinline preload="none"></video><p class="note">Our new advert. Still a work in progress.</p><p class="adlead">Life is chaotic. <i>We\u2019ve got you.</i></p><video class="advid" src="ad.mp4" poster="ad-poster.jpg" controls playsinline preload="none"></video><p class="note">Our very first advert. If it made you smile, pass Life Admin on to someone whose admin is all over the place.</p><button class="b adshare" type="button">Share Life Admin</button></div>';pages.appendChild(as);
   as.querySelector(".adshare").onclick=()=>{const s=document.getElementById("shareBtn");if(s)s.click()};}
- tabs=[...document.querySelectorAll("nav button")];names=BASE.concat(["family","settings","ad"]);
+ document.querySelectorAll("section[data-pt]").forEach((c,j)=>c.dataset.li=BASE.length+j);tabOrder();names=BASE.concat(["family","settings","ad"]);
  if(window.LA_renderSettings)window.LA_renderSettings();}
 function renderFamily(){buildPeople();
  PEOPLE.forEach((p,i)=>{const N=D.notes.slice(1).map((r,j)=>({r,row:j+2})).filter(x=>x.r[0]===p&&String(x.r[1]||"").trim());N.reverse();
@@ -1515,8 +1515,14 @@ document.addEventListener("change",async ev=>{const inp=ev.target;if(!inp.datase
 /* ---------- tabs ---------- */
 const pages=$("pages");let tabs=[...document.querySelectorAll("nav button")],names=["next","costs","review","docs","dates","lists"];
 function mark(i){if(window.__wtPtEl)window.__wtPtEl.style.visibility=i===0?"":"hidden";if(i===2)setTimeout(()=>{if((D.stamp||[]).some(r=>r[0]==="Emails"&&r[1]))wtSet("check")},1500);tabs.forEach((b,j)=>b.setAttribute("aria-selected",j===i));try{const t=tabs[i],nv=t.parentNode,a=t.getBoundingClientRect(),n=nv.getBoundingClientRect();nv.scrollTo({left:Math.max(0,nv.scrollLeft+a.left-n.left-(n.width-a.width)/2),behavior:"smooth"})}catch{}}
-function go(i,instant){pages.scrollTo({left:pages.children[i].offsetLeft-pages.children[0].offsetLeft,behavior:instant?"auto":"smooth"});mark(i);try{history.replaceState(null,"","#"+names[i])}catch{}}
-let st;pages.addEventListener("scroll",()=>{clearTimeout(st);st=setTimeout(()=>{const i=Math.round(pages.scrollLeft/pages.clientWidth);mark(i);try{history.replaceState(null,"","#"+names[i])}catch{}},80)});
+[...pages.children].forEach((c,j)=>{if(c.dataset.li===undefined)c.dataset.li=j});
+/* Costs and Docs sit after Family (7 Dec): the tabs keep their numbers, only where they show moves */
+function tabOrder(){const nav=$("nav");const fb=nav.querySelector('button[data-i="'+BASE.length+'"]'),fs=pages.querySelector('section[data-li="'+BASE.length+'"]');
+ if(fb&&fs){let ab=fb,as=fs;[1,3].forEach(i=>{const b=nav.querySelector('button[data-i="'+i+'"]'),c=pages.querySelector('section[data-li="'+i+'"]');if(b&&c){ab.after(b);as.after(c);ab=b;as=c}})}
+ tabs=[...nav.querySelectorAll("button")].sort((a,b)=>a.dataset.i-b.dataset.i)}
+function secAt(i){return pages.querySelector('section[data-li="'+i+'"]')||pages.children[i]}
+function go(i,instant){pages.scrollTo({left:secAt(i).offsetLeft-pages.children[0].offsetLeft,behavior:instant?"auto":"smooth"});mark(i);try{history.replaceState(null,"","#"+names[i])}catch{}}
+let st;pages.addEventListener("scroll",()=>{clearTimeout(st);st=setTimeout(()=>{const v=Math.round(pages.scrollLeft/pages.clientWidth),vc=pages.children[v],i=vc&&vc.dataset.li!==undefined?+vc.dataset.li:v;mark(i);try{history.replaceState(null,"","#"+names[i])}catch{}},80)});
 document.addEventListener("keydown",e=>{const i=tabs.findIndex(b=>b.getAttribute("aria-selected")==="true");if(e.key==="ArrowRight"&&i<tabs.length-1)go(i+1);if(e.key==="ArrowLeft"&&i>0)go(i-1)});
 
 /* ---------- boot ---------- */
