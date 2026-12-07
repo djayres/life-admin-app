@@ -1620,10 +1620,10 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
 
  function wipe(){
   const box=$("wipeBox");box.hidden=!box.hidden;if(box.hidden)return;
-  box.innerHTML='<div class="wipebox"><b>Delete everything and reset TLA?</b><p style="color:var(--muted);margin:6px 0 0">This empties the TLA Demo Tracker, moves it to your Drive bin and resets TLA, so the welcome screens and Set me up start again for the next demo. Your real Life Admin isn\'t touched. The demo emails and statement are built into TLA, ready for next time.</p><input id="wipeTxt" autocomplete="off" placeholder="Type DELETE to confirm"><button class="go" id="wipeGo" disabled>Delete all my data</button> <button class="b" id="wipeNo" type="button">Cancel</button><p id="wipeMsg" style="color:var(--muted);margin:8px 0 0"></p></div>';
+  box.innerHTML='<div class="wipebox"><b>Delete everything and reset TLA?</b><p style="color:var(--muted);margin:6px 0 0">This empties the TLA Demo Tracker, moves it to your Drive bin and resets TLA, so the welcome screens and Set me up start again for the next demo. Your real Life Admin isn\'t touched. The demo emails and statement are built into TLA, ready for next time.</p><input id="wipeTxt" autocomplete="off" placeholder="Type D to confirm" maxlength="6" autocapitalize="characters"><button class="go" id="wipeGo" disabled>Delete all my data</button> <button class="b" id="wipeNo" type="button">Cancel</button><p id="wipeMsg" style="color:var(--muted);margin:8px 0 0"></p></div>';
   box.scrollIntoView({block:"center"});
   const t=$("wipeTxt"),g=$("wipeGo"),m=$("wipeMsg");
-  t.addEventListener("input",()=>{g.disabled=t.value.trim().toUpperCase()!=="DELETE"});
+  t.addEventListener("input",()=>{g.disabled=!/^(D|DELETE)$/.test(t.value.trim().toUpperCase())});
   $("wipeNo").onclick=()=>{box.hidden=true};
   g.onclick=async()=>{
    const a=api();if(!a.sheet||!a.mcp){m.textContent="Can't reach your tracker right now. Try again in a moment.";return}
