@@ -6,7 +6,10 @@ Darren doesn't think the email check is working properly. Review the whole email
 - 5 Dec, part 2 done: automatic sweep built as a scheduled Claude task "Life Admin morning email sweep", every day at 06:37 UK. Same searches as the app plus a school-events search (nativity, concerts, trips, parents' evening); new finds go to To review, Status "Emails" and "Next check" update, Change log gets a line. Skips if he already swept by hand that day. Darren's tracker only for now (not other users).
 - Was still to do: the brief Claude chat screen before the app is Claude's own way of opening an app link and can't be removed from our side. The proper fix is a sweep that runs by itself (e.g. a scheduled Claude task each morning writing into the tracker), so nobody has to open anything. Discuss with Darren.
 
-## NEXT JOB (Darren, 3 Dec): Share me auto-accept on WhatsApp: Share me auto-accept on WhatsApp
+## DONE 7 Dec (v1.18): Share me auto-accept
+Share me messages (WhatsApp and email) now carry "Tap here to say yes" https://api.wearelifeadmin.com/y/<id>. The page offers Yes / Not this time, then I've done it. The app checks answers on open, every minute while open, and when you come back to it: card turns green ("Jo's got it"), pink ("Jo can't this time", with Ask someone else), or ticked ("Jo sorted it"). Worker: AskDO in worker/src/index.js. Older shares without a link still use the manual "said yes".
+
+## (was) NEXT JOB (Darren, 3 Dec): Share me auto-accept on WhatsApp
 Goal: Jo says yes and the card turns green on its own, no "said yes" tap.
 Plan:
 1. Share me message (WhatsApp and email) gets a short link: "Tap here to say yes: wearelifeadmin.com/y/k7x2" (short, so it isn't ugly).

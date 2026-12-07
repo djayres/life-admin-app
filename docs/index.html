@@ -171,6 +171,7 @@ a.b{border-radius:999px;background:var(--sand);border-color:var(--sand)}
 .sw .ic{background:var(--ok)}
 .mic{background:linear-gradient(145deg,#4cc13a,#17853d)!important}
 .tell{background:linear-gradient(135deg,#0f3d24,#17853d)!important;border-radius:26px}.tell h2{color:#fff;font-size:24px}.tell button{background:var(--lime)!important;color:var(--deep)!important}
+.shb.no{background:#fdeef3;color:#a3264f}.edbtn.no{border-color:#f3c3d3}
 .lsintro{font:300 17px/1.5 Inter,system-ui,sans-serif;color:#333;margin:0 0 10px}.lsintro.sub{font-size:15px;color:#666;margin-bottom:18px}.lsh{font:500 13px Inter,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:#888;margin:26px 4px 10px}.lscard{display:flex;flex-direction:column;align-items:flex-start;position:relative;width:100%;text-align:left;background:#fff;border:1px solid #eee;border-radius:20px;padding:16px 44px 16px 18px;margin:0 0 10px;cursor:pointer;font:inherit;color:#111;box-shadow:0 2px 10px rgba(0,0,0,.03)}.lscard b{font:500 19px/1.25 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em}.lscard span{color:#777;font-weight:300;font-size:14px;margin-top:3px}.lscard i{position:absolute;right:18px;top:50%;transform:translateY(-50%);font-style:normal;font-size:24px;color:#bbb}.lsnone{color:#888;font-weight:300;text-align:center;margin:28px 0}
 .famcard{position:relative;overflow:hidden;border-radius:26px;background:linear-gradient(135deg,#fff3c4,#fde3d3 55%,#fbe7ef);padding:20px;margin:24px 0 14px}
 .famcard h3{margin:0 0 4px;font:800 24px "Inter Tight",sans-serif;letter-spacing:-.04em;color:var(--deep)}.famcard p{margin:0 0 14px;color:var(--muted);font-size:14px;max-width:70%}
@@ -1139,7 +1140,7 @@ document.addEventListener("click",async e=>{const t=e.target.closest("[data-lsop
  if(t.id==="lsGo"){const inp=$("lsNew"),v=inp.value.trim(),m=$("lsMsg");if(!v){inp.focus();m.textContent="Give your list a name first.";return}
   t.disabled=true;m.textContent="";try{const l=await lsStart(v);inp.value="";lsOpen(l.id)}catch(er){m.textContent=/fetch|network/i.test(er.message||"")?"Couldn't reach Share list. Check your signal and try again.":"Couldn't start the list: "+(er.message||er)}t.disabled=false}});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&e.target.id==="lsNew"){e.preventDefault();$("lsGo").click()}});
-function render(){renderLight();try{if(!LSOPEN)renderLists()}catch(e){}if(window.LA_SHELL&&!window.LA_CLAUDE_URL&&!sample){const sb=$("sweepBtn");if(sb)sb.textContent="Emails checked automatically"}renderWT();renderNext();renderCosts();renderReview();renderExtras();renderFamily();renderDates();calSoon()}
+function render(){renderLight();setTimeout(()=>askPoll(),1500);try{if(!LSOPEN)renderLists()}catch(e){}if(window.LA_SHELL&&!window.LA_CLAUDE_URL&&!sample){const sb=$("sweepBtn");if(sb)sb.textContent="Emails checked automatically"}renderWT();renderNext();renderCosts();renderReview();renderExtras();renderFamily();renderDates();calSoon()}
 /* ---------- Google Calendar reminders: Google emails 14 days before ---------- */
 let CALBUSY=false,CALT=0;
 function calOn(){return !!(window.LA_calReady&&LA_calReady())}
@@ -1259,16 +1260,39 @@ async function stopRen(row,btn){const r=D.ren[row-1];btn.disabled=true;const pre
  try{await renPut(row,[["I",8,"Ended "+uk(new Date())]]);LASTUNDO={row,prev};OPEN.delete(row);REDIT.delete(row);Promise.resolve(log("Stopped tracking",r[0])).catch(()=>{});render();
   snack(`<span>Stopped tracking. It's at the bottom if you need it.</span><button data-undo="1">Undo</button>`)}catch(e){btn.disabled=false;flash(errText(e,GS))}}
 async function backRen(row,btn){btn.disabled=true;try{await renPut(row,[["I",8,""]]);render();flash("Tracking again.")}catch(e){btn.disabled=false;flash(errText(e,GS))}}
+/* ---------- Share me answers: a tap-to-say-yes link (api.wearelifeadmin.com/y/<id>) turns the card green by itself ---------- */
+const ASKAPI=window.LA_LISTS_API||"https://api.wearelifeadmin.com";
+const askUrl=id=>ASKAPI+"/y/"+id;
+async function askMake(k,row,who){try{const t=String(itemTitle(k,row)||""),l=String(itemLine(k,row)||"");let d=l.startsWith(t)?l.slice(t.length).replace(/^[\s,:·-]+/,""):l;d=d.charAt(0).toUpperCase()+d.slice(1);
+ const r=await fetch(ASKAPI+"/asks",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title:t,detail:d,from:firstName()||"Someone",to:who})});const j=await r.json();return r.ok&&j.id?j.id:""}catch(e){return""}}
+function askDrop(id){try{fetch(ASKAPI+"/asks/"+id,{method:"DELETE"}).catch(()=>{})}catch(e){}}
+let ASKAT=0,ASKBUSY=false;
+async function askPoll(force){if(ASKBUSY||!SHEET||(!force&&Date.now()-ASKAT<45000))return;ASKAT=Date.now();
+ const open=[];["ren","fam","rev","notes"].forEach(k=>(D[k]||[]).forEach((r,i)=>{if(i===0)return;const s=shGet(k,i+1);if(s&&s.ak&&s.st!=="done")open.push({k,row:i+1,s})}));
+ if(!open.length)return;ASKBUSY=true;
+ try{const r=await fetch(ASKAPI+"/asks?ids="+open.map(o=>o.s.ak).join(","),{cache:"no-store"});if(!r.ok)return;const st=await r.json();let changed=0,news=[];
+  for(const o of open){const a=st[o.s.ak];if(!a)continue;const s=Object.assign({},o.s),iso=t=>t?new Date(t).toISOString():new Date().toISOString();
+   if(a.status==="yes"&&s.st!=="acc"){s.st="acc";s.acc=iso(a.at);news.push(s.who+" has got "+itemTitle(o.k,o.row))}
+   else if(a.status==="done"){s.st="done";s.dn=iso(a.doneAt);if(!s.acc)s.acc=iso(a.at);news.push(s.who+" sorted "+itemTitle(o.k,o.row)+" ✓")}
+   else if(a.status==="no"&&s.st!=="no"){s.st="no";news.push(s.who+" can't do "+itemTitle(o.k,o.row)+" this time")}
+   else if(a.status==="open"&&s.st!=="off"&&s.st!=="done"){s.st="off"}
+   else continue;
+   try{await shSet(o.k,o.row,s);changed++;Promise.resolve(log("Share answer",news[news.length-1]||"")).catch(()=>{})}catch(e){}}
+  if(changed){render();if(news.length)flash(news.slice(0,2).join(". ")+".")}}
+ catch(e){}finally{ASKBUSY=false}}
+setInterval(()=>{if(document.visibilityState==="visible")askPoll()},60000);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")askPoll(true)});
 /* ---------- Share me + edit menu ---------- */
 const SHC={ren:15,fam:9,rev:11,notes:4},SHL={ren:"P",fam:"J",rev:"L",notes:"E"},SHT={ren:"ren",fam:"fam",rev:"rev"};
-function shGet(k,row){const v=String(((D[k]||[])[row-1]||[])[SHC[k]]||"");if(!v)return null;const p=v.split("|");return{st:p[0],who:p[1]||"",em:p[2]||"",at:p[3]||"",acc:p[4]||"",dn:p[5]||""}}
-async function shSet(k,row,o){const v=o?[o.st,o.who,o.em,o.at,o.acc||"",o.dn||""].join("|"):"";await put(q(TABS[k])+"!"+SHL[k]+row,[[v]]);const r=D[k][row-1];while(r.length<=SHC[k])r.push("");r[SHC[k]]=v}
+function shGet(k,row){const v=String(((D[k]||[])[row-1]||[])[SHC[k]]||"");if(!v)return null;const p=v.split("|");return{st:p[0],who:p[1]||"",em:p[2]||"",at:p[3]||"",acc:p[4]||"",dn:p[5]||"",ak:p[6]||""}}
+async function shSet(k,row,o){const v=o?[o.st,o.who,o.em,o.at,o.acc||"",o.dn||"",o.ak||""].join("|"):"";await put(q(TABS[k])+"!"+SHL[k]+row,[[v]]);const r=D[k][row-1];while(r.length<=SHC[k])r.push("");r[SHC[k]]=v}
 const shWhen=s=>{const d=new Date(s);return isNaN(d)?"":d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})+", "+d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})};
 function shBadge(k,row){const s=shGet(k,row);if(!s)return"";
  if(s.st==="done")return`<span class="shb ok">✓ ${esc(s.who)} sorted it${s.dn?" · "+shWhen(s.dn):""}</span>`;
  if(s.st==="acc")return`<span class="shb ok">${esc(s.who)}'s got it${s.acc?" · "+shWhen(s.acc):""}</span>`;
+ if(s.st==="no")return`<span class="shb no">${esc(s.who)} can't this time</span>`;
  return`<span class="shb wait">Shared with ${esc(s.who)} · waiting</span>`}
-function shCls(k,row){const s=shGet(k,row);return!s?"":s.st==="off"?" wait":" ok"}
+function shCls(k,row){const s=shGet(k,row);return!s?"":s.st==="off"?" wait":s.st==="no"?" no":" ok"}
 const EDI='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg>';
 function edBtn(k,row,label){return`<button class="edbtn${shCls(k,row)}" data-emenu="${k}:${row}" aria-label="Edit ${esc(label)}">${EDI}<span>Edit</span></button>`}
 function itemTitle(k,row){const r=(D[k]||[])[row-1]||[];return k==="notes"?(r[0]+": "+r[1]):k==="ren"?r[0]:k==="rev"?r[1]:(r[0]+(r[1]?" · "+r[1]:""))}
@@ -1289,6 +1313,7 @@ function menuFor(k,row){const s=shGet(k,row),t=esc(itemTitle(k,row));let h=`<p c
  if(k==="notes"){const n=noteDates(row).length,on=noteRems(row).length;h+=eOpt(`ned:notes:${row}`,EDI,"Edit","Change the heading or what it says")+(on?eOpt(`nrem:notes:${row}`,"⏰",`Reminders on (${on})`,"Tap to turn them off"):n?eOpt(`nrem:notes:${row}`,"⏰","Remind me 14 days before",`Puts the ${n} date${n>1?"s":""} in Dates. Google emails you`):"")}
  if(!s)h+=eOpt(`share:${k}:${row}`,"🤝","Share me","Ask someone to take this off your plate","sh");
  else if(s.st==="off")h+=eOpt(`acc:${k}:${row}`,"✓",`${esc(s.who)} said yes`,"Turns it green","sh")+eOpt(`nudge:${k}:${row}`,"✉",`Nudge ${esc(s.who)}`,"Send it again")+eOpt(`unshare:${k}:${row}`,"↩","Take it back","Stop sharing");
+ else if(s.st==="no")h+=eOpt(`reshare:${k}:${row}`,"🤝","Ask someone else","Share me with another person","sh")+eOpt(`unshare:${k}:${row}`,"↩","Keep it myself","Clear the share");
  else if(s.st==="acc")h+=eOpt(`shdone:${k}:${row}`,"✓",`${esc(s.who)}'s done it`,"Shows a tick","sh")+eOpt(`unshare:${k}:${row}`,"↩","Take it back","Stop sharing");
  else h+=eOpt(`unshare:${k}:${row}`,"↩","Clear the share","");
  h+=eOpt(`tolist:${k}:${row}`,"📋","Send to Share list","Make it a shared list, or add it to one");
@@ -1304,11 +1329,11 @@ function shLink(k,row,note){const t=String(itemTitle(k,row)||""),full=String(ite
  const o={f:firstName()||"",e:(localStorage.getItem("la_email")||""),t:t,b:body,n:note||""};
  const enc=btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
  const base=/wearelifeadmin\.com$/.test(location.hostname)?location.origin+"/":"https://wearelifeadmin.com/";return base+"s.html#"+enc}
-function shMail(k,row,who,em,note){const me=firstName()||"me";const sub="Can you take this one? "+itemTitle(k,row);
- const body=`Hi ${who},\n\n${note?note+"\n\n":""}Could you take this off my plate?\n\n${itemLine(k,row)}\n\nPlease reply to this email to say yes, and it's yours.\n\nThanks,\n${me}\n\n(Sent with Life Admin, wearelifeadmin.com)`;
+function shMail(k,row,who,em,note,ak){const me=firstName()||"me";const sub="Can you take this one? "+itemTitle(k,row);
+ const body=`Hi ${who},\n\n${note?note+"\n\n":""}Could you take this off my plate?\n\n${itemLine(k,row)}\n\n${ak?"Tap here to say yes (or not this time): "+askUrl(ak):"Please reply to this email to say yes, and it's yours."}\n\nThanks,\n${me}\n\n(Sent with Life Admin, wearelifeadmin.com)`;
  const a=document.createElement("a");a.href="mailto:"+encodeURIComponent(em)+"?subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(body);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()}
-function shWa(k,row,who,note){const me=firstName()||"me";
- const txt=`Hi ${who}, ${note?note+" ":""}could you take this off my plate?\n\n*${itemTitle(k,row)}*\n${(()=>{const t=String(itemTitle(k,row)),l=String(itemLine(k,row));let b=l.startsWith(t)?l.slice(t.length).replace(/^[\s,:·-]+/,""):l;return b.charAt(0).toUpperCase()+b.slice(1)})().slice(0,700)}\n\nJust reply yes and it's yours. Thanks, ${me} 💚\n(Sent with Life Admin)`;
+function shWa(k,row,who,note,ak){const me=firstName()||"me";
+ const txt=`Hi ${who}, ${note?note+" ":""}could you take this off my plate?\n\n*${itemTitle(k,row)}*\n${(()=>{const t=String(itemTitle(k,row)),l=String(itemLine(k,row));let b=l.startsWith(t)?l.slice(t.length).replace(/^[\s,:·-]+/,""):l;return b.charAt(0).toUpperCase()+b.slice(1)})().slice(0,700)}\n\n${ak?"Tap here to say yes 👇\n"+askUrl(ak):"Just reply yes and it's yours."}\n\nThanks, ${me} 💚\n(Sent with Life Admin)`;
  location.href="https://wa.me/?text="+encodeURIComponent(txt)}
 let EUNDO=null;
 function noteTag(row){const r=D.notes[row-1]||[];return"From "+r[0]+"'s note: "+r[1]}
@@ -1346,8 +1371,9 @@ async function eAct(t){const [act,k,rs]=t.dataset.eact.split(":"),row=+rs;
  t.disabled=true;
  if(act==="fin"){const r=D.ren[row-1],prev=[["I",8,r[8]||""]];await renPut(row,[["I",8,"Finished "+uk(new Date())]]);LASTUNDO={row,prev};OPEN.delete(row);sheetClose();Promise.resolve(log("All done",r[0])).catch(()=>{});render();snack(`<span>All done. It's in Finished at the bottom.</span><button data-undo="1">Undo</button>`);return}
  if(act==="acc"||act==="shdone"){const s=shGet(k,row);s.st=act==="acc"?"acc":"done";if(act==="acc")s.acc=new Date().toISOString();else s.dn=new Date().toISOString();await shSet(k,row,s);sheetClose();Promise.resolve(log(act==="acc"?"Share accepted":"Shared task done",s.who+": "+itemTitle(k,row))).catch(()=>{});render();flash(act==="acc"?s.who+"'s got it.":"Nice one, "+s.who+".");return}
- if(act==="nudge"){const s=shGet(k,row);sheetClose();shMail(k,row,s.who,s.em,"Just a nudge on this one.");t.disabled=false;return}
- if(act==="unshare"){const s=shGet(k,row);await shSet(k,row,null);sheetClose();Promise.resolve(log("Share taken back",(s&&s.who||"")+": "+itemTitle(k,row))).catch(()=>{});render();flash("Back with you.");return}
+ if(act==="nudge"){const s=shGet(k,row);sheetClose();(s.em?shMail(k,row,s.who,s.em,"Just a nudge on this one.",s.ak):shWa(k,row,s.who,"Just a nudge on this one.",s.ak));t.disabled=false;return}
+ if(act==="reshare"){const s=shGet(k,row);try{await shSet(k,row,null)}catch(e){}if(s&&s.ak)askDrop(s.ak);return shareFor(k,row)}
+ if(act==="unshare"){const s=shGet(k,row);await shSet(k,row,null);if(s&&s.ak)askDrop(s.ak);sheetClose();Promise.resolve(log("Share taken back",(s&&s.who||"")+": "+itemTitle(k,row))).catch(()=>{});render();flash("Back with you.");return}
  if(act==="del"){if(t.dataset.sure!=="1"){t.dataset.sure="1";t.querySelector("b").textContent="Tap again to delete";t.disabled=false;return}
   const r=(D[k][row-1]||[]).slice(),n=Math.max(r.length,SHC[k]+1),blank=Array(n).fill("");const L=String.fromCharCode(64+n);
   {const cid=String(r[k==="fam"?8:k==="ren"?14:99]||"").split("|")[0];if(cid&&k!=="rev")try{await call(GC,"delete_event",{eventId:cid})}catch(e){}}
@@ -1360,7 +1386,7 @@ async function shSend(btn){const [k,rs]=btn.dataset.shsend.split(":"),row=+rs;co
  const via=btn.dataset.via||"em";
  if(via==="em"&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){say("Add their email, or send it on WhatsApp instead.");return}
  btn.disabled=true;if(em)try{const m=window.__shm||{};m[who]=em;localStorage.setItem("la_shmail",JSON.stringify(m))}catch(e){}
- try{await shSet(k,row,{st:"off",who,em,at:new Date().toISOString()});if(via==="wa")shWa(k,row,who,note);else shMail(k,row,who,em,note);sheetClose();Promise.resolve(log("Shared",who+": "+itemTitle(k,row))).catch(()=>{});render();flash("Sent to "+who+". It turns green when they say yes.")}catch(e){btn.disabled=false;say(errText(e,GS))}}
+ try{const ak=await askMake(k,row,who);await shSet(k,row,{st:"off",who,em,at:new Date().toISOString(),ak});if(via==="wa")shWa(k,row,who,note,ak);else shMail(k,row,who,em,note,ak);sheetClose();Promise.resolve(log("Shared",who+": "+itemTitle(k,row))).catch(()=>{});render();flash("Sent to "+who+". It turns green by itself when they tap yes.")}catch(e){btn.disabled=false;say(errText(e,GS))}}
 async function sorted(row,btn){btn.disabled=true;const v="Sorted "+uk(new Date());
  try{await put(q(TABS.ren)+"!I"+row,[[v]]);D.ren[row-1][8]=v;render()}catch(e){btn.disabled=false;flash(errText(e,GS))}}
 document.addEventListener("click",ev=>{{const c=ev.target.closest&&ev.target.closest("[data-qfold]");if(c&&!ev.target.closest(".edbtn,input,textarea,[data-dec],a,.shb")){const r=+c.dataset.qfold;QOPEN.has(r)?QOPEN.delete(r):QOPEN.add(r);renderReview();return}}const t=ev.target.closest("button");if(!t)return;
@@ -1497,7 +1523,7 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
  const TEXT="I use Life Admin to run my finances. It finds every renewal, bill and subscription for me and tells me before anything auto-renews at a rip-off price. Try it:";
  const FEEDBACK="hello@wearelifeadmin.com";
  const REVIEW_URL=""; // set once the app has a Google Play / App Store listing
- const VERSION="1.17";
+ const VERSION="1.18";
  const $=id=>document.getElementById(id);
  const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}};
  const esc=t=>String(t||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));

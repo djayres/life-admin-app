@@ -108,6 +108,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:26px 22px 40p
 <li><b>In your Google account.</b> Your tracker, documents and reminders are kept in your own Google Drive, Sheets and Calendar. The app talks directly from your device to Google. It does not pass through, and is not copied to, any server of ours.</li>
 <li><b>On your device.</b> The app keeps a few settings in your browser's storage: your sign-in (a short-lived Google access token, never your password), your first name for the greeting, your reminder choices and where you are in the setup steps.</li>
 <li><b>Share lists.</b> If you start a Share list, that list (its name, what's on it, comments, and the first names of the people taking part) is kept on our small server at Cloudflare so the people you invite can see it. Anyone with the list's link can read and add to it, so don't put private details like bank numbers on a list. Deleting the list removes it for everyone.</li>
+<li><b>Share me answers.</b> When you Share me something, a short "tap to say yes" link is made so the person can answer without an account. Our small Cloudflare server keeps the item's name and short details, both first names, and their answer (yes, not this time, or done). Taking the share back deletes it.</li>
 <li><b>Nowhere else.</b> Apart from Share lists, we have no database of users or their information.</li>
 </ul>
 
@@ -116,7 +117,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:26px 22px 40p
 <ul>
 <li><b>Google</b>, because it is stored in your own Google account.</li>
 <li><b>Anthropic (Claude)</b>, only when you choose to use an AI feature, and only the document or emails you ask it to read. See <a href="#ai">section 7</a>.</li>
-<li><b>Cloudflare</b>, which runs the small server that holds Share lists, and only those lists.</li>
+<li><b>Cloudflare</b>, which runs the small server that holds Share lists and Share me answers, and only those.</li>
 <li><b>Anyone the law requires</b>, if we are legally required to, or to protect you or others from harm or fraud.</li>
 </ul>
 <p>If Life Admin is ever sold or merged, we will tell you first, and this policy will continue to apply to your information.</p>

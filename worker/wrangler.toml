@@ -8,6 +8,14 @@ routes = [{ pattern = "api.wearelifeadmin.com", custom_domain = true }]
 name = "LIST"
 class_name = "ListDO"
 
+[[durable_objects.bindings]]
+name = "ASK"
+class_name = "AskDO"
+
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["ListDO"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["AskDO"]
