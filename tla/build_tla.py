@@ -73,7 +73,7 @@ tail='''<script>
   banner('<b>Get the Life Admin app</b><br>Install it on your phone: full screen, with its own icon.<br><button class="inst">Install</button>');
   bar.querySelector(".inst").onclick=function(){deferred.prompt();deferred.userChoice.then(function(){bar&&bar.remove();bar=null})}});
  window.addEventListener("appinstalled",function(){if(bar)bar.remove();bar=null});
- setTimeout(function(){if(!sa&&!deferred&&!ls("la_a2hs"))banner(ios?"<b>Get the Life Admin app</b><br>Tap <b>Share</b> (square with arrow) then <b>Add to Home Screen</b>.":(/Edg\\//.test(navigator.userAgent)?"<b>Get the Life Admin app</b><br>Click Edge’s <b>⋯</b> menu, then <b>More tools</b> → <b>Apps</b> → <b>Install this site as an app</b>.":"<b>Get the Life Admin app</b><br>Tap Chrome’s <b>⋮</b> menu then <b>Add to Home screen</b> / <b>Install app</b>."))},2500);
+ setTimeout(function(){if(!sa&&!deferred&&!ls("la_a2hs"))banner((ios?"<b>Get the Life Admin app</b><br>Tap <b>Share</b> (square with arrow) then <b>Add to Home Screen</b>.":(/Edg\\//.test(navigator.userAgent)?"<b>Get the Life Admin app</b><br>Click Edge’s <b>⋯</b> menu, then <b>More tools</b> → <b>Apps</b> → <b>Install this site as an app</b>.":"<b>Get the Life Admin app</b><br>Tap Chrome’s <b>⋮</b> menu then <b>Add to Home screen</b> / <b>Install app</b>."))+"<br><small style='opacity:.75'>Already installed? Open Life Admin from your home screen instead.</small>")},2500);
  if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
  var v=document.getElementById("vault");if(v&&window.LA_signOut){var b=document.createElement("button");b.className="signout";b.textContent="Sign out";b.onclick=window.LA_signOut;v.parentNode.appendChild(b)}
 })();

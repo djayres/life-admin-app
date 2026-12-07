@@ -31,11 +31,13 @@ Updated 1 Dec 2026. Backup point: `version-9/` (v1.9, last apricot look). Every 
 - Storm & mink restyle (1 Dec) tried and rolled back: Darren felt it knocked the fun out. Keep the warmth; any future polish should be lighter-touch.
 - **New layout (parked 1 Dec)**: "Life, sorted." headline, next-7-days strip, big Coming up card (Done + Hand it over), Money / Family / To check tiles, bottom tab bar Today · Money · ＋ · Family · You. Dress in storm & mink, not the bright mock-up colours.
 - **Share me (was Hand it over)** (1 Dec idea): link one partner; offer a single card or family date; they accept (card turns mint green, shows who and when); they mark it done (you see that too). Nobody sees anything you haven't offered. Likely built on a Google Calendar invite + a small shared "Handovers" sheet, so no server.
-- **Voice reminders (important):** hold down a mic button anywhere in the app and say e.g. "remind me to book an MOT for my wife's car"; it becomes a reminder/to-do (who, what, when), filed in the right place. Build in TLA too.
+- DONE 7 Dec (v1.19): voice reminders: "Remind me" button on Light admin and a mic on Dates. Say it, check it, save; it goes in Dates (Kind Reminder) and, with Calendar on, Google alerts you on the day at that time.
+- (was) **Voice reminders (important):** hold down a mic button anywhere in the app and say e.g. "remind me to book an MOT for my wife's car"; it becomes a reminder/to-do (who, what, when), filed in the right place. Build in TLA too.
 - New tabs for the Life Admin automation project: a Family tab, a Clubs tab, and a Holidays tab (or call it Travel)
 
 ## Noted 1 Dec (to fix later)
-- Fresh TLA install on tla.wearelifeadmin.com skipped onboarding and opened straight on Next up (it found the existing TLA Demo Tracker in Drive). A new install should show the welcome slides and the 3 steps.
+- CHECKED 7 Dec: a fresh TLA install now shows the welcome slides.
+- (was) Fresh TLA install on tla.wearelifeadmin.com skipped onboarding and opened straight on Next up (it found the existing TLA Demo Tracker in Drive). A new install should show the welcome slides and the 3 steps.
 - DONE 1 Dec: sign-in now asks only for drive.file ("only the files you use with this app"); Sheets scope dropped; TLA demo emails built in. "Find my tracker in Google Drive" (Google Picker) shows once Darren adds a Picker API key (config.js LA_PICKER_KEY). Darren to update Google Cloud > Data access to list drive.file (remove drive + spreadsheets) before submitting verification.
 
 ## Pick up here (1 Dec, evening)
@@ -57,7 +59,8 @@ Store listings for each: screenshots, short description, icon.
 - **One Life Admin only (4 Dec):** the Claude-hosted copies of LA were deleted. The real app is wearelifeadmin.com; update and save as we go. (TLA still has a Claude copy.)
 - **Design rule:** all comms buttons (Share me, WhatsApp, email, voice note, Share the app) are bright teal #0fb5ae; WhatsApp keeps its logo. Everything else stays black, white and grey. Score ring stays bright green. Happy dates (birthdays, anniversaries, weddings, parties) are blush pink until shared and accepted, then green.
 - **Hook is shifting to "sharing the family's mental load"**, not just life admin. New main logo (overwhelmed woman, public-domain picture from publicdomainpictures.net) is in as the app tile, splash and icons. Darren may want the full-size original from that site for sharper icons.
-- **Review the 5 welcome slides**: they still have Foxy, the sunny face etc. Restyle to the new look and the mental-load message. Darren's dotted-print pictures are ready to use: panel1/2/3.webp (tall: cream, pink, grey) in the app folder. Slide 1 and the loading screen already use the teal print (hero.webp).
+- DONE 7 Dec (v1.19): welcome slides restyled (6 slides, white, thin type, lady pictures, mental-load and Share message).
+- (was) **Review the 5 welcome slides**: they still have Foxy, the sunny face etc. Restyle to the new look and the mental-load message. Darren's dotted-print pictures are ready to use: panel1/2/3.webp (tall: cream, pink, grey) in the app folder. Slide 1 and the loading screen already use the teal print (hero.webp).
 - **Light admin banner**: dotted-print strip (banner1/2/3.webp: cream, pink, grey) that changes each time you come back, plus a greeting ("Afternoon, Darren. How's your afternoon going?"). Next: rotate little sayings, ideas, mementos and pictures in that banner.
 
 ## Waiting on Darren
@@ -74,9 +77,9 @@ Store listings for each: screenshots, short description, icon.
 
 ## Loose ends
 - Test reading emailed statements in Claude (Sweep, then Always allow).
-- Add pretend birthday emails to TLA's demo folder so the training sweep finds dates.
+- DONE 7 Dec: TLA demo emails now include a nativity, a party invite and parents' evening; the demo sweep finds up to 5 dates.
 - Re-record the ads in the new look.
-- Make the install banner clearer ("Already installed? Open Life Admin from your home screen").
+- DONE 7 Dec: install banner says "Already installed? Open Life Admin from your home screen instead."
 
 ## Business notes
 - Referral fees are mostly paid per completed sale, not per click. Rough rates seen: MoneySuperMarket car £4.20 and home £3.50; Compare the Market car £25 per policy; GoCompare about £3 per click-out.

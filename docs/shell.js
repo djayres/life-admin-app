@@ -101,7 +101,8 @@ window.LA_SHELL=1;
   function nextDay(d){ var x = new Date(d + "T12:00:00"); x.setDate(x.getDate() + 1); return x.toISOString().slice(0, 10); }
   var tools = {
     "Google Calendar": {
-      insert_event: function(i){ var ev = {summary:i.summary, description:i.description || "", start:{date:i.date}, end:{date:nextDay(i.date)}, transparency:"transparent",
+      insert_event: function(i){ var ev = i.time ? {summary:i.summary, description:i.description || "", start:{dateTime:i.date + "T" + i.time + ":00", timeZone:"Europe/London"}, end:{dateTime:i.date + "T" + i.time + ":00", timeZone:"Europe/London"},
+          reminders:{useDefault:false, overrides:[{method:"popup", minutes:0}, {method:"email", minutes:0}]}} : {summary:i.summary, description:i.description || "", start:{date:i.date}, end:{date:nextDay(i.date)}, transparency:"transparent",
           reminders:{useDefault:false, overrides:[{method:"email", minutes:20160}, {method:"popup", minutes:20160}]}};
         if (i.yearly) ev.recurrence = ["RRULE:FREQ=YEARLY"];
         return capi(CA, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(ev)}).then(function(j){ return {id:j.id, link:j.htmlLink}; }); },
