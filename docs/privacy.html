@@ -47,7 +47,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:26px 22px 40p
 <img src="icon-192.png" alt="Life Admin">
 <p class="script">Your life, kept private.</p>
 <h1>Life Admin privacy policy</h1>
-<p class="date">Last updated 1 December 2026</p>
+<p class="date">Last updated 7 December 2026</p>
 </header>
 <main>
 
@@ -94,8 +94,8 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:26px 22px 40p
 <tr><th>Permission</th><th>What Life Admin does with it</th><th>Google scope</th></tr>
 <tr><td><b>Your name, email address and profile picture</b></td><td>Signs you in, greets you by first name, and shows which account you are using.</td><td><code>openid email profile</code></td></tr>
 <tr><td><b>Google Drive: only the files you use with Life Admin</b></td><td>Creates your "Life Admin Tracker" spreadsheet and a "Life Admin Documents" folder, keeps them up to date, and saves documents you choose to add. If you already have a tracker, you pick it once with Google's own file picker. Life Admin cannot see, open or change any other file in your Drive.</td><td><code>…/auth/drive.file</code></td></tr>
-<tr><td><b>Google Calendar (events only)</b></td><td>Only once you turn on reminders. It adds an all-day event for a renewal or date so Google can email you a reminder. Once a week, on your phone, it also reads your upcoming events (the next four months) to spot family dates you haven't added to Life Admin yet, such as a sailing club day or a visit. It skips public holidays and its own reminders. What it finds goes into your "To check" list for you to say yes or no. Nothing is added without you, and your events are not sent anywhere else or used to train AI.</td><td><code>…/auth/calendar.events</code></td></tr>
-<tr><td><b>Google Calendar (list of calendars)</b></td><td>Only once you turn on reminders. It sees the names of your calendars (for example "Family") so the weekly check can include them. It cannot change them.</td><td><code>…/auth/calendar.calendarlist.readonly</code></td></tr>
+<tr><td><b>Google Calendar (events only)</b></td><td>Asked for when you first sign in, with the other permissions. You can untick it on Google's screen, and turn it off any time with the Google Calendar switch in Settings. It adds an event for a renewal, date or reminder you set so Google can remind you. Once a day, on your phone, it also reads your upcoming events (the next four months) to spot family dates you haven't added to Life Admin yet, such as a sailing club day or a visit. It skips public holidays and its own reminders. What it finds goes into your "To check" list for you to say yes or no. Nothing is added without you, and your events are not sent anywhere else or used to train AI.</td><td><code>…/auth/calendar.events</code></td></tr>
+<tr><td><b>Google Calendar (list of calendars)</b></td><td>Asked for when you first sign in, with the other permissions. It sees the names of your calendars (for example "Family") so the daily check can include them. It cannot change them.</td><td><code>…/auth/calendar.calendarlist.readonly</code></td></tr>
 </table>
 <p><b>Gmail:</b> the Life Admin app does not ask for access to your Gmail. If you use Life Admin inside the Claude app and ask it to check your emails, that is done through the Gmail connection you set up yourself in your own Claude account, under Anthropic's terms. See <a href="#ai">section 7</a>.</p>
 <p>We ask only for what the features above need. Life Admin does not ask for access to all of your Drive files.</p>
