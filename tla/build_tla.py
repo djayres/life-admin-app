@@ -62,7 +62,7 @@ tail='''<script>
    window.addEventListener("la-name",function(e){go(e.detail)});setTimeout(function(){go(ls("la_name")||"")},1200)}}
  if(!signedOut){splash();
   /* greet again whenever the app is reopened after a break (phones keep apps paused in the background) */
-  var hiddenAt=0;document.addEventListener("visibilitychange",function(){if(document.hidden){hiddenAt=Date.now()}else if(hiddenAt&&Date.now()-hiddenAt>20000){splash();try{window.dispatchEvent(new Event("la-resume"))}catch(e){}}});
+  var hiddenAt=0;document.addEventListener("visibilitychange",function(){if(document.hidden){hiddenAt=Date.now()}else if(hiddenAt&&Date.now()-hiddenAt>60000){splash();try{window.dispatchEvent(new Event("la-resume"))}catch(e){}}});
   window.addEventListener("pageshow",function(e){if(e.persisted)splash()});
  }
  /* install prompt */
