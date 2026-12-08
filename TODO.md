@@ -1,5 +1,8 @@
 # Life Admin: to-do list
 
+## NEXT CHAT (Darren, 8 Dec): talk plugins (the Life Admin connector)
+Talk only, no building until agreed. The plan agreed on 28 and 29 Nov: a Life Admin connector (plug-in) people add to the AI they already use (Claude, ChatGPT, maybe Copilot and Gemini; check each one's current rules first), so their own AI reads their emails with their own permission and puts finds into Life Admin. Includes a "Sweep with your AI" button. Found 8 Dec: for anyone but Darren the email sweep and statement reading don't work (they rely on Darren's own Claude), and the app wrongly tells them "emails checked automatically". Also discuss reading bank statements on the phone without AI.
+
 ## NEXT TO TALK ABOUT (Darren, 7 Dec): affiliate link sign-ups
 Talk through signing up for affiliate links (comparison sites such as MoneySuperMarket, Compare the Market, uSwitch, via their affiliate networks) for the "Compare deals" buttons: which schemes to join, what each needs, how the links go into the app, and the rules (no affiliate links in ads or reminder emails).
 
