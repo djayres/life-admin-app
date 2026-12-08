@@ -1,0 +1,19 @@
+{
+  "name": "life-admin-iphone",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Life Admin for iPhone. Separate from the web app (djayres/life-admin-app); carries its own copy of the app in www/.",
+  "scripts": {
+    "sync-web": "bash scripts/copy-web.sh",
+    "ios": "npx cap sync ios"
+  },
+  "dependencies": {
+    "@capacitor/app": "^7.1.2",
+    "@capacitor/core": "^7.6.11",
+    "@capacitor/ios": "^7.6.11",
+    "@capacitor/local-notifications": "^7.0.7"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.6.11"
+  }
+}

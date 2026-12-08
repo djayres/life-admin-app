@@ -1,0 +1,12 @@
+{
+  "appId": "com.wearelifeadmin.app",
+  "appName": "Life Admin",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#ffffff"
+  },
+  "plugins": {
+    "LocalNotifications": { "iconColor": "#0fb5ae" }
+  }
+}
