@@ -3,6 +3,9 @@
 ## NEXT TO TALK ABOUT (Darren, 7 Dec): affiliate link sign-ups
 Talk through signing up for affiliate links (comparison sites such as MoneySuperMarket, Compare the Market, uSwitch, via their affiliate networks) for the "Compare deals" buttons: which schemes to join, what each needs, how the links go into the app, and the rules (no affiliate links in ads or reminder emails).
 
+## NEXT TO TALK ABOUT (Darren, 8 Dec): photo to project with a kit list
+Take a photo of a letter or kit list (first example: Jennifer's DofE kit list, Darren to send the pictures) and drop it into Life Admin. The app asks "What do you want from this?" (for example "a kit list for Jennifer's expedition"), reads the photo, and turns it into a project: a ticked checklist of the kit, plus any dates it spots (expedition dates, deadlines) going into Dates and Family. Probably built on Share list, so the list can be shared with Jennifer or Jo to tick off together.
+
 ## FIRST JOB (Darren, 5 Dec): review the email check and how it opens
 Darren doesn't think the email check is working properly. Review the whole email sweep end to end: how it opens and starts, what it reads, what it finds, and what lands in To check. Fix whatever is wrong, in LA and TLA.
 - 5 Dec, part 1 done: tapping "Sweep my emails now" on wearelifeadmin.com opened the whole app in Claude, which then just sat there, so the sweep never ran and the date stayed on Friday. The Claude copy now starts the sweep by itself as soon as it opens (unless today's is already done), jumps to To check, and the app shows the new date when you come back. Same in TLA.
