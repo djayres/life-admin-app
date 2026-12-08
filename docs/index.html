@@ -502,6 +502,7 @@ body.lite #nav,body.lite #pages{display:none!important}
 .lcard:not(.late):not(.calm){background:#ecd6cb;color:#4a2c28}
 .lcard:not(.late):not(.calm) .lb{border-color:rgba(74,44,40,.3);color:#4a2c28}
 .lcard:not(.late):not(.calm) .lb.dark{background:#7a4a43;color:#fff;border-color:#7a4a43}
+.lsx{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:2px 0 14px}.lsxb{width:100%}
 </style>
 </head>
 <body><div class="hsky" aria-hidden="true"><div class="hs-fx"></div></div><script>(function(){var k,sky=document.querySelector(".hsky .hs-fx"),R=function(a,b){return a+Math.random()*(b-a)};if(!sky)return;
@@ -612,7 +613,7 @@ document.addEventListener("scroll",function(){clearTimeout(window.__hsT);window.
 </div>
 
 <script src="pdf.min.js"></script>
-<script src="lists.js?v=3"></script>
+<script src="lists.js?v=4"></script>
 <script>
 {
 const GM="Gmail", GD="Google Drive", GS="Google Sheets", GC="Google Calendar", TITLE="Life Admin Tracker";
@@ -1082,7 +1083,7 @@ function renderFamily(){buildPeople();
   $("pnotes"+i).innerHTML=N.map(x=>{const open=NOPEN.has(x.row),ed=NEDIT.has(x.row),body=String(x.r[2]||"");
    const sc=shCls("notes",x.row);return`<div class="note-card${open?" open":""}${sc==" ok"?" shok":sc==" wait"?" shwait":""}"><button class="nh" data-nopen="${x.row}" aria-expanded="${open}"><b>${esc(x.r[1])}</b><span>${x.r[3]?esc(x.r[3]):""}</span></button>
     ${open?(ed?`<textarea class="nedit" id="ne${x.row}" rows="${Math.min(18,Math.max(4,body.split("\n").length+1))}">${esc(body)}</textarea><div class="row"><button class="b p sm" data-nsave="${x.row}">Save</button><button class="b sm" data-ncancel="${x.row}">Cancel</button><button class="b sm del" data-ndel="${x.row}">Delete</button></div>`
-     :`<div class="nbody">${esc(body).replace(/\n/g,"<br>")||'<span class="note">Empty. Tap Edit to write it.</span>'}</div>`):""}${open&&ed?"":`<div class="nfoot">${shBadge("notes",x.row)}${edBtn("notes",x.row,x.r[1])}</div>`}</div>`}).join("")||`<p class="note">No notes yet. Type a heading above, e.g. “Term dates”, and I'll fill it in.</p>`})}
+     :`<div class="nbody">${esc(body).replace(/\n/g,"<br>").replace(/https?:\/\/[^\s<]*l\.html#([A-Za-z0-9]{16,40})/g,'<button class="b p sm" data-lsgo="$1">Open the list</button>')||'<span class="note">Empty. Tap Edit to write it.</span>'}</div>`):""}${open&&ed?"":`<div class="nfoot">${shBadge("notes",x.row)}${edBtn("notes",x.row,x.r[1])}</div>`}</div>`}).join("")||`<p class="note">No notes yet. Type a heading above, e.g. “Term dates”, and I'll fill it in.</p>`})}
 function stamp(){const t=new Date();return t.getDate()+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][t.getMonth()]+" "+t.getFullYear()}
 async function tell(i,text){text=String(text||"").trim();if(!text)return;const who=PEOPLE[i];const say=t=>$("tellMsg"+i).textContent=t;
  $("tellGo"+i).disabled=true;let title=text.slice(0,80),body="";
@@ -1179,11 +1180,49 @@ function renderLists(){const el=$("lsList");if(!el||!window.LAL)return;lsJoinedS
  el.innerHTML=rows.length?'<h3 class="lsh">Your lists</h3>'+rows.map(x=>{const m=LSUM[x.id];return`<button class="lscard" data-lsopen="${x.id}"><b>${esc((m&&m.title)||x.title)}</b><span>${m?(m.gone?"Deleted":(m.open?m.open+" to do":"All done")+(m.done?" · "+m.done+" done":"")+(m.members.length>1?" · with "+esc(m.members.filter(n=>n.toLowerCase()!==String(firstName()).toLowerCase()).join(", ")):"")):(x.role==="Joined"?"Shared with you":"")}</span><i aria-hidden="true">›</i></button>`}).join(""):'<p class="lsnone">Your lists will appear here.</p>';
  if(Date.now()-LSUMAT>30000){LSUMAT=Date.now();Promise.all(rows.slice(0,20).map(x=>LAL.get(x.id).then(l=>{LSUM[x.id]={title:l.title,open:l.items.filter(i=>!i.done).length,done:l.items.filter(i=>i.done).length,members:l.members}}).catch(e=>{if(e.status===404)LSUM[x.id]={gone:1,members:[]}}))).then(()=>{if(!LSOPEN)renderLists()})}}
 function lsOpen(id){const one=$("lsOne"),home=$("lsHome");if(!one)return;if(LSV)LSV.stop();LSOPEN=id;home.hidden=true;one.hidden=false;one.innerHTML="";const box=document.createElement("div");one.appendChild(box);
- LSV=LAL.mount(box,id,{me:()=>firstName(),key:()=>lsKey(id),onBack:lsBack,
+ LSV=LAL.mount(box,id,{me:()=>firstName(),key:()=>lsKey(id),onBack:lsBack,extra:l=>lsExtra(id,l),
   onDeleted:async()=>{await lsForget(id);delete LSUM[id];lsBack();flash("List deleted.")},
   onGone:async()=>{await lsForget(id)},
   onChange:l=>{LSUM[id]={title:l.title,open:l.items.filter(i=>!i.done).length,done:l.items.filter(i=>i.done).length,members:l.members}}});
  try{window.scrollTo({top:0})}catch(e){}}
+/* Share list: ask someone to do the whole list, and save a list to someone's Family page (8 Dec) */
+function lsRowOf(id){return lsRows().find(r=>r.id===id)}
+function lsExtra(id,l){const x=lsRowOf(id);const b=x?shBadge("lists",x.row):"";
+ return `<div class="lsx">${b?'<div class="lsxb">'+b+'</div>':""}<button class="lal-btn dark" data-lsask="${id}">Ask someone to do it all</button><button class="lal-btn" data-lsfam="${id}">Save to Family</button></div>`}
+let LSFWHO="";
+function lsAskSheet(id){const L=LSV&&LSV.list;if(!L)return;const ps=PEOPLE.filter(p=>p.toLowerCase()!==String(firstName()).toLowerCase());
+ sheetOpen(`<p class="eh">Ask someone to do it all</p><p class="es">${esc(L.title)}</p><p class="el">Who are you asking?</p><div class="ewho">${ps.map(p=>`<button class="b sm wpick" data-lspick="${esc(p)}">${esc(p)}</button>`).join("")}</div>
+ <label class="el" for="lsaName">Name</label><input id="lsaName" placeholder="e.g. Jo" autocomplete="off"><label class="el" for="lsaNote">A note (optional)</label><input id="lsaNote" placeholder="Can you sort this before Saturday?">
+ <div class="shvia"><button class="shwa" data-lsasend="${id}">Send on WhatsApp</button></div><p class="nt" id="lsaMsg"></p>`)}
+async function lsAskSend(id,btn){const L=LSV&&LSV.list,x=lsRowOf(id);if(!L)return;const who=($("lsaName").value||"").trim(),note=($("lsaNote").value||"").trim();
+ if(!who){$("lsaMsg").textContent="Who are you asking?";$("lsaName").focus();return}
+ btn.disabled=true;const open=L.items.filter(i=>!i.done).length;let ak="";
+ try{const r=await fetch(ASKAPI+"/asks",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title:L.title,detail:open+" thing"+(open===1?"":"s")+" on the list",from:firstName()||"Someone",to:who})});const j=await r.json();if(r.ok&&j.id)ak=j.id}catch(e){}
+ if(x){try{await shSet("lists",x.row,{st:"off",who,em:"",at:new Date().toISOString(),ak})}catch(e){}}
+ try{await log("Asked "+who+" to do a list",L.title)}catch(e){}
+ const me=firstName()||"me",txt=`Hi ${who}, ${note?note+" ":""}could you take this whole list off my plate?\n\n*${L.title}*\n${open} thing${open===1?"":"s"} on it. Here's the list, you can tick things off as you go 👇\n${LAL.link(id)}\n\n${ak?"Tap here to say yes 👇\n"+askUrl(ak):"Just reply yes and it's yours."}\n\nThanks, ${me} 💚\n(Sent with Life Admin)`;
+ sheetClose();try{LSV.paint()}catch(e){}location.href="https://wa.me/?text="+encodeURIComponent(txt)}
+function lsFamSheet(id){const L=LSV&&LSV.list;if(!L)return;LSFWHO="";
+ if(!PEOPLE.length){sheetOpen(`<p class="eh">Save to Family</p><p class="es">Add your family first. Open the Family tab and tap ＋ to add each person.</p>`);return}
+ sheetOpen(`<p class="eh">Save to Family</p><p class="es">${esc(L.title)}</p><p class="el">Whose is it?</p><div class="ewho">${PEOPLE.map(p=>`<button class="b sm wpick" data-lsfwho="${esc(p)}">${esc(p)}</button>`).join("")}</div>
+ <label class="el" for="lsfDate">When is it? (optional, puts it in Dates too)</label><input id="lsfDate" type="date">
+ <div class="row" style="margin-top:14px"><button class="b p" data-lsfsave="${id}">Save</button></div><p class="nt" id="lsfMsg"></p>`)}
+async function lsFamSave(id,btn){const L=LSV&&LSV.list;if(!L)return;const who=LSFWHO;if(!who){$("lsfMsg").textContent="Pick whose it is.";return}
+ btn.disabled=true;const v=$("lsfDate").value,n=L.items.length;
+ try{const body=`On Share list · ${n} thing${n===1?"":"s"}. Open it to see the list and tick things off together.\n${LAL.link(id)}`;
+  await append("notes",[[who,L.title,body,stamp()]]);
+  if(v){const d=new Date(v+"T12:00:00");if(!isNaN(d))await append("fam",[[who,L.title,uk(d),"","","Event","On Share list"]])}
+  try{await log("List saved to "+who,L.title)}catch(e){}
+  sheetClose();renderFamily();try{render()}catch(e){}flash("Saved to "+who+"'s page"+(v?", and it's in Dates.":"."))}
+ catch(e){btn.disabled=false;$("lsfMsg").textContent=e?.code?errText(e,GS):"Couldn't save that: "+String(e?.message||e).slice(0,120)}}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-lsask],[data-lsasend],[data-lspick],[data-lsfam],[data-lsfwho],[data-lsfsave],[data-lsgo]");if(!t)return;
+ if(t.dataset.lsask)return lsAskSheet(t.dataset.lsask);
+ if(t.dataset.lsasend)return lsAskSend(t.dataset.lsasend,t);
+ if(t.dataset.lspick){document.querySelectorAll("[data-lspick]").forEach(b=>b.classList.toggle("on",b===t));$("lsaName").value=t.dataset.lspick;return}
+ if(t.dataset.lsfam)return lsFamSheet(t.dataset.lsfam);
+ if(t.dataset.lsfwho){LSFWHO=t.dataset.lsfwho;document.querySelectorAll("[data-lsfwho]").forEach(b=>b.classList.toggle("on",b===t));return}
+ if(t.dataset.lsfsave)return lsFamSave(t.dataset.lsfsave,t);
+ if(t.dataset.lsgo){e.stopPropagation();const id=t.dataset.lsgo;go(5);setTimeout(()=>lsOpen(id),350)}});
 function lsBack(){if(LSV)LSV.stop();LSV=null;LSOPEN=null;$("lsOne").hidden=true;$("lsOne").innerHTML="";$("lsHome").hidden=false;LSUMAT=0;renderLists()}
 async function lsStart(title,note,items){const l=await LAL.create({title,note:note||"",items:items||[],by:firstName()||"Me"});
  await append("lists",[[l.id,l.title,l.key,uk(new Date()),"Mine"]]);try{await log("Share list started",l.title)}catch(e){}return l}
@@ -1329,7 +1368,7 @@ async function askMake(k,row,who){try{const t=String(itemTitle(k,row)||""),l=Str
 function askDrop(id){try{fetch(ASKAPI+"/asks/"+id,{method:"DELETE"}).catch(()=>{})}catch(e){}}
 let ASKAT=0,ASKBUSY=false;
 async function askPoll(force){if(ASKBUSY||!SHEET||(!force&&Date.now()-ASKAT<45000))return;ASKAT=Date.now();
- const open=[];["ren","fam","rev","notes"].forEach(k=>(D[k]||[]).forEach((r,i)=>{if(i===0)return;const s=shGet(k,i+1);if(s&&s.ak&&s.st!=="done")open.push({k,row:i+1,s})}));
+ const open=[];["ren","fam","rev","notes","lists"].forEach(k=>(D[k]||[]).forEach((r,i)=>{if(i===0)return;const s=shGet(k,i+1);if(s&&s.ak&&s.st!=="done")open.push({k,row:i+1,s})}));
  if(!open.length)return;ASKBUSY=true;
  try{const r=await fetch(ASKAPI+"/asks?ids="+open.map(o=>o.s.ak).join(","),{cache:"no-store"});if(!r.ok)return;const st=await r.json();let changed=0,news=[];
   for(const o of open){const a=st[o.s.ak];if(!a)continue;const s=Object.assign({},o.s),iso=t=>t?new Date(t).toISOString():new Date().toISOString();
@@ -1339,12 +1378,12 @@ async function askPoll(force){if(ASKBUSY||!SHEET||(!force&&Date.now()-ASKAT<4500
    else if(a.status==="open"&&s.st!=="off"&&s.st!=="done"){s.st="off"}
    else continue;
    try{await shSet(o.k,o.row,s);changed++;Promise.resolve(log("Share answer",news[news.length-1]||"")).catch(()=>{})}catch(e){}}
-  if(changed){render();if(news.length)flash(news.slice(0,2).join(". ")+".")}}
+  if(changed){render();try{if(LSV&&LSV.paint)LSV.paint()}catch(e){}if(news.length)flash(news.slice(0,2).join(". ")+".")}}
  catch(e){}finally{ASKBUSY=false}}
 setInterval(()=>{if(document.visibilityState==="visible")askPoll()},60000);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")askPoll(true)});
 /* ---------- Share me + edit menu ---------- */
-const SHC={ren:15,fam:9,rev:11,notes:4},SHL={ren:"P",fam:"J",rev:"L",notes:"E"},SHT={ren:"ren",fam:"fam",rev:"rev"};
+const SHC={ren:15,fam:9,rev:11,notes:4,lists:5},SHL={ren:"P",fam:"J",rev:"L",notes:"E",lists:"F"},SHT={ren:"ren",fam:"fam",rev:"rev"};
 function shGet(k,row){const v=String(((D[k]||[])[row-1]||[])[SHC[k]]||"");if(!v)return null;const p=v.split("|");return{st:p[0],who:p[1]||"",em:p[2]||"",at:p[3]||"",acc:p[4]||"",dn:p[5]||"",ak:p[6]||""}}
 async function shSet(k,row,o){const v=o?[o.st,o.who,o.em,o.at,o.acc||"",o.dn||"",o.ak||""].join("|"):"";await put(q(TABS[k])+"!"+SHL[k]+row,[[v]]);const r=D[k][row-1];while(r.length<=SHC[k])r.push("");r[SHC[k]]=v}
 const shWhen=s=>{const d=new Date(s);return isNaN(d)?"":d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})+", "+d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})};
@@ -1356,7 +1395,7 @@ function shBadge(k,row){const s=shGet(k,row);if(!s)return"";
 function shCls(k,row){const s=shGet(k,row);return!s?"":s.st==="off"?" wait":s.st==="no"?" no":" ok"}
 const EDI='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg>';
 function edBtn(k,row,label){return`<button class="edbtn${shCls(k,row)}" data-emenu="${k}:${row}" aria-label="Edit ${esc(label)}">${EDI}<span>Edit</span></button>`}
-function itemTitle(k,row){const r=(D[k]||[])[row-1]||[];return k==="notes"?(r[0]+": "+r[1]):k==="ren"?r[0]:k==="rev"?r[1]:(r[0]+(r[1]?" · "+r[1]:""))}
+function itemTitle(k,row){const r=(D[k]||[])[row-1]||[];if(k==="lists")return(LSUM[r[0]]&&LSUM[r[0]].title)||r[1]||"the list";return k==="notes"?(r[0]+": "+r[1]):k==="ren"?r[0]:k==="rev"?r[1]:(r[0]+(r[1]?" · "+r[1]:""))}
 function itemLine(k,row){const r=(D[k]||[])[row-1]||[];
  if(k==="notes")return r[0]+": "+r[1]+(r[2]?"\n\n"+String(r[2]).slice(0,1200):"");
  if(k==="ren"){const d=pdate(r[4]);return[r[0],r[2]&&"with "+r[2],d&&"due "+d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}),money(r[6])&&"last time "+gbp(money(r[6]))].filter(Boolean).join(", ")}

@@ -112,6 +112,7 @@
         '<p class="lal-who">' + (L.members.length > 1 ? "With " + esc(names(L.members)) : "Started by " + esc(L.owner)) + "</p>" +
         (L.note ? '<p class="lal-note">' + esc(L.note) + "</p>" : "") +
         '<div class="lal-inv"><button class="lal-btn teal" data-a="invite">' + WA + 'Invite by WhatsApp</button><button class="lal-btn" data-a="copy">Copy link</button></div>' +
+        (opts.extra ? opts.extra(L) : "") +
         '<div class="lal-add"><button class="lal-mic" data-a="mic" aria-label="Talk your list in">' + MIC + '</button><textarea rows="1" placeholder="Add to the list" aria-label="Add to the list"></textarea><button class="lal-btn dark" data-a="add">Add</button></div>' +
         '<p class="lal-tip">Type or tap the microphone. Commas, new lines or saying "next" make separate items.</p><p class="lal-msg"></p>' +
         (todo.length ? todo.map(item).join("") : '<p class="lal-empty">Nothing on the list yet. Add the first thing above.</p>') +
@@ -152,7 +153,7 @@
     function stop() { clearInterval(timer); timer = null; if (REC) try { REC.stop(); } catch (e) {} }
     el.innerHTML = '<p class="lal-empty">Loading the list…</p>';
     load(); timer = setInterval(tick, 6000);
-    return { stop: stop, reload: load, get list() { return L; } };
+    return { stop: stop, reload: load, paint: paint, get list() { return L; } };
   };
   window.LAL = LAL;
 })();
