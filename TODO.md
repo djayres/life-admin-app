@@ -1,5 +1,8 @@
 # Life Admin: to-do list
 
+## STATUS UPDATE (9 Dec, from the Life Admin project chat)
+Google OAuth verification APPROVED 8 Dec 18:56 (project life-admin-516013). Any new scope or consent-screen change needs fresh verification. iPhone build 1.2 (8) is live in TestFlight, not yet submitted for App Store review. The submission pack is drafted. Still needed: the final app name, a fresh Gmail for Apple's reviewer (2-Step off), and access to App Store Connect. Decision: go with Option B, a Life Admin connector (MCP) so each user's own AI does the reading; Claude first (the only one ready in the UK). Option A (our own AI via the Claude API, about 3 to 4p per user a month on Haiku) stays as a fallback. Costing: https://claude.ai/artifact/1Uu65vx2Ghz9wFMSBVXLDZ Research: https://claude.ai/artifact/3Zmu63Di1fyfLvJ6aQz4aq
+
 ## NEXT CHAT (Darren, 8 Dec): talk plugins (the Life Admin connector)
 Talk only, no building until agreed. The plan agreed on 28 and 29 Nov: a Life Admin connector (plug-in) people add to the AI they already use (Claude, ChatGPT, maybe Copilot and Gemini; check each one's current rules first), so their own AI reads their emails with their own permission and puts finds into Life Admin. Includes a "Sweep with your AI" button. Found 8 Dec: for anyone but Darren the email sweep and statement reading don't work (they rely on Darren's own Claude), and the app wrongly tells them "emails checked automatically". Also discuss reading bank statements on the phone without AI.
 
