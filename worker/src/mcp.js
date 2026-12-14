@@ -1,4 +1,4 @@
-// Life Admin connector (remote MCP server) at https://api.wearelifeadmin.com/mcp
+// Life Admin connector (remote MCP server) at https://api.wearelifeadmin.com/mcp (switched on 14 Dec)
 //
 // Lets someone's own AI (Claude, ChatGPT, Grok) put what it finds in their emails into their Life Admin.
 // Their AI reads their Gmail with its own Gmail connector. This server never reads email.

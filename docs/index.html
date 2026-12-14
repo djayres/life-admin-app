@@ -1749,7 +1749,7 @@ function obaiNone(){obaiStep("none");const [st,u]=obaiDl();
  obaiShell("banner-beep-still.webp",`<p class="wl-k">Step 2 of 3</p><h2>Get Claude. <b>It’s free.</b></h2><p class="oa-p">Life Admin works best with Claude, and the free version is all you need. Download it, sign in, then come back here.</p>
  <a class="oa-go" href="${u}" target="_blank" rel="noopener">Download Claude from ${st}</a><button class="oa-sec" data-oai="claude">I’ve got Claude now</button><button class="oa-later" data-oaback="1">Back</button>`)}
 function obaiConnect(k){const a=OBAI[k];if(!a)return;obaiStep("connect:"+k);try{localStorage.setItem("la_ai",k)}catch(e){}
- const test=window.LA_NEWONB==="tla"?'<p class="oa-test">Training copy: the Life Admin connector isn’t switched on yet, so this step is just for show. Tap <b>Done</b> to carry on.</p>':"";
+ const test="";
  obaiShell("banner-build-still.webp",`<p class="wl-k">Step 3 of 3</p><h2>Connect Life Admin <b>to ${a.n}.</b></h2>${test}<ol class="oa-steps">${a.steps.map(x=>`<li>${x}</li>`).join("")}</ol>
  <div class="oa-copy"><code>${OBAI_MCP}</code><button class="oa-sec" data-oacopy="1">Copy the address</button></div>
  <a class="oa-go" href="${a.url}" target="_blank" rel="noopener">Open ${a.n}</a><button class="oa-sec" data-oadone="1">Done</button><button class="oa-later" data-oaback="1">Back</button>`)}
