@@ -86,5 +86,8 @@ rep('async function sweepEmails(){\n if(!sample){if(window.LA_openClaude)return 
 rep('const found=cleanItems(await sample.json(prompt,{modelTier:"default",cache:false}));\n  const n=await addFindings(found,"Demo emails");',
     'const found=sample?cleanItems(await sample.json(prompt,{modelTier:"default",cache:false})):cleanItems(tlaParse(lines));\n  const n=await addFindings(found,"Demo emails");')
 
+# New day one (14 Dec): which AI, connect, first sweep. Training copy first.
+rep('/* ---------- boot ---------- */','window.LA_NEWONB="tla";\n/* ---------- boot ---------- */')
+
 open('/home/claude/tla/app/index.html','w',encoding='utf-8').write(s)
 print("edits",n)

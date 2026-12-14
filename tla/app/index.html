@@ -322,6 +322,33 @@ a.b{display:inline-flex;align-items:center;justify-content:center;text-decoratio
 #esheet .eopt.srsug{border:2px solid #3aa877!important;background:#effaf4!important}
 #esheet .srtag{font-style:normal;font-size:11px;font-weight:700;background:#3aa877;color:#fff;border-radius:8px;padding:2px 7px;margin-left:6px;vertical-align:2px}
 #esheet .srpick{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+
+/* New day one: which AI, connect, first sweep (14 Dec) */
+#obai{position:fixed;inset:0;z-index:210;background:#fff;color:#111;font-family:Inter,system-ui,sans-serif;overflow-y:auto;transition:opacity .45s ease}
+#obai.bye{opacity:0}#obai *{box-sizing:border-box}
+#obai .oa-pic{height:min(30vh,300px);overflow:hidden;position:relative;background:#eef0f2}
+#obai .oa-pic img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+#obai .oa-pic:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:60px;background:linear-gradient(rgba(255,255,255,0),#fff)}
+#obai .oa-body{max-width:520px;margin:0 auto;padding:4px 24px calc(28px + env(safe-area-inset-bottom))}
+#obai .wl-k{font:500 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#0fb5ae;margin:0 0 8px}
+#obai h2{font:300 clamp(28px,8vw,38px)/1.08 Inter,system-ui,sans-serif!important;letter-spacing:-.03em;margin:0 0 12px;color:#111!important}#obai h2 b{font-weight:500}
+#obai .oa-p{font:300 16px/1.5 Inter,sans-serif;color:#555;margin:0 0 14px}#obai .oa-p b{font-weight:500;color:#111}
+#obai .oa-list{display:flex;flex-direction:column;gap:10px;margin:6px 0 10px}
+#obai .oa-ai{display:flex;align-items:center;gap:14px;text-align:left;border:1.5px solid #e6e6e6;border-radius:18px;background:#fff;padding:13px 16px;font:inherit;color:#111;cursor:pointer}
+#obai .oa-ai.on,#obai .oa-ai:focus-visible{border-color:#0fb5ae;background:#f0fbfa}
+#obai .oa-ai b{display:block;font:600 17px Inter,sans-serif}#obai .oa-ai small{display:block;font:400 13.5px Inter,sans-serif;color:#777;margin-top:2px}
+#obai .oa-dot{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font:700 18px Inter,sans-serif;flex:none}
+#obai .oa-q{background:#e9e4dc;color:#6b5f50}
+#obai .oa-go{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border-radius:999px;border:0;background:#111;color:#fff;font:600 17px Inter,sans-serif;text-decoration:none;cursor:pointer;margin:8px 0}
+#obai .oa-sec{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;border-radius:999px;border:1px solid #ddd;background:#fff;color:#111;font:500 15px Inter,sans-serif;cursor:pointer;margin:8px 0}
+#obai .oa-later{display:block;margin:10px auto 0;border:0;background:none;color:#777;font:500 15px Inter,sans-serif;text-decoration:underline;cursor:pointer;padding:8px}
+#obai .oa-steps{margin:4px 0 14px;padding-left:22px;font:300 16px/1.5 Inter,sans-serif;color:#444}#obai .oa-steps li{margin:0 0 6px}#obai .oa-steps b{font-weight:600;color:#111}
+#obai .oa-copy{border:1px dashed #cfcfcf;border-radius:16px;padding:12px 14px 4px;margin:4px 0 6px}
+#obai .oa-copy code{display:block;font:500 14px ui-monospace,Menlo,monospace;color:#111;word-break:break-all;user-select:all;-webkit-user-select:all}
+#obai .oa-test{background:#fff6e0;border-radius:12px;padding:10px 12px;font:400 14px/1.45 Inter,sans-serif;color:#6b5200;margin:0 0 12px}
+#obai .oa-tip{background:#f0fbfa;border-radius:14px;padding:12px 14px}
+#obai .oa-bar{height:6px;border-radius:9px;background:#eee;overflow:hidden;margin-top:18px}#obai .oa-bar u{display:block;height:100%;width:40%;background:#0fb5ae;border-radius:9px;animation:oab 1.3s ease-in-out infinite}
+@keyframes oab{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
 </style>
 <style id="clean">
 /* Clean theme (Dec 2026): white, black, thin type. Remove this block to go back to apricot. */
@@ -1679,6 +1706,44 @@ function go(i,instant){pages.scrollTo({left:secAt(i).offsetLeft-pages.children[0
 let st;pages.addEventListener("scroll",()=>{clearTimeout(st);st=setTimeout(()=>{const v=Math.round(pages.scrollLeft/pages.clientWidth),vc=pages.children[v],i=vc&&vc.dataset.li!==undefined?+vc.dataset.li:v;mark(i);try{history.replaceState(null,"","#"+names[i])}catch{}},80)});
 document.addEventListener("keydown",e=>{const i=tabs.findIndex(b=>b.getAttribute("aria-selected")==="true");if(e.key==="ArrowRight"&&i<tabs.length-1)go(i+1);if(e.key==="ArrowLeft"&&i>0)go(i-1)});
 
+/* ---------- New day one (14 Dec): Google, which AI, connect, first sweep. TLA first, behind LA_NEWONB ---------- */
+const OBAI={claude:{n:"Claude",c:"#d97757",url:"https://claude.ai/customize/connectors",steps:["Tap <b>Copy the address</b> below.","Tap <b>Open Claude</b>. It opens Claude’s <b>Connectors</b> page.","Tap <b>Add custom connector</b>, call it Life Admin, paste the address and tap <b>Add</b>.","Sign in with Google and tap <b>Allow</b>. That’s it."]},
+ chatgpt:{n:"ChatGPT",c:"#10a37f",note:"Needs ChatGPT Plus or Pro.",url:"https://chatgpt.com/#settings/Connectors",steps:["Tap <b>Copy the address</b> below.","Tap <b>Open ChatGPT</b>. In Settings, open <b>Apps &amp; Connectors</b>, then <b>Advanced</b>, and turn on <b>Developer mode</b>.","Tap <b>Create</b>, call it Life Admin, paste the address and choose <b>OAuth</b>.","Sign in with Google and tap <b>Allow</b>."]},
+ grok:{n:"Grok",c:"#111",note:"Needs a paid Grok plan.",url:"https://grok.com/connectors",steps:["Tap <b>Copy the address</b> below.","Tap <b>Open Grok</b>. It opens Grok’s <b>Connectors</b> page.","Tap <b>New connector</b>, then <b>Custom</b>, and paste the address.","Sign in with Google and tap <b>Allow</b>."]}};
+const OBAI_MCP="https://api.wearelifeadmin.com/mcp";
+function obaiGet(){try{return localStorage.getItem("la_ai")||""}catch(e){return ""}}
+function obaiDl(){const u=navigator.userAgent||"";return /iPhone|iPad|iPod/i.test(u)?["App Store","https://apps.apple.com/app/claude-by-anthropic/id6473753684"]:/Android/i.test(u)?["Google Play","https://play.google.com/store/apps/details?id=com.anthropic.claude"]:["claude.ai","https://claude.ai/download"]}
+function obAI(){if($("obai"))return;const el=document.createElement("div");el.id="obai";el.setAttribute("role","dialog");el.setAttribute("aria-label","Set up Life Admin");document.body.appendChild(el);obaiPick()}
+function obaiShell(pic,html){const el=$("obai");if(!el)return;el.innerHTML=`<div class="oa-pic"><img src="${pic}" alt=""></div><div class="oa-body">${html}</div>`;el.scrollTop=0}
+function obaiPick(){const ai=obaiGet();
+ obaiShell("banner-pom2-still.webp",`<p class="wl-k">Step 2 of 3</p><h2>Which AI <b>do you use?</b></h2><p class="oa-p">Life Admin works with the AI you already have. Your AI reads your emails with your permission, so they never come to us.</p>
+ <div class="oa-list">${Object.entries(OBAI).map(([k,a])=>`<button class="oa-ai${ai===k?" on":""}" data-oai="${k}"><span class="oa-dot" style="background:${a.c}">${a.n[0]}</span><span><b>${a.n}</b>${a.note?`<small>${a.note}</small>`:"<small>Works on the free plan</small>"}</span></button>`).join("")}
+ <button class="oa-ai" data-oai="none"><span class="oa-dot oa-q">?</span><span><b>I don’t use one</b><small>We’ll help you get Claude. It’s free.</small></span></button></div>
+ <button class="oa-later" data-oalater="1">Skip for now</button>`)}
+function obaiNone(){const [st,u]=obaiDl();
+ obaiShell("banner-beep-still.webp",`<p class="wl-k">Step 2 of 3</p><h2>Get Claude. <b>It’s free.</b></h2><p class="oa-p">Life Admin works best with Claude, and the free version is all you need. Download it, sign in, then come back here.</p>
+ <a class="oa-go" href="${u}" target="_blank" rel="noopener">Download Claude from ${st}</a><button class="oa-sec" data-oai="claude">I’ve got Claude now</button><button class="oa-later" data-oaback="1">Back</button>`)}
+function obaiConnect(k){const a=OBAI[k];if(!a)return;try{localStorage.setItem("la_ai",k)}catch(e){}
+ const test=window.LA_NEWONB==="tla"?'<p class="oa-test">Training copy: the Life Admin connector isn’t switched on yet, so this step is just for show. Tap <b>Done</b> to carry on.</p>':"";
+ obaiShell("banner-build-still.webp",`<p class="wl-k">Step 3 of 3</p><h2>Connect Life Admin <b>to ${a.n}.</b></h2>${test}<ol class="oa-steps">${a.steps.map(x=>`<li>${x}</li>`).join("")}</ol>
+ <div class="oa-copy"><code>${OBAI_MCP}</code><button class="oa-sec" data-oacopy="1">Copy the address</button></div>
+ <a class="oa-go" href="${a.url}" target="_blank" rel="noopener">Open ${a.n}</a><button class="oa-sec" data-oadone="1">Done</button><button class="oa-later" data-oaback="1">Back</button>`)}
+async function obaiSweep(){const k=obaiGet(),a=OBAI[k];
+ obaiShell("banner-relax-still.webp",`<p class="wl-k">Nearly there</p><h2>Having a look<b>…</b></h2><p class="oa-p">Checking your emails and calendar for renewals, bills and dates. This takes a few seconds.</p><div class="oa-bar"><u></u></div>`);
+ const open=()=>(D.rev||[]).slice(1).filter(r=>r[1]&&!r[6]).length,n0=open();
+ try{if(window.LA_NEWONB==="tla"||sample)await sweepEmails();else if(calOn())await sweepCalendar(false)}catch(e){}
+ const n=Math.max(0,open()-n0);
+ const ask=a?`<p class="oa-p oa-tip">From now on, just open ${a.n} and say <b>“Sweep my emails into Life Admin”</b>.</p>`:"";
+ obaiShell("banner-relax-still.webp",n?`<p class="wl-k">All set up</p><h2>I found <b>${n} thing${n>1?"s":""}.</b></h2><p class="oa-p">They’re waiting in <b>To check</b>. Add the ones that matter and leave off the rest.</p>${ask}<button class="oa-go" data-oaend="2">Show me</button>`:`<p class="wl-k">All set up</p><h2>You’re <b>all clear.</b></h2><p class="oa-p">Nothing needs you right now. New renewals, bills and dates will land in <b>To check</b> as they turn up.</p>${ask}<button class="oa-go" data-oaend="0">Lovely</button>`)}
+function obaiEnd(to){wls("la_wt",JSON.stringify({new:1,intro:1,done:1}));wls("la_obai","1");const el=$("obai");if(el){el.classList.add("bye");setTimeout(()=>el.remove(),500)}render();go(+to||0)}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("#obai [data-oai],#obai [data-oalater],#obai [data-oaback],#obai [data-oacopy],#obai [data-oadone],#obai [data-oaend]");if(!t)return;
+ if(t.dataset.oai)return t.dataset.oai==="none"?obaiNone():obaiConnect(t.dataset.oai);
+ if(t.dataset.oalater){try{localStorage.setItem("la_ai","later")}catch(er){}return obaiSweep()}
+ if(t.dataset.oaback)return obaiPick();
+ if(t.dataset.oacopy){try{navigator.clipboard.writeText(OBAI_MCP).then(()=>{t.textContent="Copied ✓"},()=>{t.textContent="Press and hold the address to copy it"})}catch(er){t.textContent="Press and hold the address to copy it"}return}
+ if(t.dataset.oadone)return obaiSweep();
+ if(t.dataset.oaend!==undefined)return obaiEnd(t.dataset.oaend)});
+window.LA_NEWONB="tla";
 /* ---------- boot ---------- */
 function showApp(){const first=!!wtGet().new&&!wtGet().intro;$("setup").hidden=true;$("pages").hidden=false;$("nav").hidden=false;$("modesw").hidden=false;$("light").hidden=false;setMode(first?"deep":MODE,true);if(first){window.__wtHold=Date.now();try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}const home=()=>{try{$("pages").scrollLeft=0;go(0,true);window.scrollTo({top:0})}catch(e){}};home();[60,300,800,1500].forEach(t=>setTimeout(home,t))}render();const i=names.indexOf(location.hash.slice(1));if(!first&&i>0)setTimeout(()=>go(i,true),50)}
 async function findMine(btn){btn.disabled=true;
@@ -1686,7 +1751,7 @@ async function findMine(btn){btn.disabled=true;
   try{localStorage.setItem("la_sheet_id",id)}catch(e){}busy("Opening your tracker…");setTimeout(()=>location.reload(),400)}
  catch(e){btn.disabled=false;flash("Couldn't open Google's file picker. Check your connection and try again.")}}
 async function setup(btn){btn.disabled=true;
- try{await createSheet();busy("");wls("la_wt",JSON.stringify({new:1}));wls("la_opens","1");wls("la_nlast","0");showApp();if(sample)await sweepEmails()}
+ try{await createSheet();busy("");wls("la_wt",JSON.stringify(window.LA_NEWONB?{new:1,intro:1,done:1}:{new:1}));wls("la_opens","1");wls("la_nlast","0");showApp();if(window.LA_NEWONB){obAI();return}if(sample)await sweepEmails()}
  catch(e){btn.disabled=false;busy("");flash(errText(e,e?.server))}}
 async function boot(){
  const [m,s]=await Promise.all([window.claude?.use("mcp").catch(()=>null),window.claude?.use("sample").catch(()=>null)]);
@@ -1695,6 +1760,7 @@ async function boot(){
  try{busy("Looking for your tracker…");SHEET=await findSheet()}
  catch(e){busy("");$("start").hidden=false;flash(errText(e,GD));return}
  busy("");
+ if(!SHEET&&window.LA_NEWONB&&!(window.LA_pickFile&&/[?&]find/.test(location.search))){$("stamp").textContent="Welcome";$("start").hidden=false;busy("Making your private tracker in Google Drive…");return setup($("go"))}
  if(!SHEET){$("stamp").textContent="Welcome";$("start").hidden=false;if(window.LA_pickFile&&$("haveMine"))$("haveMine").hidden=false;return}
  showApp();$("stamp").textContent="Loading your tracker…";
  try{await loadAll()}catch(e){flash(errText(e,GS))}
