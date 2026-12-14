@@ -1,7 +1,9 @@
 name: Deploy share-list server
 
-# Puts the small Cloudflare Worker behind "Share list" live at api.wearelifeadmin.com.
+# Puts the small Cloudflare Worker behind "Share list", "Share me" and the Life Admin connector live at api.wearelifeadmin.com.
 # Needs the repository secret CLOUDFLARE_API_TOKEN (Settings > Secrets and variables > Actions).
+# The connector also needs GOOGLE_MCP_CLIENT_ID and GOOGLE_MCP_CLIENT_SECRET (a Google "Web application" OAuth client
+# in project life-admin-516013, redirect URI https://api.wearelifeadmin.com/oauth/google). They are copied into the Worker as secrets.
 on:
   push:
     branches: [main]
@@ -11,9 +13,25 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-24.04
+    env:
+      GOOGLE_MCP_CLIENT_ID: ${{ secrets.GOOGLE_MCP_CLIENT_ID }}
+      GOOGLE_MCP_CLIENT_SECRET: ${{ secrets.GOOGLE_MCP_CLIENT_SECRET }}
     steps:
       - uses: actions/checkout@v5
-      - uses: cloudflare/wrangler-action@v3
+      - name: Deploy (with the connector's Google keys)
+        if: ${{ env.GOOGLE_MCP_CLIENT_ID != '' && env.GOOGLE_MCP_CLIENT_SECRET != '' }}
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          workingDirectory: worker
+          command: deploy
+          wranglerVersion: "4.171.0"
+          secrets: |
+            GOOGLE_MCP_CLIENT_ID
+            GOOGLE_MCP_CLIENT_SECRET
+      - name: Deploy (connector keys not added yet)
+        if: ${{ env.GOOGLE_MCP_CLIENT_ID == '' || env.GOOGLE_MCP_CLIENT_SECRET == '' }}
+        uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           workingDirectory: worker

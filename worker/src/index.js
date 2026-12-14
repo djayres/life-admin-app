@@ -1,5 +1,7 @@
 // Life Admin "Share list" API. Each list lives in its own Durable Object, so edits from several people never clash.
 // Anyone with a list's id (a long random code in the invite link) can read and add to it. Only the creator's key can delete it.
+import { handleMcpRoutes, AuthDO } from "./mcp.js";
+export { AuthDO };
 const ORIGINS = [/^https:\/\/(www\.|tla\.)?wearelifeadmin\.com$/, /^https:\/\/djayres\.github\.io$/, /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/, /^https:\/\/[a-z0-9-]+\.claudeusercontent\.com$/, /^capacitor:\/\/localhost$/];
 const cors = (req) => {
   const o = req.headers.get("Origin") || "";
@@ -12,8 +14,9 @@ const clip = (s, n) => String(s == null ? "" : s).replace(/\s+/g, " ").trim().sl
 
 export default {
   async fetch(req, env) {
-    if (req.method === "OPTIONS") return new Response(null, { headers: cors(req) });
     const u = new URL(req.url), p = u.pathname.split("/").filter(Boolean);
+    { const m = await handleMcpRoutes(req, env, u); if (m) return m; }   // Life Admin connector (mcp.js)
+    if (req.method === "OPTIONS") return new Response(null, { headers: cors(req) });
     if (!p.length) return json(req, { ok: true, service: "Life Admin share lists" });
     if (p[0] === "y" && p[1]) return yesPage(req, env, p[1]);
     if (p[0] === "asks") return asks(req, env, p);
