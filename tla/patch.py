@@ -87,7 +87,12 @@ rep('const found=cleanItems(await sample.json(prompt,{modelTier:"default",cache:
     'const found=sample?cleanItems(await sample.json(prompt,{modelTier:"default",cache:false})):cleanItems(tlaParse(lines));\n  const n=await addFindings(found,"Demo emails");')
 
 # New day one (14 Dec): which AI, connect, first sweep. Training copy first.
-rep('/* ---------- boot ---------- */','window.LA_NEWONB="tla";\n/* ---------- boot ---------- */')
+rep('/* ---------- boot ---------- */','window.LA_NEWONB="tla";window.LA_ONETAP=1;\n/* ---------- boot ---------- */')
+
+# On-device finder (14 Dec): the demo sweep reads the emails with deviceFind (device AI or rules), then keeps the demo's mix
+rep('const found=sample?cleanItems(await sample.json(prompt,{modelTier:"default",cache:false})):cleanItems(tlaParse(lines));',
+    'const found=sample?cleanItems(await sample.json(prompt,{modelTier:"default",cache:false})):cleanItems(tlaPick((await deviceFind(lines)).items));')
+rep('async function sweepEmails(){','function tlaPick(out){const skip=/tamarton|tamar energy|westcountry|fibrelink|pebble|coastline|streamly|barbican|shopsmart/i;const keep=out.filter(x=>!skip.test(x.payee+" "+(x.provider||"")));const pd=s=>{const m=String(s||"").match(/(\\d+)\\/(\\d+)\\/(\\d+)/);return m?new Date(+m[3],m[2]-1,+m[1]).getTime():9e15};const ins=x=>/insurance|insure|cover/i.test(x.payee)?0:1;const ren=keep.filter(x=>x.kind==="renewal").sort((a,b)=>ins(a)-ins(b)||pd(a.due_date)-pd(b.due_date)),dts=keep.filter(x=>x.kind==="date"),rest=keep.filter(x=>x.kind!=="renewal"&&x.kind!=="date");const pick=[...dts.slice(0,5),...ren.slice(0,6)];for(const x of [...ren.slice(6),...dts.slice(5),...rest]){if(pick.length>=12)break;pick.push(x)}return pick}\nasync function sweepEmails(){')
 
 open('/home/claude/tla/app/index.html','w',encoding='utf-8').write(s)
 print("edits",n)
