@@ -11,6 +11,9 @@ window.LA_SHELL=1;
   var SHARED = "https://claude.ai/artifact/CwsuuFE2Q9RbHzYv3tapXF";
   var HERE = location.origin + location.pathname;
   var CAL = "https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/calendar.calendarlist.readonly";
+  /* Gmail, read on the device only (14 Dec). Asked for only from test accounts until Google approves gmail.readonly. */
+  var GMS = "https://www.googleapis.com/auth/gmail.readonly";
+  var GMAIL_TESTERS = ["djayres1@gmail.com"];
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
 
   // 1. Coming back from Google with a token in the URL
@@ -20,6 +23,7 @@ window.LA_SHELL=1;
     ls("la_exp", String(Date.now() + (Number(hp.get("expires_in")) || 3600) * 1000 - 60000));
     if ((hp.get("scope") || "").indexOf("calendar.events") >= 0) ls("la_cal", "1");
     if ((hp.get("scope") || "").indexOf("calendarlist") >= 0) ls("la_callist", "1");
+    if ((hp.get("scope") || "").indexOf("gmail.readonly") >= 0) ls("la_gmail", "1"); else if (hp.get("scope")) ls("la_gmail", null);
     var back = hp.get("state") || "";
     history.replaceState(null, "", HERE + (back && back.charAt(0) === "#" ? back : ""));
   } else if (hp.get("error")) {
@@ -27,9 +31,10 @@ window.LA_SHELL=1;
     history.replaceState(null, "", HERE);
   }
 
+  function gmailTester(){ if (/^tla\./.test(location.hostname) || /\/(tla|TLA)\//.test(location.pathname)) return false; return ls("la_gmail_try") === "1" || GMAIL_TESTERS.indexOf((ls("la_email") || "").toLowerCase()) >= 0; }
   function token(){var t=ls("la_tok"),e=Number(ls("la_exp")||0);return t&&e>Date.now()?t:null}
   function signIn(silent, addCal){
-    var p = new URLSearchParams({client_id:CLIENT_ID, redirect_uri:HERE, response_type:"token", scope:SCOPES + " " + CAL,
+    var p = new URLSearchParams({client_id:CLIENT_ID, redirect_uri:HERE, response_type:"token", scope:SCOPES + " " + CAL + (gmailTester() && ls("la_gmail_try") === "1" ? " " + GMS : ""),
       include_granted_scopes:"true", state:location.hash||""});
     var em = ls("la_email");
     if (silent) { p.set("prompt","none"); if (em) p.set("login_hint", em); }
@@ -51,6 +56,9 @@ window.LA_SHELL=1;
   window.LA_calReady = function(){ return ls("la_cal") === "1" && ls("la_cal_off") !== "1"; };
   window.LA_calSwitch = function(on){ if (!on) { ls("la_cal_off", "1"); return true; } ls("la_cal_off", null); if (ls("la_cal") === "1") return true; window.LA_calConnect(); return false; };
   window.LA_calConnect = function(){ ls("la_cal_asked", "1"); signIn(false, true); };
+  window.LA_gmailTester = gmailTester;
+  window.LA_gmailReady = function(){ return ls("la_gmail") === "1"; };
+  window.LA_gmailConnect = function(){ ls("la_gmail_try", "1"); signIn(false); };
   window.LA_signOut = function(){ls("la_tok",null);ls("la_exp",null);ls("la_email",null);location.href=HERE};
 
   // 2. No valid token: try a silent refresh once (no tap needed), otherwise show the sign-in screen
@@ -116,6 +124,17 @@ window.LA_SHELL=1;
       list_events: function(i){ var u = "https://www.googleapis.com/calendar/v3/calendars/" + encodeURIComponent(i.calendarId) + "/events?singleEvents=true&orderBy=startTime&maxResults=250&timeMin=" + enc(i.timeMin) + "&timeMax=" + enc(i.timeMax) + "&fields=" + enc("items(id,summary,description,start,end,status,recurringEventId,attendees(self,responseStatus))");
           return fetch(u, {headers:{Authorization:"Bearer " + token()}}).then(function(r){ return r.json().then(function(j){ if (!r.ok) throw {code:"tool_error", server:"Google Calendar", message:(j.error && j.error.message) || ("HTTP " + r.status)}; return {items:j.items || []}; }); }); },
       delete_event: function(i){ return capi(CA + "/" + encodeURIComponent(i.eventId), {method:"DELETE"}).then(function(){ return {ok:true}; }); }
+    },
+    "Gmail": {
+      /* Runs in the person's browser: the token and the emails never leave the device */
+      search_threads: function(i){
+        var G = "https://gmail.googleapis.com/gmail/v1/users/me/messages", H = {headers:{Authorization:"Bearer " + token()}};
+        var fail = function(r, j){ if (r.status === 403 || r.status === 401) ls("la_gmail", null); throw {code:"tool_error", server:"Gmail", message:(j.error && j.error.message) || ("HTTP " + r.status)}; };
+        return fetch(G + "?maxResults=" + (i.pageSize || 20) + "&q=" + enc(i.query || ""), H).then(function(r){ return r.json().then(function(j){ if (!r.ok) fail(r, j);
+          return Promise.all((j.messages || []).map(function(m){ return fetch(G + "/" + m.id + "?format=metadata&metadataHeaders=From&metadataHeaders=Subject&metadataHeaders=Date", H).then(function(r2){ return r2.ok ? r2.json() : null; }).catch(function(){ return null; }); }));
+        }); }).then(function(ms){ return {threads:ms.filter(Boolean).map(function(m){ var h = {}; ((m.payload && m.payload.headers) || []).forEach(function(x){ h[x.name.toLowerCase()] = x.value; });
+          return {id:m.threadId || m.id, messages:[{date:new Date(+m.internalDate || Date.now()).toISOString().slice(0, 10), sender:h.from || "", subject:h.subject || "", snippet:(m.snippet || "").replace(/&#39;/g, "'").replace(/&amp;/g, "&").replace(/&quot;/g, '"')}]}; })}; });
+      }
     },
     "Google Sheets": {
       get_values: function(i){return api(SH+i.spreadsheetId+"/values/"+enc(i.range)+"?valueRenderOption=FORMATTED_VALUE")},
