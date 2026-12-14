@@ -1743,6 +1743,7 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
  if(t.dataset.oacopy){try{navigator.clipboard.writeText(OBAI_MCP).then(()=>{t.textContent="Copied ✓"},()=>{t.textContent="Press and hold the address to copy it"})}catch(er){t.textContent="Press and hold the address to copy it"}return}
  if(t.dataset.oadone)return obaiSweep();
  if(t.dataset.oaend!==undefined)return obaiEnd(t.dataset.oaend)});
+if(window.LA_NEWONB&&/[?&]newday/.test(location.search)){let k=0;(function w(){if(SHEET&&$("pages")&&!$("pages").hidden)return obAI();if(++k<60)setTimeout(w,1000)})()}
 window.LA_NEWONB="tla";
 /* ---------- boot ---------- */
 function showApp(){const first=!!wtGet().new&&!wtGet().intro;$("setup").hidden=true;$("pages").hidden=false;$("nav").hidden=false;$("modesw").hidden=false;$("light").hidden=false;setMode(first?"deep":MODE,true);if(first){window.__wtHold=Date.now();try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}const home=()=>{try{$("pages").scrollLeft=0;go(0,true);window.scrollTo({top:0})}catch(e){}};home();[60,300,800,1500].forEach(t=>setTimeout(home,t))}render();const i=names.indexOf(location.hash.slice(1));if(!first&&i>0)setTimeout(()=>go(i,true),50)}
