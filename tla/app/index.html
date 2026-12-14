@@ -1530,10 +1530,10 @@ function sheetClose(){try{if(VN.rec&&VN.rec.state==="recording"){VN.rec.onstop=(
 function eOpt(act,ico,t,sub,cls){return`<button class="eopt${cls?" "+cls:""}" data-eact="${act}"><span class="ei" aria-hidden="true">${ico}</span><span><b>${t}</b>${sub?`<small>${sub}</small>`:""}</span></button>`}
 function menuFor(k,row){const s=shGet(k,row),t=esc(itemTitle(k,row));let h=`<p class="eh">${t}</p>`;
  if(k==="ren")h+=eOpt(`done:ren:${row}`,"✓","Done","Sorted for now. It moves down to next time")+eOpt(`fin:ren:${row}`,"✓✓","All done","Finished for good, off your list")+eOpt(`det:ren:${row}`,EDI,"Edit details","Name, provider, date or price");
- if(k==="rev")h+=eOpt(`radd:rev:${row}`,"＋","Add to my list","")+eOpt(`roff:rev:${row}`,"–","Leave off","Not one of mine");
+ if(k==="rev")h+=eOpt(`radd:rev:${row}`,"＋","Add to my list","Yes, keep track of this for me","sh")+eOpt(`roff:rev:${row}`,"–","Leave off","Not one of mine");
  if(k==="fam")h+=eOpt(`fed:fam:${row}`,EDI,"Edit","Name, what it is, date, notes")+eOpt(`frem:fam:${row}`,"⏰",((D.fam[row-1]||[])[7]?"Reminder on":"Remind me 14 days before"),((D.fam[row-1]||[])[7]?"Tap to turn it off":"Google emails you"));
  if(k==="notes"){const n=noteDates(row).length,on=noteRems(row).length;h+=eOpt(`ned:notes:${row}`,EDI,"Edit","Change the heading or what it says")+(on?eOpt(`nrem:notes:${row}`,"⏰",`Reminders on (${on})`,"Tap to turn them off"):n?eOpt(`nrem:notes:${row}`,"⏰","Remind me 14 days before",`Puts the ${n} date${n>1?"s":""} in Dates. Google emails you`):"")}
- if(!s)h+=eOpt(`share:${k}:${row}`,"🤝","Share me","Ask someone to take this off your plate","sh");
+ if(!s)h+=eOpt(`share:${k}:${row}`,"🤝","Share me","Ask someone to take this off your plate",k==="rev"?"":"sh");
  else if(s.st==="off")h+=eOpt(`acc:${k}:${row}`,"✓",`${esc(s.who)} said yes`,"Turns it green","sh")+eOpt(`nudge:${k}:${row}`,"✉",`Nudge ${esc(s.who)}`,"Send it again")+eOpt(`unshare:${k}:${row}`,"↩","Take it back","Stop sharing");
  else if(s.st==="no")h+=eOpt(`reshare:${k}:${row}`,"🤝","Ask someone else","Share me with another person","sh")+eOpt(`unshare:${k}:${row}`,"↩","Keep it myself","Clear the share");
  else if(s.st==="acc")h+=eOpt(`shdone:${k}:${row}`,"✓",`${esc(s.who)}'s done it`,"Shows a tick","sh")+eOpt(`unshare:${k}:${row}`,"↩","Take it back","Stop sharing");
