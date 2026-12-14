@@ -552,6 +552,15 @@ body.lite #nav,body.lite #pages{display:none!important}
 button.b[data-dec="Add"]{background:#0fb5ae!important;border-color:#0fb5ae!important;color:#fff!important;font-weight:600!important;box-shadow:0 4px 14px rgba(15,181,174,.35);transition:transform .12s ease,box-shadow .2s ease}
 button.b[data-dec="Add"]:active{transform:scale(.96);box-shadow:0 2px 8px rgba(15,181,174,.3)}
 button.b[data-dec="Add"]:before{content:"＋ ";font-weight:700}
+
+/* To check (14 Dec): green tab, one-tap Add on every card, Edit kept quiet */
+nav button[data-i="2"]{background:#0fb5ae!important;color:#fff!important}
+nav button[data-i="2"][aria-selected=true]{background:#0a8f89!important;color:#fff!important}
+.card.q button.qadd{display:flex;width:100%;min-height:50px;margin:12px 0 2px;font-size:16px!important;border-radius:999px;justify-content:center;align-items:center}
+.card.q .edbtn{border:0!important;background:none!important;color:#8a8a8a!important;min-height:32px!important;padding:0 4px!important;font-weight:500!important;font-size:13px!important;box-shadow:none!important}
+.card.q .qhint{font-size:13px;color:#888}
+
+html body .card.q button.b.p[data-dec="Add"],html body button.b.p[data-dec="Add"]{background:#0fb5ae!important;border-color:#0fb5ae!important;color:#fff!important}
 </style>
 </head>
 <body><div class="hsky" aria-hidden="true"><div class="hs-fx"></div></div><script>(function(){var k,sky=document.querySelector(".hsky .hs-fx"),R=function(a,b){return a+Math.random()*(b-a)};if(!sky)return;
@@ -1191,7 +1200,7 @@ function renderReview(){
  const open=rows.filter(x=>!x.r[6]),done=rows.filter(x=>x.r[6]);
  $("pip").hidden=!open.length;$("pip").textContent=open.length;
  $("qs").innerHTML=open.map(x=>{const r=x.r,o=QOPEN.has(x.row);return `<div class="card q${shCls("rev",x.row)?" sh"+shCls("rev",x.row):""}${o?"":" fold"}" data-qfold="${x.row}"><div class="top"><span class="qchev" aria-hidden="true">${o?"▾":"▸"}</span><b>${esc(r[1])}</b><span class="amt">${money(r[2])?gbp(money(r[2])):""}</span>${edBtn("rev",x.row,r[1])}</div>${shBadge("rev",x.row)}
-  ${o?"":`<button class="qhint" aria-expanded="false">${esc(r[3]||"Tap to see more")}</button>`}<div class="qbody"${o?"":" hidden"}><p>${esc([r[3],r[4]&&"last "+r[4],r[9]&&"due "+r[9]].filter(Boolean).join(" · "))}<br>${esc(r[5])}</p><input id="n${x.row}" placeholder="Optional note" aria-label="Note for ${esc(r[1])}">
+  ${o?"":`<button class="b p qadd" data-dec="Add" data-row="${x.row}">Add to my list</button>`}${o?"":`<button class="qhint" aria-expanded="false">${esc(r[3]||"Tap to see more")}</button>`}<div class="qbody"${o?"":" hidden"}><p>${esc([r[3],r[4]&&"last "+r[4],r[9]&&"due "+r[9]].filter(Boolean).join(" · "))}<br>${esc(r[5])}</p><input id="n${x.row}" placeholder="Optional note" aria-label="Note for ${esc(r[1])}">
   <div class="row"><button class="b p" data-dec="Add" data-row="${x.row}">Add to my list</button><button class="b" data-dec="Leave off" data-row="${x.row}">Leave off</button></div></div></div>`}).join("")||`<div class="empty">✓ Nothing to check. You're up to date.</div>`;
  $("doneH").hidden=!done.length;
  $("answered").innerHTML=done.slice(-15).reverse().map(x=>`<div class="done">${esc(x.r[1])}: <b>${esc(x.r[6])}</b>${/^leave off/i.test(x.r[6]||"")?`<button class="b sm redo" data-redo="${x.row}">Edit</button>`:/^add/i.test(x.r[6]||"")?`<small> · remove it from your list if it was a mistake</small>`:""}</div>`).join("")}
