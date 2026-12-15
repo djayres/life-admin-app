@@ -31,6 +31,8 @@ window.LA_SHELL=1;
     history.replaceState(null, "", HERE);
   }
 
+  /* Google reviewer route (15 Dec): ?gmailtest turns the Gmail option on for any account on this browser */
+  try { if (/[?&]gmailtest/.test(location.search)) ls("la_gmail_try", "1"); } catch(e) {}
   function gmailTester(){ if (/^tla\./.test(location.hostname) || /\/(tla|TLA)\//.test(location.pathname)) return false; return ls("la_gmail_try") === "1" || GMAIL_TESTERS.indexOf((ls("la_email") || "").toLowerCase()) >= 0; }
   function token(){var t=ls("la_tok"),e=Number(ls("la_exp")||0);return t&&e>Date.now()?t:null}
   function signIn(silent, addCal){
