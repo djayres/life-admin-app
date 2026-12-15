@@ -350,7 +350,7 @@ a.b{display:inline-flex;align-items:center;justify-content:center;text-decoratio
 #obai .oa-bar{height:6px;border-radius:9px;background:#eee;overflow:hidden;margin-top:18px}#obai .oa-bar u{display:block;height:100%;width:40%;background:#0fb5ae;border-radius:9px;animation:oab 1.3s ease-in-out infinite}
 @media (min-width:700px){#obai .oa-pic{max-width:520px;height:300px;margin:28px auto 6px;border-radius:24px}#obai .oa-pic:after{display:none}}
 @keyframes oab{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
-</style>
+.qbody a.b.sm{display:inline-block;padding:7px 16px;border:1.5px solid #0fb5ae;border-radius:18px;color:#0a7a75;font-weight:600;text-decoration:none}.qsrc{margin:8px 0;padding:10px 12px;border-radius:12px;background:#f3faf8;font-size:14px;line-height:1.45;color:#3d4a43}</style>
 <style id="clean">
 /* Clean theme (Dec 2026): white, black, thin type. Remove this block to go back to apricot. */
 :root{--deep:#111;--ink:#111;--bg:#fff;--card:#fff;--muted:#6f6f6f;--line:#ececec;--sand:#f4f4f4;--hot:#111}
@@ -656,7 +656,7 @@ const GM="Gmail", GD="Google Drive", GS="Google Sheets", GC="Google Calendar", T
 const TABS={ren:"Renewals",bills:"Monthly bills",rev:"To review",log:"Change log",stamp:"Status",fam:"Family",gifts:"Presents",notes:"Notes",lists:"Share lists"};
 const HEAD={ren:["Item","Who","Provider","Policy / reference","Due / renewal date","Days left","Last price (£)","How it's paid","Status","Notes","Source","Renewal quote (£)","Documents","Account link","Calendar","Shared"],
  bills:["Bill","Provider","Reference","Day of month","Latest amount (£)","Contract end / type","Notes"],
- rev:["Found on","Payee","Amount (£)","How often","Last seen","Question","Decision","Decided on","Kind","Due date","Provider","Shared"],
+ rev:["Found on","Payee","Amount (£)","How often","Last seen","Question","Decision","Decided on","Kind","Due date","Provider","Shared","Email","From the email"],
  log:["Date","Change","Detail"],stamp:["Check","When","Detail"],
  fam:["Person","What","Date","End date","Repeats","Kind","Notes","Reminder","Calendar","Shared"],gifts:["For","Present","Occasion","Price (£)","Status","Where from","Added","Notes"],notes:["Person","Title","Body","Updated","Shared"],lists:["List","Title","Key","Added","Role"]};
 const D={ren:[],bills:[],rev:[],stamp:[],log:[],fam:[],gifts:[],notes:[],lists:[]};const MISSING=new Set();
@@ -692,7 +692,7 @@ async function findSheet(){
  const f=(p?.files||p?.items||p?.content?.files||[])[0];return f?.id||null}
 async function loadAll(){
  await Promise.all(Object.keys(TABS).map(async k=>{try{D[k]=vals(await call(GS,"get_values",{spreadsheetId:SHEET,range:q(TABS[k])+"!A1:P300"}));if(!D[k].length)D[k]=[HEAD[k]]}catch(e){D[k]=[HEAD[k]];if(k==="fam"||k==="gifts"||k==="notes"||k==="lists")MISSING.add(k)}}));
- render();if(!sample&&window.LA_SHELL&&SHEET)setTimeout(()=>{try{tidyCheck()}catch(e){}},50)}
+ render();if(!sample&&window.LA_SHELL&&SHEET)setTimeout(()=>{try{if(D.rev&&D.rev[0]&&D.rev[0].length<14)put(q(TABS.rev)+"!M1:N1",[["Email","From the email"]]).catch(()=>{})}catch(e){}try{tidyCheck()}catch(e){}},50)}
 async function put(range,values){return call(GS,"update_values",{spreadsheetId:SHEET,range,values})}
 async function ensureTab(k){if(!MISSING.has(k))return;try{await call(GS,"update_spreadsheet",{spreadsheetId:SHEET,requests:[{addSheet:{properties:{title:TABS[k],gridProperties:{frozenRowCount:1}}}}]})}catch(e){}
  await put(q(TABS[k])+"!A1",[HEAD[k]]);D[k]=[HEAD[k]];MISSING.delete(k)}
@@ -722,7 +722,7 @@ function cleanItems(v){const a=Array.isArray(v)?v:(v?.items||[]);return a.filter
 async function addFindings(items,source){
  const nk=t=>String(t||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim(),have=new Set();(D.rev||[]).slice(1).forEach(r=>have.add(nk(r[1])));(D.ren||[]).slice(1).forEach(r=>have.add(nk(r[0])));(D.bills||[]).slice(1).forEach(r=>have.add(nk(r[0])));
  items=items.filter(x=>{const k=nk(x.payee);if(!k||have.has(k))return false;have.add(k);return true});
- const rows=items.map(x=>[uk(new Date()),String(x.payee).slice(0,80),x.amount?Number(x.amount)||"":"",String(x.how_often||"").slice(0,60),String(x.last_seen||"").slice(0,20),String(x.question||"").slice(0,240),"","",x.kind==="renewal"?"renewal":x.kind==="date"?"date":"bill",String(x.due_date||"").slice(0,20),String(x.provider||"").slice(0,80)]);
+ const rows=items.map(x=>[uk(new Date()),String(x.payee).slice(0,80),x.amount?Number(x.amount)||"":"",String(x.how_often||"").slice(0,60),String(x.last_seen||"").slice(0,20),String(x.question||"").slice(0,240),"","",x.kind==="renewal"?"renewal":x.kind==="date"?"date":"bill",String(x.due_date||"").slice(0,20),String(x.provider||"").slice(0,80),"",String(x.tid||"").slice(0,40),String(x.src||"").slice(0,300)]);
  if(rows.length)await append("rev",rows);return rows.length}
 
 /* ---------- Calendar sweep: daily (first open of the day), once Calendar is connected ---------- */
@@ -763,12 +763,12 @@ function calSweepDue(){const st=(D.stamp||[]).find(r=>r[0]==="Calendar"),d=st&&p
 const SWEEP_Q=["MOT (due OR reminder OR expires)","insurance (renewal OR \"renewal date\" OR \"policy schedule\" OR \"auto renew\")","(energy OR electricity OR gas) (tariff OR \"fixed until\" OR \"end date\" OR switch)","(broadband OR mobile OR SIM OR \"TV licence\") (contract OR bill OR renewal)","(\"direct debit\" OR subscription OR membership) (confirmation OR renewal OR \"will renew\")","(\"vehicle tax\" OR DVLA OR \"council tax\" OR water) (bill OR \"direct debit\" OR renewal)","(HMRC OR \"self assessment\" OR \"payment on account\") (tax OR return OR reminder)","(birthday OR anniversary OR \"save the date\" OR \"you're invited\" OR party) -category:social"];
 /* Email sweep on the device (14 Dec): Gmail read in the browser, finds picked by deviceFind. No Claude, nothing sent to us. */
 async function deviceSweepEmails(){const b=$("sweepBtn");if(b)b.disabled=true;
- try{try{await tidyCheck()}catch(e){}const seen=new Set(),lines=[];
+ try{try{await tidyCheck()}catch(e){}const seen=new Set(),lines=[],ids=[];
   for(const [i,qs] of SWEEP_Q.entries()){busy("Reading your emails on this device ("+(i+1)+"/"+SWEEP_Q.length+")…");
    const p=await call(GM,"search_threads",{query:qs+" newer_than:14m -category:promotions",pageSize:20});
-   for(const t of (p?.threads||[])){if(seen.has(t.id))continue;seen.add(t.id);const m=t.messages?.[0]||{};lines.push([String(m.date||"").slice(0,10),m.sender||"",m.subject||"",(m.snippet||"").replace(/[͏\s]+/g," ").slice(0,220)].join(" | "))}}
+   for(const t of (p?.threads||[])){if(seen.has(t.id))continue;seen.add(t.id);const m=t.messages?.[0]||{};ids.push(t.id);lines.push([String(m.date||"").slice(0,10),m.sender||"",m.subject||"",(m.snippet||"").replace(/[͏\s]+/g," ").slice(0,220)].join(" | "))}}
   busy("Picking out what matters ("+lines.length+" emails)…");
-  const r=await deviceFind(lines),n=await addFindings(cleanItems(r.items),"Gmail");
+  const r=await deviceFind(lines);r.items.forEach(x=>{let i=Number.isInteger(x.li)?x.li:-1;if(i<0){const w=String(x.provider||x.payee||"").toLowerCase().split(/[^a-z0-9]+/).filter(z=>z.length>3)[0];if(w)i=lines.findIndex(l=>l.toLowerCase().includes(w))}if(i>=0){x.tid=ids[i];if(!x.src){const [,f,sb,bd]=lines[i].split(" | ");x.src=(String(f||"").replace(/<.*$/,"").trim()+": "+(sb||"")+(bd?" — "+bd:"")).slice(0,300)}}});const n=await addFindings(cleanItems(r.items),"Gmail");
   await setStatus("Emails","Read on this device"+(r.how==="ai"?" with its built-in AI":"")+" ("+lines.length+" emails); "+(n?n+" new to check":"nothing new"));
   await log("Email sweep",lines.length+" emails read on the device; "+n+" new to check");
   busy("");flash(n?n+" new thing"+(n>1?"s":"")+" to check. Swipe to To check.":"Emails checked: nothing new.");render();
@@ -1176,7 +1176,7 @@ function renderReview(){
  const open=rows.filter(x=>!x.r[6]),done=rows.filter(x=>x.r[6]&&x.r[6]!=="Tidied");
  $("pip").hidden=!open.length;$("pip").textContent=open.length;
  $("qs").innerHTML=open.map(x=>{const r=x.r,o=QOPEN.has(x.row);return `<div class="card q${shCls("rev",x.row)?" sh"+shCls("rev",x.row):""}${o?"":" fold"}" data-qfold="${x.row}"><div class="top"><span class="qchev" aria-hidden="true">${o?"▾":"▸"}</span><b>${esc(r[1])}</b><span class="amt">${money(r[2])?gbp(money(r[2])):""}</span>${edBtn("rev",x.row,r[1])}</div>${shBadge("rev",x.row)}
-  ${o?"":`<button class="b p qadd" data-dec="Add" data-row="${x.row}">Add to my list</button>`}${o?"":`<button class="qhint" aria-expanded="false">${esc(r[9]?(r[8]==="date"?"On ":"Due ")+r[9]:(r[3]||"Tap to see more"))}</button>`}<div class="qbody"${o?"":" hidden"}><p>${esc([r[3],r[4]&&"last "+r[4],r[9]&&"due "+r[9]].filter(Boolean).join(" · "))}<br>${esc(r[5])}</p><input id="n${x.row}" placeholder="Optional note" aria-label="Note for ${esc(r[1])}">
+  ${o?"":`<button class="b p qadd" data-dec="Add" data-row="${x.row}">Add to my list</button>`}${o?"":`<button class="qhint" aria-expanded="false">${esc((r[9]?(r[8]==="date"?"On ":"Due ")+r[9]+" · ":"")+"Tap to see more")}</button>`}<div class="qbody"${o?"":" hidden"}><p>${esc([r[3],r[4]&&"last "+r[4],r[9]&&"due "+r[9]].filter(Boolean).join(" · "))}<br>${esc(r[5])}</p>${r[13]?`<p class="qsrc"><b>From the email</b><br>${esc(r[13])}</p>`:""}${r[12]?`<p><a class="b sm" href="https://mail.google.com/mail/u/0/#all/${encodeURIComponent(r[12])}" target="_blank" rel="noopener">Open the email</a></p>`:""}<input id="n${x.row}" placeholder="Optional note" aria-label="Note for ${esc(r[1])}">
   <div class="row"><button class="b p" data-dec="Add" data-row="${x.row}">Add to my list</button><button class="b" data-dec="Leave off" data-row="${x.row}">Leave off</button></div></div></div>`}).join("")||`<div class="empty">✓ Nothing to check. You're up to date.</div>`;
  $("doneH").hidden=!done.length;
  $("answered").innerHTML=done.slice(-15).reverse().map(x=>`<div class="done">${esc(x.r[1])}: <b>${esc(x.r[6])}</b>${/^leave off/i.test(x.r[6]||"")?`<button class="b sm redo" data-redo="${x.row}">Edit</button>`:/^add/i.test(x.r[6]||"")?`<small> · remove it from your list if it was a mistake</small>`:""}</div>`).join("")}
@@ -1762,7 +1762,7 @@ function rfAmount(t,monthly){const s=String(t);let m=(monthly&&s.match(/£\s?([\
 const rfD=d=>d?String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0")+"/"+d.getFullYear():"";
 const rfNice=d=>d?d.getDate()+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]+" "+d.getFullYear():"";
 function rulesFind(lines){const out=[],seen=new Set(),now=today();
- for(const l of lines){const [d,from,subj,body]=String(l).split(" | ");let prov=String(from||"").replace(/<.*$/,"").replace(/["\\]/g,"").trim()||"Unknown sender";{const em=prov.match(/@([a-z0-9.-]+)/i)||String(from||"").match(/@([a-z0-9.-]+)/i);if(/@|^[^ ]+\.[a-z]{2,}$/i.test(prov)&&em){const parts=em[1].toLowerCase().split(".").filter(x=>!/^(mail|email|e|updates?|news|info|noreply|no-reply|hello|notifications?|co|com|uk|org|net|family|io)$/.test(x));const w=parts[parts.length-1]||parts[0]||em[1];prov=w.charAt(0).toUpperCase()+w.slice(1)}}const txt=(subj||"")+". "+(body||"");
+ for(const [li,l] of lines.entries()){const [d,from,subj,body]=String(l).split(" | ");let prov=String(from||"").replace(/<.*$/,"").replace(/["\\]/g,"").trim()||"Unknown sender";{const em=prov.match(/@([a-z0-9.-]+)/i)||String(from||"").match(/@([a-z0-9.-]+)/i);if(/@|^[^ ]+\.[a-z]{2,}$/i.test(prov)&&em){const parts=em[1].toLowerCase().split(".").filter(x=>!/^(mail|email|e|updates?|news|info|noreply|no-reply|hello|notifications?|co|com|uk|org|net|family|io)$/.test(x));const w=parts[parts.length-1]||parts[0]||em[1];prov=w.charAt(0).toUpperCase()+w.slice(1)}}const txt=(subj||"")+". "+(body||"");
   if((RF_ADS.test(txt)||RF_CMP.test(prov+" "+String(from||"")))&&!/\byour (policy|renewal|bill|plan|contract|membership) (number|schedule|documents?|is|has|will)\b/i.test(txt))continue;
   const isDate=RF_DATEY.test(txt),isRen=!isDate&&RF_RENEW.test(txt),isBill=!isDate&&!isRen&&RF_BILL.test(txt);if(!isDate&&!isRen&&!isBill)continue;
   let due=rfBestDate(txt);const monthly=/£\s?[\d,.]+\s*(a month|per month)|each month|monthly direct debit|a month by direct debit/i.test(txt),amt=isDate?null:rfAmount(txt,monthly);if(monthly&&due&&due<now)due=null;
@@ -1776,7 +1776,7 @@ function rulesFind(lines){const out=[],seen=new Set(),now=today();
   const ls=String(d||"").match(/(\d{4})-(\d\d)-(\d\d)/);
   const gb=n=>"£"+(Number.isInteger(n)?n:n.toFixed(2));
   const q=isDate?title+(due?", "+rfNice(due):"")+". Add it to your dates?":(isRen&&due)?(own?"Your "+(/^(Council tax|Water|Vehicle tax)$/.test(cat)?cat.toLowerCase():cat):(cat||prov)+" with "+short)+" "+(RF_VERB[cat]||"renews on")+" "+rfNice(due)+(amt?" ("+gb(amt)+(monthly?" a month":"")+")":"")+". Track it?":(amt?gb(amt)+(monthly?" a month":"")+" to "+short:short)+". Add it?";
-  out.push({payee:title,provider:prov,kind:isDate?"date":isRen&&due?"renewal":"bill",due_date:rfD(due),amount:amt,how_often:monthly?"Monthly":isRen?"Yearly":"",last_seen:ls?ls[3]+"/"+ls[2]+"/"+ls[1]:"",question:q})}
+  out.push({li,src:(String(from||"").replace(/<.*$/,"").trim()+": "+String(subj||"")+(body?" — "+body:"")).slice(0,300),payee:title,provider:prov,kind:isDate?"date":isRen&&due?"renewal":"bill",due_date:rfD(due),amount:amt,how_often:monthly?"Monthly":isRen?"Yearly":"",last_seen:ls?ls[3]+"/"+ls[2]+"/"+ls[1]:"",question:q})}
  return out.slice(0,25)}
 async function rfDeviceAI(lines){const LM=window.LanguageModel;if(!LM||!LM.availability||!lines.length)return null;
  try{const io={expectedInputs:[{type:"text",languages:["en"]}],expectedOutputs:[{type:"text",languages:["en"]}]};if((await LM.availability(io))!=="available")return null;
@@ -1798,7 +1798,7 @@ function rfKeep(x){const t=String(x.payee||"").trim(),p=String(x.provider||"");i
 async function tidyCheck(){const rows=(D.rev||[]).slice(1).map((r,i)=>({r,row:i+2})).filter(x=>x.r[1]&&!x.r[6]&&!rfKeep({payee:x.r[1],provider:x.r[10],kind:x.r[8],due_date:x.r[9],amount:x.r[2]}));
  rows.forEach(x=>{x.r[6]="Tidied"});if(rows.length)render();
  for(const x of rows){try{await put(q(TABS.rev)+"!G"+x.row,[["Tidied"]])}catch(e){}}if(rows.length){try{await log("Tidied To check",rows.length+" unlikely items hidden")}catch(e){}}return rows.length}
-window.LA_dbg={get D(){return D},rfKeep,tidyCheck,deviceFind,rulesFind};
+window.LA_dbg={get D(){return D},rfKeep,tidyCheck,deviceFind,rulesFind,render:()=>render()};
 async function deviceFind(lines){const rules=rulesFind(lines).filter(rfKeep);let ai=null;
  try{ai=await Promise.race([rfDeviceAI(lines),new Promise(r=>setTimeout(()=>r(null),100000))])}catch(e){ai=null}
  if(ai)ai=ai.filter(rfKeep);if(ai&&ai.length){const have=new Set(ai.map(x=>String(x.payee).toLowerCase()));window.__rfHow="ai";return{how:"ai",items:ai.concat(rules.filter(x=>x.kind==="renewal"&&!have.has(String(x.payee).toLowerCase()))).slice(0,25)}}
