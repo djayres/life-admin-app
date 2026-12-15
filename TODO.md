@@ -4,6 +4,9 @@
 Darren: Share the load needs to be much more prominent. Rebuild it as a headline feature, not a side option, and remove the current weak version. Where it shows today: onboarding slide 4 ("It doesn't all have to be you"), the Share me button on cards, and the Share list page (lsHome). To decide: which of these goes, and where the new version lives (own tab, home screen, first-run).
 Darren 15 Dec: the onboarding slide is fine. The problem is what happens on the page itself (the Share list page and Share me). Talk it through Wed 16 Dec at 9am before building.
 
+## PRIORITY 2 (15 Dec): colours feel off
+Darren wants a brighter teal and yellow: "think EE mobile" (bold, bright, confident). Today the app's main colours are a teal (#0fb5ae), a dark green (#0f3d24), mint (#7fd1ae) and pinks (#ff4d8d, #ec4899), with no yellow at all. Talk through on 16 Dec alongside Share the load: show a few palette options side by side before changing anything.
+
 ## DECISION 14 Dec (later): one-tap day one, emails read on the device
 The connector route (pick your AI, paste an address) was too clunky. New plan: Life Admin reads Gmail itself, on the person's device, with one Google Allow at sign-in (Gmail added to Calendar and Drive). Finds come from the device's own built-in AI where there is one (Chrome's Gemini Nano via window.LanguageModel now; Apple's on-device model in the iPhone app later) or from rules (rulesFind in index.html). Nothing is sent to us or any AI company. Day one: Let's get started > Allow Google > Having a look > I found N. Built on TLA (LA_ONETAP). The AI-choice screens and the connector (api.wearelifeadmin.com/mcp, live) stay as an optional extra for later, e.g. in Settings. Still to do for the live app: add gmail.readonly to sign-in and apply for Google restricted-scope verification (on-device only, aiming to avoid the paid security assessment), and the Gmail reading code in shell.js.
 
