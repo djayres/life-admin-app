@@ -9,3 +9,4 @@ cp patch.py build_tla.py make_tla_builder.py /home/claude/tla-repo/source/
 mkdir -p /home/claude/life-admin-app/tla/app && cp patch.py build_tla.py make_tla_builder.py /home/claude/life-admin-app/tla/ && cp app/index.html /home/claude/life-admin-app/tla/app/ && cp /home/claude/sync_all.sh /home/claude/life-admin-app/tla/
 echo wearelifeadmin.com > /home/claude/life-admin-app/docs/CNAME && echo tla.wearelifeadmin.com > /home/claude/tla-repo/CNAME
 echo "LA + TLA rebuilt"
+python3 /home/claude/checkjs.py /home/claude/life-admin-app/docs/index.html /home/claude/tla-repo/index.html || { echo "BUILD HAS A SYNTAX ERROR - DO NOT PUSH"; exit 1; }
