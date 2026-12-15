@@ -793,7 +793,7 @@ function calSweepDue(){const st=(D.stamp||[]).find(r=>r[0]==="Calendar"),d=st&&p
 const SWEEP_Q=["MOT (due OR reminder OR expires)","insurance (renewal OR \"renewal date\" OR \"policy schedule\" OR \"auto renew\")","(energy OR electricity OR gas) (tariff OR \"fixed until\" OR \"end date\" OR switch)","(broadband OR mobile OR SIM OR \"TV licence\") (contract OR bill OR renewal)","(\"direct debit\" OR subscription OR membership) (confirmation OR renewal OR \"will renew\")","(\"vehicle tax\" OR DVLA OR \"council tax\" OR water) (bill OR \"direct debit\" OR renewal)","(HMRC OR \"self assessment\" OR \"payment on account\") (tax OR return OR reminder)","(birthday OR anniversary OR \"save the date\" OR \"you're invited\" OR party) -category:social"];
 /* Email sweep on the device (14 Dec): Gmail read in the browser, finds picked by deviceFind. No Claude, nothing sent to us. */
 async function deviceSweepEmails(){const b=$("sweepBtn");if(b)b.disabled=true;
- try{const seen=new Set(),lines=[];
+ try{try{await tidyCheck()}catch(e){}const seen=new Set(),lines=[];
   for(const [i,qs] of SWEEP_Q.entries()){busy("Reading your emails on this device ("+(i+1)+"/"+SWEEP_Q.length+")…");
    const p=await call(GM,"search_threads",{query:qs+" newer_than:14m -category:promotions",pageSize:20});
    for(const t of (p?.threads||[])){if(seen.has(t.id))continue;seen.add(t.id);const m=t.messages?.[0]||{};lines.push([String(m.date||"").slice(0,10),m.sender||"",m.subject||"",(m.snippet||"").replace(/[͏\s]+/g," ").slice(0,220)].join(" | "))}}
@@ -1197,10 +1197,10 @@ function renderCosts(){
 const QOPEN=new Set();
 function renderReview(){
  const rows=D.rev.slice(1).map((r,i)=>({r,row:i+2})).filter(x=>x.r[1]);
- const open=rows.filter(x=>!x.r[6]),done=rows.filter(x=>x.r[6]);
+ const open=rows.filter(x=>!x.r[6]),done=rows.filter(x=>x.r[6]&&x.r[6]!=="Tidied");
  $("pip").hidden=!open.length;$("pip").textContent=open.length;
  $("qs").innerHTML=open.map(x=>{const r=x.r,o=QOPEN.has(x.row);return `<div class="card q${shCls("rev",x.row)?" sh"+shCls("rev",x.row):""}${o?"":" fold"}" data-qfold="${x.row}"><div class="top"><span class="qchev" aria-hidden="true">${o?"▾":"▸"}</span><b>${esc(r[1])}</b><span class="amt">${money(r[2])?gbp(money(r[2])):""}</span>${edBtn("rev",x.row,r[1])}</div>${shBadge("rev",x.row)}
-  ${o?"":`<button class="b p qadd" data-dec="Add" data-row="${x.row}">Add to my list</button>`}${o?"":`<button class="qhint" aria-expanded="false">${esc(r[3]||"Tap to see more")}</button>`}<div class="qbody"${o?"":" hidden"}><p>${esc([r[3],r[4]&&"last "+r[4],r[9]&&"due "+r[9]].filter(Boolean).join(" · "))}<br>${esc(r[5])}</p><input id="n${x.row}" placeholder="Optional note" aria-label="Note for ${esc(r[1])}">
+  ${o?"":`<button class="b p qadd" data-dec="Add" data-row="${x.row}">Add to my list</button>`}${o?"":`<button class="qhint" aria-expanded="false">${esc(r[9]?(r[8]==="date"?"On ":"Due ")+r[9]:(r[3]||"Tap to see more"))}</button>`}<div class="qbody"${o?"":" hidden"}><p>${esc([r[3],r[4]&&"last "+r[4],r[9]&&"due "+r[9]].filter(Boolean).join(" · "))}<br>${esc(r[5])}</p><input id="n${x.row}" placeholder="Optional note" aria-label="Note for ${esc(r[1])}">
   <div class="row"><button class="b p" data-dec="Add" data-row="${x.row}">Add to my list</button><button class="b" data-dec="Leave off" data-row="${x.row}">Leave off</button></div></div></div>`}).join("")||`<div class="empty">✓ Nothing to check. You're up to date.</div>`;
  $("doneH").hidden=!done.length;
  $("answered").innerHTML=done.slice(-15).reverse().map(x=>`<div class="done">${esc(x.r[1])}: <b>${esc(x.r[6])}</b>${/^leave off/i.test(x.r[6]||"")?`<button class="b sm redo" data-redo="${x.row}">Edit</button>`:/^add/i.test(x.r[6]||"")?`<small> · remove it from your list if it was a mistake</small>`:""}</div>`).join("")}
@@ -1814,7 +1814,12 @@ async function rfDeviceAI(lines){const LM=window.LanguageModel;if(!LM||!LM.avail
 const RF_JUNKT=/^(renewal|reminder|your renewal|renewal reminder|important information|account update|update|your account|unknown sender|notification|payment|invoice|receipt|order|subscription|membership|insurance|policy)$/i;
 function rfKeep(x){const t=String(x.payee||"").trim(),p=String(x.provider||"");if(!t||RF_JUNKT.test(t.replace(/[^a-z ]/gi,"").trim()))return false;
  if(RF_CMP.test(t+" "+p)||/\b(clickmechanic|fixter|bookmygarage|halfords autocentre offer)\b/i.test(t+" "+p))return false;
+ if(/\b(newsletter|digest|stock report|investor|how to|leader of|weekly|webinar|podcast|tips|news)\b/i.test(t+" "+p))return false;
+ if(/@/.test(t))return false;
  if(x.kind!=="date"&&!x.due_date&&!(Number(x.amount)>0))return false;return true}
+/* Tidy To check: unanswered items that fail the finder's rules are marked "Tidied" (hidden, kept in the Sheet) */
+async function tidyCheck(){const rows=(D.rev||[]).slice(1).map((r,i)=>({r,row:i+2})).filter(x=>x.r[1]&&!x.r[6]&&!rfKeep({payee:x.r[1],provider:x.r[10],kind:x.r[8],due_date:x.r[9],amount:x.r[2]}));
+ for(const x of rows){try{await put(q(TABS.rev)+"!G"+x.row,[["Tidied"]]);x.r[6]="Tidied"}catch(e){}}if(rows.length){try{await log("Tidied To check",rows.length+" unlikely items hidden")}catch(e){}}return rows.length}
 async function deviceFind(lines){const rules=rulesFind(lines).filter(rfKeep);let ai=null;
  try{ai=await Promise.race([rfDeviceAI(lines),new Promise(r=>setTimeout(()=>r(null),100000))])}catch(e){ai=null}
  if(ai)ai=ai.filter(rfKeep);if(ai&&ai.length){const have=new Set(ai.map(x=>String(x.payee).toLowerCase()));window.__rfHow="ai";return{how:"ai",items:ai.concat(rules.filter(x=>x.kind==="renewal"&&!have.has(String(x.payee).toLowerCase()))).slice(0,25)}}
@@ -1848,6 +1853,7 @@ function obaiFirst(){const k=obaiGet(),a=OBAI[k];if(!a)return obaiSweep();obaiSt
  <a class="oa-go" href="${a.ask+encodeURIComponent(OBAI_MSG)}" target="_blank" rel="noopener">Start my first sweep in ${a.n}</a><button class="oa-sec" data-oaback3="1">I’m back</button><button class="oa-later" data-oaback2="1">Back</button>`)}
 async function obaiSweep(back){obaiStep("sweep");const k=obaiGet(),a=OBAI[k];
  obaiShell("banner-relax-still.webp",`<p class="wl-k">Nearly there</p><h2>Having a look<b>…</b></h2><p class="oa-p">Reading your emails and calendar for renewals, bills and dates, right here on your device. This takes a few seconds.</p><div class="oa-bar"><u></u></div>`);
+ if(!back){try{await tidyCheck()}catch(e){}}
  const open=()=>(D.rev||[]).slice(1).filter(r=>r[1]&&!r[6]).length,n0=back?+(localStorage.getItem("la_ob_n0")||0):open();try{if(!back)localStorage.setItem("la_ob_n0",String(n0))}catch(e){}
  try{if(back){try{await loadAll()}catch(e){}}if(window.LA_NEWONB==="tla"&&!back)await sweepEmails();else if((sample||(window.LA_gmailReady&&LA_gmailReady()))&&!back)await sweepEmails();if(calOn())await sweepCalendar(false)}catch(e){}
  const n=Math.max(0,open()-n0);
