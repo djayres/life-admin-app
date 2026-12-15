@@ -1749,6 +1749,7 @@ const RF_VERB={"Energy":"ends on","Broadband":"ends on","Mobile":"ends on","Memb
 const RF_DATEY=/(?:['’]s \d{1,3}(?:st|nd|rd|th)\b|\bturns? \d{1,3}\b|\bis \d{1,3} on\b)|\b(birthday|anniversary|party|wedding|save the date|nativity|concert|parents.{0,2}evening|school trip|non-uniform|you.re invited|christening|graduation|sports day)\b/i;
 const RF_RENEW=/\b(renew|renewal|expires?|expiry|mot\b|insurance|policy|licen[cs]e|contract|tariff|fixed until|minimum term|ends? on|due by|tax return|cover)\b/i;
 const RF_BILL=/\b(direct debit|a month|per month|monthly|subscription|membership|bill is ready|instal?ments?)\b/i;
+const RF_CMP=/\b(comparethemarket|compare the market|confused\.com|confused|gocompare|go\.compare|moneysupermarket|quotezone|uswitch|meerkat)\b/i;
 const RF_ADS=/\b(compare \d|compare (car|home|pet|travel)|save up to|exclusive offer|% off|sale ends|black friday|win a|prize draw|marketing email|is your .{0,20} due\?)\b/i;
 function rfDates(t){const out=[];const s=String(t);
  for(const m of s.matchAll(/(\d{1,2})(?:st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?,?\s+(20\d\d)/gi))out.push({i:m.index,d:new Date(+m[3],RF_MON[m[2].toLowerCase().slice(0,3)]-1,+m[1])});
@@ -1761,8 +1762,8 @@ function rfAmount(t,monthly){const s=String(t);let m=(monthly&&s.match(/£\s?([\
 const rfD=d=>d?String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0")+"/"+d.getFullYear():"";
 const rfNice=d=>d?d.getDate()+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]+" "+d.getFullYear():"";
 function rulesFind(lines){const out=[],seen=new Set(),now=today();
- for(const l of lines){const [d,from,subj,body]=String(l).split(" | ");const prov=String(from||"").replace(/<.*$/,"").replace(/["\\]/g,"").trim()||"Unknown sender";const txt=(subj||"")+". "+(body||"");
-  if(RF_ADS.test(txt)&&!/\byour (policy|account|renewal|bill|plan|contract|membership)\b/i.test(txt))continue;
+ for(const l of lines){const [d,from,subj,body]=String(l).split(" | ");let prov=String(from||"").replace(/<.*$/,"").replace(/["\\]/g,"").trim()||"Unknown sender";{const em=prov.match(/@([a-z0-9.-]+)/i)||String(from||"").match(/@([a-z0-9.-]+)/i);if(/@|^[^ ]+\.[a-z]{2,}$/i.test(prov)&&em){const parts=em[1].toLowerCase().split(".").filter(x=>!/^(mail|email|e|updates?|news|info|noreply|no-reply|hello|notifications?|co|com|uk|org|net|family|io)$/.test(x));const w=parts[parts.length-1]||parts[0]||em[1];prov=w.charAt(0).toUpperCase()+w.slice(1)}}const txt=(subj||"")+". "+(body||"");
+  if((RF_ADS.test(txt)||RF_CMP.test(prov+" "+String(from||"")))&&!/\byour (policy|renewal|bill|plan|contract|membership) (number|schedule|documents?|is|has|will)\b/i.test(txt))continue;
   const isDate=RF_DATEY.test(txt),isRen=!isDate&&RF_RENEW.test(txt),isBill=!isDate&&!isRen&&RF_BILL.test(txt);if(!isDate&&!isRen&&!isBill)continue;
   let due=rfBestDate(txt);const monthly=/£\s?[\d,.]+\s*(a month|per month)|each month|monthly direct debit|a month by direct debit/i.test(txt),amt=isDate?null:rfAmount(txt,monthly);if(monthly&&due&&due<now)due=null;
   if((isRen||isDate)&&due&&due<now-7*864e5&&!monthly)continue;
@@ -1834,9 +1835,10 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
  if(t.dataset.oaback2)return obaiConnect(obaiGet());
  if(t.dataset.oaback3)return obaiSweep(true);
  if(t.dataset.oaend!==undefined)return obaiEnd(t.dataset.oaend)});
+try{if(/[?&]newday/.test(location.search))sessionStorage.setItem("la_newday","1")}catch(e){}
 setTimeout(()=>{if(!window.LA_NEWONB&&window.LA_gmailTester&&LA_gmailTester()){window.LA_NEWONB="la";window.LA_ONETAP=1}
-{let stp="";try{stp=localStorage.getItem("la_obstep")||""}catch(e){}if(window.LA_ONETAP){if(stp&&stp!=="sweep")try{localStorage.removeItem("la_obstep")}catch(e){}if(!/[?&]newday/.test(location.search)&&stp!=="sweep")stp="";else stp=stp==="sweep"&&!/[?&]newday/.test(location.search)?"sweep":"go"}
-if(window.LA_NEWONB&&(stp||/[?&]newday/.test(location.search))){let k=0;(function w(){if(SHEET&&$("pages")&&!$("pages").hidden){obAI(true);if(stp==="go"){try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}obaiSweep();return}const m=/[?&]newday/.test(location.search)?"pick":stp;if(m==="none")obaiNone();else if(/^connect:/.test(m))obaiConnect(m.slice(8));else if(m==="first")obaiFirst();else if(m==="sweep")obaiSweep(true);else obaiPick();return}if(++k<60)setTimeout(w,1000)})()}}},0);
+{let stp="";try{stp=localStorage.getItem("la_obstep")||""}catch(e){}if(window.LA_ONETAP){if(stp&&stp!=="sweep")try{localStorage.removeItem("la_obstep")}catch(e){}const nd=/[?&]newday/.test(location.search)||(()=>{try{return sessionStorage.getItem("la_newday")==="1"}catch(e){return false}})();if(!nd&&stp!=="sweep")stp="";else stp=stp==="sweep"&&!nd?"sweep":"go"}
+if(window.LA_NEWONB&&(stp||/[?&]newday/.test(location.search))){let k=0;(function w(){if(SHEET&&$("pages")&&!$("pages").hidden){obAI(true);if(stp==="go"){try{sessionStorage.removeItem("la_newday");history.replaceState(null,"",location.pathname+location.hash)}catch(e){}obaiSweep();return}const m=/[?&]newday/.test(location.search)?"pick":stp;if(m==="none")obaiNone();else if(/^connect:/.test(m))obaiConnect(m.slice(8));else if(m==="first")obaiFirst();else if(m==="sweep")obaiSweep(true);else obaiPick();return}if(++k<60)setTimeout(w,1000)})()}}},0);
 window.LA_NEWONB="tla";window.LA_ONETAP=1;
 /* ---------- boot ---------- */
 function showApp(){const first=!!wtGet().new&&!wtGet().intro;$("setup").hidden=true;$("pages").hidden=false;$("nav").hidden=false;$("modesw").hidden=false;$("light").hidden=false;setMode(first?"deep":MODE,true);if(first){window.__wtHold=Date.now();try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}const home=()=>{try{$("pages").scrollLeft=0;go(0,true);window.scrollTo({top:0})}catch(e){}};home();[60,300,800,1500].forEach(t=>setTimeout(home,t))}render();const i=names.indexOf(location.hash.slice(1));if(!first&&i>0)setTimeout(()=>go(i,true),50)}
@@ -1937,7 +1939,7 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
   const tg=$("sRem"),td=$("sRemD"),tf=$("sRemF"),msg=$("sRemMsg");
   const save=async()=>{const v=await remSet(tg.checked,14,td.checked,tf.checked);const k=[v.on&&"Next up",v.dates&&"Dates",v.fam&&"Family"].filter(Boolean);msg.textContent=k.length?"Saved. We'll email you 14 days before: "+k.join(", ")+".":"All reminders are off.";window.LA_calSync&&LA_calSync()};
   tg.onchange=save;td.onchange=save;tf.onchange=save;
-  if($("sGmailTgl"))$("sGmailTgl").onchange=e=>{const on=e.target.checked;if(on){if(window.LA_gmailSwitch)LA_gmailSwitch(true)}else{window.LA_gmailSwitch&&LA_gmailSwitch(false);const sm=e.target.closest("label").querySelector("small");if(sm)sm.textContent="Off. Life Admin won't look at your emails";flash("Gmail is off. To remove access at Google too, visit myaccount.google.com/permissions")}};
+  if($("sGmailTgl"))$("sGmailTgl").onchange=e=>{const on=e.target.checked;if(on){if(window.LA_gmailSwitch)LA_gmailSwitch(true)}else{window.LA_gmailSwitch&&LA_gmailSwitch(false);const sm=e.target.closest("label").querySelector("small");if(sm)sm.textContent="Off. Life Admin won't look at your emails. To remove access at Google too, visit myaccount.google.com/permissions"}};
   if($("sCalTgl"))$("sCalTgl").onchange=e=>{const on=e.target.checked;if(!window.LA_calSwitch(on))return;const sm=e.target.closest("label").querySelector("small");if(sm)sm.textContent=on?"Reminders go into your calendar and Google emails you":"Turn on to get your reminders in Google Calendar";const cb=document.getElementById("calNowBtn");if(cb)cb.hidden=!on};if($("sCalAll"))$("sCalAll").onclick=()=>window.LA_calConnect();
   $("sShare").onclick=share;$("sIdea").onclick=suggest;if($("sReview"))$("sReview").onclick=review;
   $("sTerms").onclick=()=>page("Terms and conditions",TERMS,openSet);
