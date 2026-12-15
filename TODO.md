@@ -1,5 +1,8 @@
 # Life Admin: to-do list
 
+## TOP PRIORITY (15 Dec): make Share the load far more prominent
+Darren: Share the load needs to be much more prominent. Rebuild it as a headline feature, not a side option, and remove the current weak version. Where it shows today: onboarding slide 4 ("It doesn't all have to be you"), the Share me button on cards, and the Share list page (lsHome). To decide: which of these goes, and where the new version lives (own tab, home screen, first-run).
+
 ## DECISION 14 Dec (later): one-tap day one, emails read on the device
 The connector route (pick your AI, paste an address) was too clunky. New plan: Life Admin reads Gmail itself, on the person's device, with one Google Allow at sign-in (Gmail added to Calendar and Drive). Finds come from the device's own built-in AI where there is one (Chrome's Gemini Nano via window.LanguageModel now; Apple's on-device model in the iPhone app later) or from rules (rulesFind in index.html). Nothing is sent to us or any AI company. Day one: Let's get started > Allow Google > Having a look > I found N. Built on TLA (LA_ONETAP). The AI-choice screens and the connector (api.wearelifeadmin.com/mcp, live) stay as an optional extra for later, e.g. in Settings. Still to do for the live app: add gmail.readonly to sign-in and apply for Google restricted-scope verification (on-device only, aiming to avoid the paid security assessment), and the Gmail reading code in shell.js.
 
