@@ -116,3 +116,8 @@ Store listings for each: screenshots, short description, icon.
 - SUBMITTED 7 Dec 11:44. Branding verified (name, teal LA logo, homepage, privacy). App published to Production. Data access (calendar.events, the only sensitive scope; calendarlist.readonly counted non-sensitive) under review. Demo video: https://youtu.be/w_jRjJA6vCA (unlisted). Justification text saved in the console.
 - Waiting on Google: watch djayres1@gmail.com for questions from Google's review team and reply quickly. Don't change scopes, domain or branding while it's under review.
 - Next: restyle the sign-in screen (still the old orange look) to the white design.
+
+## 15 Dec 2026: Gmail verification submitted
+- gmail.readonly submitted to Google for review (video https://youtu.be/oPOxpFalKYw). Branding already verified. Data access now "under review". Google may ask for a CASA security assessment; we asked for it to be waived as all Gmail reading is on the device. Darren decides if it costs money.
+- Reviewer route: https://wearelifeadmin.com/?gmailtest turns on the Gmail option for any account.
+- NEXT after Gmail: Outlook/Hotmail (Microsoft Graph Mail.Read, on the device, same pattern). Then a "Not on Gmail? Here's how to start" screen in day one. iCloud via the iPhone app later.
