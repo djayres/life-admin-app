@@ -1173,7 +1173,7 @@ function renderNext(){
    <div class="more" ${OPEN.has(x.row)?"":"hidden"}>${r[9]?`<p class="nt">${esc(r[9])}</p>`:""}${docs.html}${renEdit(r,x.row)}</div>
    <div class="donerow">${shBadge("ren",x.row)}${edBtn("ren",x.row,r[0])}</div></div>`}).join("")||`<div class="empty">Renewals you add will appear here in date order.</div>`;
  $("list").innerHTML+=stopped.length?`<details class="stopped"><summary>Finished or stopped (${stopped.length})</summary>${stopped.map(x=>`<div class="stop1"><span><b>${esc(x.r[0])}</b><small>${esc(x.r[8])}</small></span><button class="b sm" data-rback="${x.row}">Track again</button></div>`).join("")}</details>`:"";
- const checks=D.stamp.slice(1).filter(r=>r[0]&&r[0]!=="Next check"&&r[0]!=="Email reminders");const nextRow=D.stamp.find(r=>r[0]==="Next check");
+ const checks=(()=>{const m=new Map();D.stamp.slice(1).filter(r=>r[0]&&r[0]!=="Next check"&&r[0]!=="Email reminders").forEach(r=>{const k=String(r[0]).replace(/ checked$/i,"").trim().toLowerCase(),o=m.get(k),a=pdate(r[1]),b=o&&pdate(o[1]);if(!o||(a&&(!b||a>=b)))m.set(k,r)});return [...m.values()]})();const nextRow=D.stamp.find(r=>r[0]==="Next check");
  $("sweep").innerHTML=checks.map(r=>{const d=pdate(r[1]);const age=d?Math.round((today()-d)/864e5):null;
   const cls=!d?"warn":age>8?"warn":/^(no |not )/i.test(r[2]||"")?"warn":"ok";
   const t=String(r[1]||"").match(/\d{1,2}:\d{2}/);
