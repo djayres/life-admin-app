@@ -692,7 +692,7 @@ async function findSheet(){
  const f=(p?.files||p?.items||p?.content?.files||[])[0];return f?.id||null}
 async function loadAll(){
  await Promise.all(Object.keys(TABS).map(async k=>{try{D[k]=vals(await call(GS,"get_values",{spreadsheetId:SHEET,range:q(TABS[k])+"!A1:P300"}));if(!D[k].length)D[k]=[HEAD[k]]}catch(e){D[k]=[HEAD[k]];if(k==="fam"||k==="gifts"||k==="notes"||k==="lists")MISSING.add(k)}}));
- render()}
+ render();if(!sample&&window.LA_SHELL&&SHEET)setTimeout(()=>{try{tidyCheck()}catch(e){}},50)}
 async function put(range,values){return call(GS,"update_values",{spreadsheetId:SHEET,range,values})}
 async function ensureTab(k){if(!MISSING.has(k))return;try{await call(GS,"update_spreadsheet",{spreadsheetId:SHEET,requests:[{addSheet:{properties:{title:TABS[k],gridProperties:{frozenRowCount:1}}}}]})}catch(e){}
  await put(q(TABS[k])+"!A1",[HEAD[k]]);D[k]=[HEAD[k]];MISSING.delete(k)}
@@ -1796,7 +1796,9 @@ function rfKeep(x){const t=String(x.payee||"").trim(),p=String(x.provider||"");i
  if(x.kind!=="date"&&!x.due_date&&!(Number(x.amount)>0))return false;return true}
 /* Tidy To check: unanswered items that fail the finder's rules are marked "Tidied" (hidden, kept in the Sheet) */
 async function tidyCheck(){const rows=(D.rev||[]).slice(1).map((r,i)=>({r,row:i+2})).filter(x=>x.r[1]&&!x.r[6]&&!rfKeep({payee:x.r[1],provider:x.r[10],kind:x.r[8],due_date:x.r[9],amount:x.r[2]}));
- for(const x of rows){try{await put(q(TABS.rev)+"!G"+x.row,[["Tidied"]]);x.r[6]="Tidied"}catch(e){}}if(rows.length){try{await log("Tidied To check",rows.length+" unlikely items hidden")}catch(e){}}return rows.length}
+ rows.forEach(x=>{x.r[6]="Tidied"});if(rows.length)render();
+ for(const x of rows){try{await put(q(TABS.rev)+"!G"+x.row,[["Tidied"]])}catch(e){}}if(rows.length){try{await log("Tidied To check",rows.length+" unlikely items hidden")}catch(e){}}return rows.length}
+window.LA_dbg={get D(){return D},rfKeep,tidyCheck,deviceFind,rulesFind};
 async function deviceFind(lines){const rules=rulesFind(lines).filter(rfKeep);let ai=null;
  try{ai=await Promise.race([rfDeviceAI(lines),new Promise(r=>setTimeout(()=>r(null),100000))])}catch(e){ai=null}
  if(ai)ai=ai.filter(rfKeep);if(ai&&ai.length){const have=new Set(ai.map(x=>String(x.payee).toLowerCase()));window.__rfHow="ai";return{how:"ai",items:ai.concat(rules.filter(x=>x.kind==="renewal"&&!have.has(String(x.payee).toLowerCase()))).slice(0,25)}}
