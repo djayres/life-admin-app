@@ -1836,7 +1836,11 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
  if(t.dataset.oaback3)return obaiSweep(true);
  if(t.dataset.oaend!==undefined)return obaiEnd(t.dataset.oaend)});
 try{if(/[?&]newday/.test(location.search))sessionStorage.setItem("la_newday","1")}catch(e){}
-setTimeout(()=>{if(!window.LA_NEWONB&&window.LA_gmailTester&&LA_gmailTester()){window.LA_NEWONB="la";window.LA_ONETAP=1}
+/* ?newday (14-15 Dec): remembered in this tab through Google's sign-in, then shows Having a look / I found N once the tracker is open */
+setTimeout(()=>{let nd=false;try{nd=sessionStorage.getItem("la_newday")==="1"}catch(e){}
+ if(nd){let k=0;(function w(){if(SHEET&&$("pages")&&!$("pages").hidden){window.LA_NEWONB=window.LA_NEWONB||"la";window.LA_ONETAP=1;try{sessionStorage.removeItem("la_newday");localStorage.removeItem("la_obstep");history.replaceState(null,"",location.pathname+location.hash)}catch(e){}if(!$("obai")){obAI(true);obaiSweep()}return}if(++k<300)setTimeout(w,1000)})();return}
+},0);
+setTimeout(()=>{try{if(sessionStorage.getItem("la_newday")==="1")return}catch(e){}if(!window.LA_NEWONB&&window.LA_gmailTester&&LA_gmailTester()){window.LA_NEWONB="la";window.LA_ONETAP=1}
 {let stp="";try{stp=localStorage.getItem("la_obstep")||""}catch(e){}if(window.LA_ONETAP){if(stp&&stp!=="sweep")try{localStorage.removeItem("la_obstep")}catch(e){}const nd=/[?&]newday/.test(location.search)||(()=>{try{return sessionStorage.getItem("la_newday")==="1"}catch(e){return false}})();if(!nd&&stp!=="sweep")stp="";else stp=stp==="sweep"&&!nd?"sweep":"go"}
 if(window.LA_NEWONB&&(stp||/[?&]newday/.test(location.search))){let k=0;(function w(){if(SHEET&&$("pages")&&!$("pages").hidden){obAI(true);if(stp==="go"){try{sessionStorage.removeItem("la_newday");history.replaceState(null,"",location.pathname+location.hash)}catch(e){}obaiSweep();return}const m=/[?&]newday/.test(location.search)?"pick":stp;if(m==="none")obaiNone();else if(/^connect:/.test(m))obaiConnect(m.slice(8));else if(m==="first")obaiFirst();else if(m==="sweep")obaiSweep(true);else obaiPick();return}if(++k<60)setTimeout(w,1000)})()}}},0);
 window.LA_NEWONB="tla";window.LA_ONETAP=1;
