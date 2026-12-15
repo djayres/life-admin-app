@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <script src="config.js"></script>
-<script src="shell.js?v=19"></script>
+<script src="shell.js?v=20"></script>
 
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1947,7 +1947,7 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
     '<label class="srow"><span>Next up reminders<small>Renewals, bills and MOTs</small></span><input type="checkbox" class="tgl" id="sRem"'+(r.on?" checked":"")+'></label>'+
     '<label class="srow"><span>Dates reminders<small>Birthdays and anniversaries</small></span><input type="checkbox" class="tgl" id="sRemD"'+(r.dates?" checked":"")+'></label>'+
     '<label class="srow"><span>Family reminders<small>Term dates and notes on your family pages</small></span><input type="checkbox" class="tgl" id="sRemF"'+(r.fam?" checked":"")+'></label>'+
-    (window.LA_gmailTester&&LA_gmailTester()?(LA_gmailReady()?'<div class="srow"><span>Gmail<small>Read on this device for renewals, bills and dates. Nothing is sent to us</small></span><span class="chev">✓</span></div>':'<button type="button" class="srow" id="sGmail"><span>Let Life Admin read my Gmail<small>Read on this device for renewals, bills and dates. Nothing is sent to us</small></span><span class="chev">›</span></button>'):'')+(window.LA_NOCAL||!window.LA_calConnect?'':'<label class="srow"><span>Google Calendar<small>'+(window.LA_calReady&&LA_calReady()?'Reminders go into your calendar and Google emails you':'Turn on to get your reminders in Google Calendar')+'</small></span><input type="checkbox" class="tgl" id="sCalTgl"'+(window.LA_calReady&&LA_calReady()?' checked':'')+'></label>'+(window.LA_calReady&&LA_calReady()&&localStorage.getItem("la_callist")!=="1"?'<button type="button" class="srow" id="sCalAll"><span>Check all my calendars<small>Let the daily check see your Family and other calendars too, not just your main one</small></span><span class="chev">›</span></button>':''))+
+    (window.LA_gmailTester&&LA_gmailTester()?'<label class="srow"><span>Gmail<small>'+(LA_gmailReady()?'Read on this device for renewals, bills and dates. Nothing is sent to us':'Turn on to let Life Admin find renewals, bills and dates in your emails')+'</small></span><input type="checkbox" class="tgl" id="sGmailTgl"'+(LA_gmailReady()?' checked':'')+'></label>':''))+
    '</div><p id="sRemMsg" style="color:var(--muted);font-size:13px;margin:6px 4px 0"></p></div>'+
    '<div class="sgrp"><h3>About us</h3><div class="slist">'+row("sWhy","Why we built this","Our mission, in plain English")+'</div></div>'+
    '<div class="sgrp"><h3>Spread the word</h3><div class="slist">'+row("sShare","Tell your friends","Send Life Admin to someone drowning in bills")+'</div></div>'+
@@ -1959,7 +1959,7 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
   const tg=$("sRem"),td=$("sRemD"),tf=$("sRemF"),msg=$("sRemMsg");
   const save=async()=>{const v=await remSet(tg.checked,14,td.checked,tf.checked);const k=[v.on&&"Next up",v.dates&&"Dates",v.fam&&"Family"].filter(Boolean);msg.textContent=k.length?"Saved. We'll email you 14 days before: "+k.join(", ")+".":"All reminders are off.";window.LA_calSync&&LA_calSync()};
   tg.onchange=save;td.onchange=save;tf.onchange=save;
-  if($("sGmail"))$("sGmail").onclick=()=>window.LA_gmailConnect&&LA_gmailConnect();
+  if($("sGmailTgl"))$("sGmailTgl").onchange=e=>{const on=e.target.checked;if(on){if(window.LA_gmailSwitch)LA_gmailSwitch(true)}else{window.LA_gmailSwitch&&LA_gmailSwitch(false);const sm=e.target.closest("label").querySelector("small");if(sm)sm.textContent="Off. Life Admin won't look at your emails";flash("Gmail is off. To remove access at Google too, visit myaccount.google.com/permissions")}};
   if($("sCalTgl"))$("sCalTgl").onchange=e=>{const on=e.target.checked;if(!window.LA_calSwitch(on))return;const sm=e.target.closest("label").querySelector("small");if(sm)sm.textContent=on?"Reminders go into your calendar and Google emails you":"Turn on to get your reminders in Google Calendar";const cb=document.getElementById("calNowBtn");if(cb)cb.hidden=!on};if($("sCalAll"))$("sCalAll").onclick=()=>window.LA_calConnect();
   $("sShare").onclick=share;$("sIdea").onclick=suggest;if($("sReview"))$("sReview").onclick=review;
   $("sTerms").onclick=()=>page("Terms and conditions",TERMS,openSet);

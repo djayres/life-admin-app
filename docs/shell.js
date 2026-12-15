@@ -57,8 +57,10 @@ window.LA_SHELL=1;
   window.LA_calSwitch = function(on){ if (!on) { ls("la_cal_off", "1"); return true; } ls("la_cal_off", null); if (ls("la_cal") === "1") return true; window.LA_calConnect(); return false; };
   window.LA_calConnect = function(){ ls("la_cal_asked", "1"); signIn(false, true); };
   window.LA_gmailTester = gmailTester;
-  window.LA_gmailReady = function(){ return ls("la_gmail") === "1"; };
-  window.LA_gmailConnect = function(){ ls("la_gmail_try", "1"); signIn(false); };
+  window.LA_gmailReady = function(){ return ls("la_gmail") === "1" && ls("la_gmail_off") !== "1"; };
+  window.LA_gmailConnect = function(){ ls("la_gmail_try", "1"); ls("la_gmail_off", null); signIn(false); };
+  /* Settings switch: off just stops Life Admin looking (Google access is removed at myaccount.google.com/permissions); on asks Google if needed */
+  window.LA_gmailSwitch = function(on){ if (!on) { ls("la_gmail_off", "1"); return true; } ls("la_gmail_off", null); if (ls("la_gmail") === "1") return true; window.LA_gmailConnect(); return false; };
   window.LA_signOut = function(){ls("la_tok",null);ls("la_exp",null);ls("la_email",null);location.href=HERE};
 
   // 2. No valid token: try a silent refresh once (no tap needed), otherwise show the sign-in screen
