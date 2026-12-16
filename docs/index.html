@@ -1820,10 +1820,8 @@ async function rfDeviceAI(lines){const LM=window.LanguageModel;if(!LM||!LM.avail
   for(let i=0;i<lines.length&&Date.now()-t0<90000;i+=10){try{const r=await sess.prompt("EMAILS:\n"+lines.slice(i,i+10).join("\n"),{responseConstraint:schema});const a=JSON.parse(r);if(Array.isArray(a))out.push(...a)}catch(e){}}
   try{sess.destroy()}catch(e){}
   return out.filter(x=>x&&x.payee).slice(0,25)}catch(e){return null}}
-/* 16 Dec: catch-all for comparison, quote, cashback and money-tips senders we haven't named */
-const RF_CMP2=/(compar[ei]|quote|cashback|cash back|money ?saving|moneytips|money tips|price ?comparison|best ?deals?|deal ?finder|switch ?and ?save|savings ?expert|credit ?score|referral|affiliate|voucher|coupon)/i;
-const RF_REAL=/\b(quotemehappy|quote me happy)\b/i; /* real insurers whose names happen to contain these words */
-function rfAdvert(t){t=String(t||"");return RF_CMP.test(t)||(RF_CMP2.test(t.replace(RF_REAL,"")))}
+/* 16 Dec: adverts = the named comparison, cashback, quote and money-tips senders only (no word guessing: real insurers use those words too) */
+function rfAdvert(t){return RF_CMP.test(String(t||""))}
 /* 15 Dec: last filter for both the rules and the device AI. Drops comparison sites, garages selling MOTs, vague titles, and anything with no date and no price */
 const RF_JUNKT=/^(renewal|reminder|your renewal|renewal reminder|important information|account update|update|your account|unknown sender|notification|payment|invoice|receipt|order|subscription|membership|insurance|policy)$/i;
 function rfKeep(x){const t=String(x.payee||"").trim(),p=String(x.provider||"");if(!t||RF_JUNKT.test(t.replace(/[^a-z ]/gi,"").trim()))return false;
