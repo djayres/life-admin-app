@@ -581,6 +581,9 @@ html body .edbtn.ok{background:#ffb066!important;color:#111!important}
 html body .done .redo{min-height:34px!important;height:34px;padding:0 16px!important;font-size:14px!important;background:#ffb066!important}
 html body .fi.dt .edbtn,html body .fi.dt .edbtn.wait,html body .fi.dt .dx{background:#ffb066!important}html body .fi.dt.shwait{box-shadow:none!important}
 html body #loveBtn svg path{fill:#fff!important;stroke:#fff!important}
+/* 16 Dec: Check my emails / calendar now buttons in the Coming up pink; ring pink when all sorted (last of the green) */
+html body #sweepBtn,html body #calNowBtn{background:#f6d5d4!important;border-color:#f6d5d4!important;color:#111!important;opacity:1!important;box-shadow:none!important}html body #calNowBtn.go,html body #calNowBtn.ok,html body #sweepBtn:disabled{background:#eabcbb!important;border-color:#eabcbb!important;color:#111!important}
+html body #arc[stroke="var(--ok)"]{stroke:#f6d5d4!important}
 /* 16 Dec: heart on the Share pink, white and a bit bigger */
 html body .hbtns .heart#loveBtn{background:#f6d5d4!important;box-shadow:none!important}html body .hbtns #loveBtn svg{width:28px!important;height:28px!important}
 </style>
@@ -1450,7 +1453,7 @@ document.addEventListener("click",async e=>{const t=e.target.closest("[data-lsop
  if(t.id==="lsGo"){const inp=$("lsNew"),v=inp.value.trim(),m=$("lsMsg");if(!v){inp.focus();m.textContent="Give your list a name first.";return}
   t.disabled=true;m.textContent="";try{const l=await lsStart(v);inp.value="";lsOpen(l.id)}catch(er){m.textContent=/fetch|network/i.test(er.message||"")?"Couldn't reach Share list. Check your signal and try again.":"Couldn't start the list: "+(er.message||er)}t.disabled=false}});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&e.target.id==="lsNew"){e.preventDefault();$("lsGo").click()}});
-function render(){renderLight();{const cb=$("calNowBtn");if(cb)cb.hidden=!(window.LA_calNow&&window.LA_calReady&&LA_calReady()&&!window.LA_NOCAL)}setTimeout(()=>askPoll(),1500);try{if(!LSOPEN)renderLists()}catch(e){}if(window.LA_SHELL&&!window.LA_CLAUDE_URL&&!sample){const sb=$("sweepBtn");if(sb)sb.textContent="Emails checked automatically"}renderWT();renderNext();renderCosts();renderReview();renderExtras();renderFamily();renderDates();calSoon()}
+function render(){renderLight();{const cb=$("calNowBtn");if(cb)cb.hidden=!(window.LA_calNow&&window.LA_calReady&&LA_calReady()&&!window.LA_NOCAL)}setTimeout(()=>askPoll(),1500);try{if(!LSOPEN)renderLists()}catch(e){}if(window.LA_SHELL&&!window.LA_CLAUDE_URL&&!sample){const sb=$("sweepBtn");if(sb)sb.textContent="Check my emails now"}renderWT();renderNext();renderCosts();renderReview();renderExtras();renderFamily();renderDates();calSoon()}
 /* ---------- Google Calendar reminders: Google emails 14 days before ---------- */
 let CALBUSY=false,CALT=0;
 function calOn(){return !!(window.LA_calReady&&LA_calReady())}
