@@ -356,7 +356,7 @@ html body .fchip.on,html body .fchip[aria-pressed=true]{background:#0fb5ae!impor
 html body .fchip.ftool.on{background:#0fb5ae!important;border-color:#0fb5ae!important;color:#fff!important}
 .srpanel #srPage .pname{display:none}.lnavrow{display:flex;align-items:center;gap:14px;margin-top:12px}.lnavrow .ldots2{margin:0!important}
 .lnav{display:flex;gap:10px}.arw{width:44px;height:44px;border-radius:50%;border:0;background:#0fb5ae;color:#fff;display:grid;place-items:center;cursor:pointer;padding:0;transition:opacity .2s,transform .1s}
-.arw:active{transform:scale(.94)}.arw:disabled{opacity:.3;cursor:default}</style>
+.arw:active{transform:scale(.94)}.arw:disabled{opacity:.3;cursor:default}.it .due,span.due{display:none!important}</style>
 <style id="clean">
 /* Clean theme (Dec 2026): white, black, thin type. Remove this block to go back to apricot. */
 :root{--deep:#111;--ink:#111;--bg:#fff;--card:#fff;--muted:#6f6f6f;--line:#ececec;--sand:#f4f4f4;--hot:#111}
@@ -541,12 +541,29 @@ html body .shwait{box-shadow:inset 0 0 0 2px #eabcbb!important}
 /* Edit buttons everywhere: the orange pill from To check, no pencil, same size */
 html body .edbtn{min-height:34px!important;height:34px;padding:0 16px!important;border:0!important;border-radius:999px!important;background:#ffb066!important;color:#111!important;font:600 14px Inter,system-ui,sans-serif!important;box-shadow:none!important;gap:0!important}
 html body .edbtn svg{display:none!important}
-html body .card.q .edbtn{min-height:34px!important;padding:0 16px!important;background:#ffb066!important;color:#111!important;font-weight:600!important;font-size:14px!important}html body .card.q .edbtn.wait{background:#f6d5d4!important}
-html body .edbtn.wait{background:#f6d5d4!important;color:#111!important}
-html body .edbtn.ok{background:#e9f6ee!important;color:#1d6b40!important}
+html body .card.q .edbtn{min-height:34px!important;padding:0 16px!important;background:#ffb066!important;color:#111!important;font-weight:600!important;font-size:14px!important}html body .card.q .edbtn.wait{background:#ffb066!important}
+html body .edbtn.wait{background:#ffb066!important;color:#111!important}
+html body .edbtn.ok{background:#ffb066!important;color:#111!important}
 html body .done .redo{min-height:34px!important;height:34px;padding:0 16px!important;font-size:14px!important;background:#ffb066!important}
 html body .fi.dt .edbtn,html body .fi.dt .edbtn.wait,html body .fi.dt .dx{background:#ffb066!important}html body .fi.dt.shwait{box-shadow:none!important}
-html body #loveBtn svg path{fill:#e0242f!important}
+html body #loveBtn svg path{fill:#fff!important;stroke:#111!important;stroke-width:1.3px!important;stroke-linejoin:round!important}
+/* 16 Dec: Check my emails / calendar now buttons in the Coming up pink; ring pink when all sorted (last of the green) */
+html body #sweepBtn,html body #calNowBtn{background:#f6d5d4!important;border-color:#f6d5d4!important;color:#111!important;opacity:1!important;box-shadow:none!important}html body #calNowBtn.go,html body #calNowBtn.ok,html body #sweepBtn:disabled{background:#eabcbb!important;border-color:#eabcbb!important;color:#111!important}
+html body #arc[stroke="var(--ok)"]{stroke:#f6d5d4!important}
+/* 16 Dec: Docs page tidy. Pink badge padlock, bolder heading, no card boxes, short centred breaker lines, black paperclips */
+html body .vhead{background:none!important;border:0!important;box-shadow:none!important;padding:4px 4px 0!important;margin-bottom:0!important}
+html body .vhead .vtop{display:flex;align-items:center;gap:12px;color:#111!important;font:600 18px Inter,system-ui,sans-serif!important;margin-bottom:6px}
+html body .vhead #vaultN{font:500 24px/1.2 Inter,system-ui,sans-serif!important;letter-spacing:-.035em!important;color:#111!important;margin:4px 0 6px}
+/* 16 Dec: on/off switches in the top-bar orange */
+html body .tgl:checked{background:#ffb066!important}
+html body .dz-priv{display:flex;align-items:center;justify-content:center;gap:8px}html body .vlock.sm{width:26px;height:26px}html body .vlock.sm svg{width:16px;height:16px}
+html body .vlock{flex:none;width:42px;height:42px;border-radius:50%;background:#f6d5d4;display:grid;place-items:center}html body .vlock svg{width:24px;height:24px}
+html body #vault .vitem{background:none!important;border:0!important;box-shadow:none!important;padding:0 4px!important;margin:0!important}
+html body .vhead::after,html body #vault .vitem:not(:last-child)::after{content:"";display:block;width:50%;height:2px;border-radius:2px;background:#d6d6d6;margin:26px auto}
+html body .docs a{display:flex;align-items:center;gap:8px}html body svg.clip{flex:none;width:18px!important;height:18px!important;max-width:18px}
+
+/* 16 Dec: heart on the Share pink, white and a bit bigger */
+html body .hbtns .heart#loveBtn{background:#f6d5d4!important;box-shadow:none!important}html body .hbtns #loveBtn svg{width:28px!important;height:28px!important}
 </style>
 </head>
 <body><div class="hsky" aria-hidden="true"><div class="hs-fx"></div></div><script>(function(){var k,sky=document.querySelector(".hsky .hs-fx"),R=function(a,b){return a+Math.random()*(b-a)};if(!sky)return;
@@ -610,7 +627,7 @@ document.addEventListener("scroll",function(){clearTimeout(window.__hsT);window.
       <div class="row"><button class="b p" id="sweepBtn">Sweep my emails now</button><button class="b" id="calNowBtn" hidden>Check my calendar now</button></div>
       <label class="dropz" id="dropz"><input type="file" id="pdf" accept="application/pdf"><span class="dz-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M12 11v6"/><path d="M9.5 13.5 12 11l2.5 2.5"/></svg></span><em class="dz-t1">Drop in your bank statement</em><span class="dz-t2">Slide a PDF here, or tap to choose one</span><span class="dz-t3">We find your bills, subscriptions and renewals from it. Any UK bank, no bank login needed. Or just email it to yourself: we read it on your next sweep.</span><span class="dz-bt">Choose a PDF</span></label>
       <details class="dz-help"><summary>How do I get my statement?</summary><p>In your banking app, open your current account and look for <b>Statements</b> (often under <b>⋯</b> or <b>More</b>). Pick the last 3 months, then <b>Download</b> or <b>Share as PDF</b>.</p><ul><li><b>Monzo:</b> account, then ⋯, then Statements</li><li><b>Starling:</b> account, then Statements</li><li><b>Barclays:</b> account, then Statements and documents</li><li><b>HSBC:</b> account, then Statements</li><li><b>Lloyds / Halifax:</b> account, then More, then Statements</li><li><b>Nationwide:</b> account, then Statements</li><li><b>Santander:</b> Statements and documents</li></ul><p>Menus move around between app updates. If you can't see it, search your banking app for "statement".</p></details>
-      <p class="dz-priv">🔒 Stays on your phone and in your own Google Drive.</p>
+      <p class="dz-priv"><span class="vlock sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.5 11V7.5a4.5 4.5 0 0 1 9 0V11" fill="none" stroke="#111" stroke-width="4.4" stroke-linecap="round"/><path d="M7.5 11V7.5a4.5 4.5 0 0 1 9 0V11" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><rect x="4.5" y="10.5" width="15" height="11" rx="2.5" fill="#fff" stroke="#111" stroke-width="1.3"/><circle cx="12" cy="16" r="1.4" fill="#111"/></svg></span> Stays on your phone and in your own Google Drive.</p>
       <p class="busy" id="busy"></p>
     </div>
     </div>
@@ -631,7 +648,7 @@ document.addEventListener("scroll",function(){clearTimeout(window.__hsT);window.
     <h2 id="doneH" hidden>Answered</h2><div id="answered"></div>
   </div></section>
   <section class="page"><div class="inner">
-    <div class="card total"><span>🔒 Document vault</span><b id="vaultN">0</b><span id="vaultSub">Policies, schedules, MOT certificates and receipts, saved privately in your Google Drive.</span></div>
+    <div class="card total vhead"><span class="vtop"><span class="vlock" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.5 11V7.5a4.5 4.5 0 0 1 9 0V11" fill="none" stroke="#111" stroke-width="4.4" stroke-linecap="round"/><path d="M7.5 11V7.5a4.5 4.5 0 0 1 9 0V11" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><rect x="4.5" y="10.5" width="15" height="11" rx="2.5" fill="#fff" stroke="#111" stroke-width="1.3"/><circle cx="12" cy="16" r="1.4" fill="#111"/></svg></span>Document vault</span><b id="vaultN">0</b><span id="vaultSub">Policies, schedules, MOT certificates and receipts, saved privately in your Google Drive.</span></div>
     <div id="vault"></div>
     <div class="famcard"><img class="fpic" src="family2.webp" alt=""><h3>Your family's corner</h3><p>Notes, term dates, birthdays and presents for everyone at home.</p><button class="b p" type="button" id="famGo">Open the family pages</button></div>
     <div class="card tell"><h2>Tell your friends</h2><p>Know someone drowning in renewals and bills? Send them Life Admin.</p><button type="button" id="tellBtn">Share Life Admin</button></div>
@@ -796,7 +813,8 @@ async function deviceSweepEmails(){const b=$("sweepBtn");if(b)b.disabled=true;
   const r=await deviceFind(lines);r.items.forEach(x=>{let i=Number.isInteger(x.li)?x.li:-1;if(i<0){const w=String(x.provider||x.payee||"").toLowerCase().split(/[^a-z0-9]+/).filter(z=>z.length>3)[0];if(w)i=lines.findIndex(l=>l.toLowerCase().includes(w))}if(i>=0){x.tid=ids[i];if(!x.src){const [,f,sb,bd]=lines[i].split(" | ");x.src=(String(f||"").replace(/<.*$/,"").trim()+": "+(sb||"")+(bd?" — "+bd:"")).slice(0,300)}}});const n=await addFindings(cleanItems(r.items),"Gmail");
   await setStatus("Emails","Read on this device"+(r.how==="ai"?" with its built-in AI":"")+" ("+lines.length+" emails); "+(n?n+" new to check":"nothing new"));
   await log("Email sweep",lines.length+" emails read on the device; "+n+" new to check");
-  busy("");flash(n?n+" new thing"+(n>1?"s":"")+" to check. Swipe to To check.":"Emails checked: nothing new.");render();
+  let pn=0;try{const due=priceDue();if(due.length){busy("Looking for renewal prices…");pn=Math.max(0,await priceHunt(due))}}catch(e){}
+  busy("");const nn=n+pn;flash(nn?nn+" new thing"+(nn>1?"s":"")+" to check. Swipe to To check.":"Emails checked: nothing new.");render();
   try{await sweepCalendar(false)}catch(e){}
  }catch(e){busy("");flash(e?.code?errText(e,GM):"The email check didn't finish: "+(e?.message||e))}
  finally{if(b)b.disabled=false}}
@@ -926,10 +944,9 @@ function priceCheck(r,row,c){const links=compareLinks(r[0]);const last=money(r[6
  else if(/kWh/.test(r[9]||"")){const el=(r[9].match(/Electricity\s*([\d.]+p\/kWh)[^.]*?([\d.]+p\/day)/i)||[]),gs=(r[9].match(/Gas\s*([\d.]+p\/kWh)[^.]*?([\d.]+p\/day)/i)||[]);
   line=`<div class="pc"><b>Your fixed rates</b><span>${el[1]?"Electric "+el[1]+" + "+el[2]:""}${gs[1]?" · Gas "+gs[1]+" + "+gs[2]:""}${/below the .*cap/i.test(r[9])?". Below the current price cap.":""}</span></div>`}
  else line=`<div class="pc"><span>No price on record yet.</span></div>`;
- return`<div class="pcard">${line}<div class="links">${lk}${acctBtn(r)}<button class="b sm" data-fetch="${row}">🔄 Fetch latest price</button><button class="b sm" data-enterq="${row}">✏️ Enter quote</button></div><p class="nt" id="pf${row}"></p>
- <div class="qrow" id="qr${row}" ${OPEN.has(row)&&quote?"":"hidden"}><input inputmode="decimal" id="q${row}" placeholder="This year's quote £" value="${quote?quote.toFixed(2):""}" aria-label="This year's quote for ${esc(r[0])}"><button class="b" data-quote="${row}">Save</button></div></div>`}
+ return`<div class="pcard">${line}<div class="links">${lk}${acctBtn(r)}<button class="b sm" data-fetch="${row}">🔄 Fetch latest price</button></div><p class="nt" id="pf${row}"></p></div>`}
 function docList(r,row){const items=String(r[12]||"").split("\n").map(s=>s.trim()).filter(Boolean).map(s=>{const i=s.lastIndexOf("|");return i>0?[s.slice(0,i),s.slice(i+1)]:["Document",s]}).filter(d=>/^https:\/\//.test(d[1]));
- return{n:items.length,html:`<div class="docs"><h4>Documents</h4>${items.map(d=>`<a href="${esc(d[1])}" target="_blank" rel="noopener">📄 ${esc(d[0])}</a>`).join("")||`<span class="nt">None yet. Add the policy, certificate or letter.</span>`}
+ return{n:items.length,html:`<div class="docs"><h4>Documents</h4>${items.map(d=>`<a href="${esc(d[1])}" target="_blank" rel="noopener"><svg class="clip" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${esc(d[0])}</span></a>`).join("")||`<span class="nt">None yet. Add the policy, certificate or letter.</span>`}
  <label class="b up">＋ Add photo or PDF<input type="file" accept="image/*,application/pdf" data-doc="${row}"></label><span class="nt" id="ds${row}"></span></div>`}}
 const isHappy=r=>/birthday|anniversary|wedding|engagement|christening|baby|graduation|party|celebrat/i.test(String(r[1]||"")+" "+String(r[5]||"")+" "+String(r[0]||""));
 let MODE="light",LSEL=0,LDECK=0,LBAN=1+Math.floor(Math.random()*34),LBPLAY=0,LBHOLD=0;
@@ -1166,7 +1183,7 @@ function renderNext(){
   const nd="";
   const isTax=/^tax:/i.test(r[0]||""), hasRates=/p\/kWh|standing charge|claims line|cover/i.test(r[9]||"");
   const chips=[isTax?`<span class="chip tx">🧾 Tax deadline</span>`:"",hasRates?`<span class="chip in">📋 ${/kWh/.test(r[9])?"Your rates":"Policy details"}</span>`:"",`<span class="chip dc">📎 ${docs.n?docs.n+" doc"+(docs.n>1?"s":""):"Add document"}</span>`].filter(Boolean).join("");
-  return `<div class="item ${c.cls}${shCls("ren",x.row)?" sh"+shCls("ren",x.row):""}" data-card="${x.row}"><div class="date">${dt}</div><button class="what tap" data-open="${x.row}" aria-expanded="${OPEN.has(x.row)}"><b>${esc(r[0])}</b><span>${esc(r[2])}${r[6]?" · "+esc(r[6]):""}${nd}</span><span class="chips">${chips}<em>${OPEN.has(x.row)?"Close ▴":"Tap for details ▾"}</em></span>${c.d?`<span class="due" aria-hidden="true"><i style="width:${Math.max(4,Math.min(100,Math.round(100-((c.d-today())/864e5)/365*100)))}%"></i></span>`:""}</button><span class="tag">${esc(c.tag)}</span>
+  return `<div class="item ${c.cls}${shCls("ren",x.row)?" sh"+shCls("ren",x.row):""}" data-card="${x.row}"><div class="date">${dt}</div><button class="what tap" data-open="${x.row}" aria-expanded="${OPEN.has(x.row)}"><b>${esc(r[0])}</b><span>${esc(r[2])}${r[6]?" · "+esc(r[6]):""}${nd}</span><span class="chips">${chips}<em>${OPEN.has(x.row)?"Close ▴":"Tap for details ▾"}</em></span></button><span class="tag">${esc(c.tag)}</span>
    ${pc?`<div class="act">${pc}</div>`:acctBtn(r)?`<div class="act"><div class="links">${acctBtn(r)}</div></div>`:""}
    <div class="more" ${OPEN.has(x.row)?"":"hidden"}>${r[9]?`<p class="nt">${esc(r[9])}</p>`:""}${docs.html}${renEdit(r,x.row)}</div>
    <div class="donerow">${shBadge("ren",x.row)}${edBtn("ren",x.row,r[0])}</div></div>`}).join("")||`<div class="empty">Renewals you add will appear here in date order.</div>`;
@@ -1198,8 +1215,8 @@ function renderReview(){
  const open=rows.filter(x=>!x.r[6]),done=rows.filter(x=>x.r[6]&&x.r[6]!=="Tidied");
  $("pip").hidden=!open.length;$("pip").textContent=open.length;
  $("qs").innerHTML=open.map(x=>{const r=x.r,o=QOPEN.has(x.row);return `<div class="card q${shCls("rev",x.row)?" sh"+shCls("rev",x.row):""}${o?"":" fold"}" data-qfold="${x.row}"><div class="top"><span class="qchev" aria-hidden="true">${o?"▾":"▸"}</span><b>${esc(r[1])}</b><span class="amt">${money(r[2])?gbp(money(r[2])):""}</span>${edBtn("rev",x.row,r[1])}</div>${shBadge("rev",x.row)}
-  ${o?"":`<button class="b p qadd" data-dec="Add" data-row="${x.row}">Add to my list</button>`}${o?"":`<button class="qhint" aria-expanded="false">${esc((r[9]?(r[8]==="date"?"On ":"Due ")+r[9]+" · ":"")+"Tap to see more")}</button>`}<div class="qbody"${o?"":" hidden"}><p>${esc([r[3],r[4]&&"last "+r[4],r[9]&&"due "+r[9]].filter(Boolean).join(" · "))}<br>${esc(r[5])}</p>${r[13]?`<p class="qsrc"><b>From the email</b><br>${esc(r[13])}</p>`:""}${r[12]?`<p><a class="b sm" href="https://mail.google.com/mail/u/0/#all/${encodeURIComponent(r[12])}" target="_blank" rel="noopener">Open the email</a></p>`:""}<input id="n${x.row}" placeholder="Optional note" aria-label="Note for ${esc(r[1])}">
-  <div class="row"><button class="b p" data-dec="Add" data-row="${x.row}">Add to my list</button><button class="b" data-dec="Leave off" data-row="${x.row}">Leave off</button></div></div></div>`}).join("")||`<div class="empty">✓ Nothing to check. You're up to date.</div>`;
+  ${o?"":`<button class="b p qadd" data-dec="Add" data-row="${x.row}">${r[8]==="price"?"Use this price":"Add to my list"}</button>`}${o?"":`<button class="qhint" aria-expanded="false">${esc((r[9]?(r[8]==="date"?"On ":"Due ")+r[9]+" · ":"")+"Tap to see more")}</button>`}<div class="qbody"${o?"":" hidden"}><p>${esc([r[3],r[4]&&"last "+r[4],r[9]&&"due "+r[9]].filter(Boolean).join(" · "))}<br>${esc(r[5])}</p>${r[13]?`<p class="qsrc"><b>From the email</b><br>${esc(r[13])}</p>`:""}${r[12]?`<p><a class="b sm" href="https://mail.google.com/mail/u/0/#all/${encodeURIComponent(r[12])}" target="_blank" rel="noopener">Open the email</a></p>`:""}<input id="n${x.row}" placeholder="Optional note" aria-label="Note for ${esc(r[1])}">
+  <div class="row"><button class="b p" data-dec="Add" data-row="${x.row}">${r[8]==="price"?"Use this price":"Add to my list"}</button><button class="b" data-dec="Leave off" data-row="${x.row}">Leave off</button></div></div></div>`}).join("")||`<div class="empty">✓ Nothing to check. You're up to date.</div>`;
  $("doneH").hidden=!done.length;
  $("answered").innerHTML=done.slice(-15).reverse().map(x=>`<div class="done">${esc(x.r[1])}: <b>${esc(x.r[6])}</b>${/^leave off/i.test(x.r[6]||"")?`<button class="b sm redo" data-redo="${x.row}">Edit</button>`:/^add/i.test(x.r[6]||"")?`<small> · remove it from your list if it was a mistake</small>`:""}</div>`).join("")}
 async function reopen(row,btn){btn.disabled=true;try{await put(q(TABS.rev)+"!G"+row+":H"+row,[["",""]]);const r=D.rev[row-1];r[6]="";r[7]="";await log("Reopened "+r[1],"Back in To check");render();flash(r[1]+" is back in To check.")}catch(e){btn.disabled=false;flash(errText(e,GS))}}
@@ -1210,7 +1227,7 @@ function renderExtras(){
  let total=0;
  $("vault").innerHTML=rows.filter(x=>!/^tax:/i.test(x.r[0])).map(x=>{const d=docList(x.r,x.row);total+=d.n;
   return `<div class="card vitem"><h3>${esc(x.r[0])}</h3><span class="note">${esc(x.r[2])}${x.r[3]?" · "+esc(x.r[3]):""}</span>${d.html.replace('id="ds'+x.row+'"','id="vs'+x.row+'"')}</div>`}).join("")||`<div class="empty">Nothing tracked yet.</div>`;
- $("vaultN").textContent=total+(total===1?" document":" documents");
+ $("vaultN").textContent=total+(total===1?" Document":" Documents");
 }
 /* ---------- family ---------- */
 const GSTEPS=["Idea","Bought","Wrapped","Given"];
@@ -1414,7 +1431,7 @@ document.addEventListener("click",async e=>{const t=e.target.closest("[data-lsop
  if(t.id==="lsGo"){const inp=$("lsNew"),v=inp.value.trim(),m=$("lsMsg");if(!v){inp.focus();m.textContent="Give your list a name first.";return}
   t.disabled=true;m.textContent="";try{const l=await lsStart(v);inp.value="";lsOpen(l.id)}catch(er){m.textContent=/fetch|network/i.test(er.message||"")?"Couldn't reach Share list. Check your signal and try again.":"Couldn't start the list: "+(er.message||er)}t.disabled=false}});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&e.target.id==="lsNew"){e.preventDefault();$("lsGo").click()}});
-function render(){renderLight();{const cb=$("calNowBtn");if(cb)cb.hidden=!(window.LA_calNow&&window.LA_calReady&&LA_calReady()&&!window.LA_NOCAL)}setTimeout(()=>askPoll(),1500);try{if(!LSOPEN)renderLists()}catch(e){}if(window.LA_SHELL&&!window.LA_CLAUDE_URL&&!sample){const sb=$("sweepBtn");if(sb)sb.textContent="Emails checked automatically"}renderWT();renderNext();renderCosts();renderReview();renderExtras();renderFamily();renderDates();calSoon()}
+function render(){renderLight();{const cb=$("calNowBtn");if(cb)cb.hidden=!(window.LA_calNow&&window.LA_calReady&&LA_calReady()&&!window.LA_NOCAL)}setTimeout(()=>askPoll(),1500);try{if(!LSOPEN)renderLists()}catch(e){}if(window.LA_SHELL&&!window.LA_CLAUDE_URL&&!sample){const sb=$("sweepBtn");if(sb)sb.textContent="Check my emails now"}renderWT();renderNext();renderCosts();renderReview();renderExtras();renderFamily();renderDates();calSoon()}
 /* ---------- Google Calendar reminders: Google emails 14 days before ---------- */
 let CALBUSY=false,CALT=0;
 function calOn(){return !!(window.LA_calReady&&LA_calReady())}
@@ -1503,6 +1520,8 @@ async function decide(row,dec,btn){
    if(kind==="renewal")await append("ren",[[r[1],"",r[10]||"","",r[9]||"","",money(r[2])||"","",r[9]?"Active":"Needs a date",note,"Added from To check"]]);
    else await append("bills",[[r[1],r[10]||"","",String(r[3]||"").replace(/^monthly,?\s*/i,""),money(r[2])||"",r[3]||"",note]]);
    processed="Processed "+uk(new Date());await log("Added "+r[1],(kind==="renewal"?"Renewals":"Monthly bills")+(note?"; "+note:""));}
+  else if(dec==="Add"&&kind==="price"){const nm=String(r[1]||"").replace(/^New price: /,""),i=(D.ren||[]).findIndex((v,j)=>j>0&&v[0]===nm),amt=money(r[2]);
+   if(i>0&&amt){await put(q(TABS.ren)+"!L"+(i+1),[[amt]]);D.ren[i][11]=String(amt);await log("Renewal price: "+nm,gbp(amt));processed="Processed "+uk(new Date())}else processed="Renewal not found"}
   else if(kind){processed="Processed "+uk(new Date())}
   await put(q(TABS.rev)+"!G"+row+":H"+row,[[label,processed||uk(new Date())]]);r[6]=label;r[7]=processed||uk(new Date());render();
  }catch(e){btn.disabled=false;flash(e?.code==="server_unavailable"||e?.code==="upstream_error"?"Not sure that saved; pull to refresh and check.":errText(e,GS))}}
@@ -1708,6 +1727,7 @@ $("pdf").addEventListener("change",e=>{const f=e.target.files[0];e.target.value=
 
 
 async function fetchPrice(row,btn){const r=D.ren[row-1];const say=t=>{const s=$("pf"+row);if(s)s.textContent=t};
+ if(!sample&&window.LA_gmailReady&&LA_gmailReady())return fetchPriceDevice(row,btn);
  if(!sample||!mcp){if(window.LA_openClaude)return LA_openClaude("Price checks");say("Fetching needs the app open in Claude.");return}
  btn.disabled=true;say("Searching your emails for "+(r[2]||r[0]).split(" (")[0]+"…");
  try{const prov=String(r[2]||"").split(/[ (]/)[0];const ref=String(r[3]||"").replace(/^[A-Za-z ]*?(ID|ref|number)?:?\s*/i,"").split(/[\s\/]/)[0];
@@ -1722,6 +1742,35 @@ async function fetchPrice(row,btn){const r=D.ren[row-1];const say=t=>{const s=$(
    const s=$("pf"+row);if(s)s.textContent="Found "+gbp(amt)+(ans?.email_date?" in an email from "+ans.email_date:"")+".";}
   else{say(ans?.summary?String(ans.summary).slice(0,200)+" No new price yet.":"No new renewal price in your emails yet. I'll keep checking every Monday.");btn.disabled=false}
  }catch(e){btn.disabled=false;say(e?.code?errText(e,GM):"Couldn't fetch: "+String(e?.message||e).slice(0,120))}}
+/* ---------- Renewal prices (16 Dec): read on the device, found prices go to To check ---------- */
+function priceFrom(text,last){const t=String(text||"").replace(/ /g," ");const re=/£\s?(\d{1,3}(?:,\d{3})*(?:\.\d{2})?|\d+(?:\.\d{2})?)/g;let m,best=null;
+ while((m=re.exec(t))){const v=parseFloat(m[1].replace(/,/g,""));if(!(v>0))continue;const before=t.slice(Math.max(0,m.index-90),m.index).toLowerCase(),after=t.slice(m.index,m.index+40).toLowerCase();
+  let amt=v,score=0;const monthly=/(per|a|each|\/)\s*month|monthly/.test(after)||/monthly/.test(before.slice(-40));
+  if(monthly){amt=Math.round(v*1200)/100}
+  if(last){const k=amt/last;if(k<0.5||k>2.5)continue;score+=2-Math.abs(1-k)}
+  if(/renew|premium|new price|this year|annual|total|you(?:'|’)ll pay|cost|price/.test(before))score+=3;
+  if(/last year|previous|was |saving|save |discount|excess|cashback|off /.test(before.slice(-40)))score-=4;
+  if(!best||score>best.score)best={amt,score}}
+ return best&&best.score>0?best.amt:0}
+async function priceHunt(rows,say){if(!(window.LA_gmailReady&&LA_gmailReady()))return -1;const out=[];
+ for(const x of rows){const r=x.r,last=money(r[6]);const prov=String(r[2]||"").split(" (")[0].replace(/\b(online|insurance|limited|ltd|uk)\b/gi,"").trim();
+  const ref=String(r[3]||"").replace(/^[A-Za-z ]*?(ID|ref|number)?:?\s*/i,"").split(/[\s\/]/)[0];
+  const terms=[prov&&`"${prov}"`,ref&&ref.length>4&&`"${ref}"`].filter(Boolean).join(" OR ");if(!terms)continue;
+  say&&say("Looking for "+(prov||r[0])+"'s renewal price…");
+  let p;try{p=await call(GM,"search_threads",{query:`(${terms}) (renewal OR renew OR "renewal price" OR premium OR quote OR "your new") newer_than:3m -category:promotions`,pageSize:8})}catch(e){continue}
+  for(const t of (p?.threads||[])){const m=t.messages?.[0]||{};if(window.rfAdvert&&rfAdvert((m.sender||"")+" "+(m.subject||"")))continue;
+   let txt=(m.subject||"")+" "+(m.snippet||"");try{const full=await call(GM,"thread_text",{id:t.id});if(full?.text)txt=(m.subject||"")+" "+full.text}catch(e){}
+   const amt=priceFrom(txt,last);if(amt){out.push({x,amt,tid:t.id,date:m.date||"",src:(String(m.sender||"").replace(/<.*$/,"").trim()+": "+(m.subject||"")).slice(0,300)});break}}}
+ const rows2=[];for(const f of out){const r=f.x.r,name="New price: "+r[0];
+  if((D.rev||[]).slice(1).some(v=>v[1]===name&&Math.abs(money(v[2])-f.amt)<0.01))continue;if(Math.abs(money(r[11])-f.amt)<0.01)continue;
+  const last=money(r[6]);rows2.push([uk(new Date()),name.slice(0,80),f.amt,"Yearly",String(f.date).slice(0,20),(String(r[2]||"").split(" (")[0]+" renewal price "+gbp(f.amt)+(last?" (last year "+gbp(last)+")":"")+". Use it as this year's price?").slice(0,240),"","","price",r[4]||"",String(r[2]||"").slice(0,80),"",String(f.tid).slice(0,40),f.src])}
+ if(rows2.length)await append("rev",rows2);return rows2.length}
+function priceDue(){return D.ren.slice(1).map((r,i)=>({r,row:i+2,c:classify(r)})).filter(x=>{const r=x.r;if(!r[0]||/^(tax:|mot)/i.test(r[0])||/^(ended|finished)/i.test(r[8]||"")||!money(r[6])||money(r[11]))return false;const n=x.c.d?Math.round((x.c.d-today())/864e5):null;return n!=null&&n>=-7&&n<=60})}
+async function fetchPriceDevice(row,btn){const say=t=>{const s=$("pf"+row);if(s)s.textContent=t};btn.disabled=true;
+ try{const x=D.ren[row-1]?{r:D.ren[row-1],row}:null;const n=x?await priceHunt([x],say):0;
+  if(n>0){say("Found it. It's in To check for a yes.");render();flash("Found this year's price. Swipe to To check.")}
+  else say("No renewal price in your emails yet. It usually arrives 3 to 4 weeks before, and I'll keep looking every morning.")}
+ catch(e){say(e?.code?errText(e,GM):"Couldn't check: "+String(e?.message||e).slice(0,120))}finally{btn.disabled=false}}
 async function saveQuote(row,btn){const v=money($("q"+row)?.value);if(!v){flash("Type the quote amount first, e.g. 412.50");return}
  btn.disabled=true;try{await put(q(TABS.ren)+"!L"+row,[[v]]);D.ren[row-1][11]=String(v);OPEN.add(row);render()}catch(e){btn.disabled=false;flash(errText(e,GS))}}
 let DOCS=null;
