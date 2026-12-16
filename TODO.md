@@ -1,5 +1,10 @@
 # Life Admin: to-do list
 
+## NUMBER 1 (16 Dec): read ALL the person's calendars, not just Google
+Darren: "Top of our list of things to do is to build in calendars, other calendars."
+Why: his "Citadel dinner w Mike" (Sat 19 Dec) was saved only in Samsung Calendar, so Life Admin never saw it. The website can only read Google Calendar (browsers can't see phone calendars).
+Plan: in the Android app (Capacitor, djayres/life-admin-app build-android.yml) ask "Allow Life Admin to see your calendars?" and read every calendar on the phone on the device (Android CalendarContract: Samsung local, Google, Outlook/Exchange, anything synced). Same on the iPhone app with EventKit (adds iCloud). Results go to To check exactly like the Google sweep, with the duplicate check. Nothing leaves the device. Website keeps Google Calendar; later add Outlook calendar alongside Outlook mail.
+
 ## TOP PRIORITY (15 Dec): make Share the load far more prominent
 Darren: Share the load needs to be much more prominent. Rebuild it as a headline feature, not a side option, and remove the current weak version. Where it shows today: onboarding slide 4 ("It doesn't all have to be you"), the Share me button on cards, and the Share list page (lsHome). To decide: which of these goes, and where the new version lives (own tab, home screen, first-run).
 Darren 15 Dec: the onboarding slide is fine. The problem is what happens on the page itself (the Share list page and Share me). Talk it through Wed 16 Dec at 9am before building.
