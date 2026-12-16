@@ -128,3 +128,20 @@ Store listings for each: screenshots, short description, icon.
 - gmail.readonly submitted to Google for review (video https://youtu.be/oPOxpFalKYw). Branding already verified. Data access now "under review". Google may ask for a CASA security assessment; we asked for it to be waived as all Gmail reading is on the device. Darren decides if it costs money.
 - Reviewer route: https://wearelifeadmin.com/?gmailtest turns on the Gmail option for any account.
 - NEXT after Gmail: Outlook/Hotmail (Microsoft Graph Mail.Read, on the device, same pattern). Then a "Not on Gmail? Here's how to start" screen in day one. iCloud via the iPhone app later.
+
+## 16 Dec 2026: done today (all live on LA and TLA)
+- To check: comparison / cashback / quote / money-tips senders blocked by name (app + 6:37am automatic check); never addable. No word-guessing (real insurers use "quote" too).
+- Duplicate check (same date + mostly same words) for To check, Family, Dates; school names map to the child (Fletewood = Adeline, Hele's = Jennifer). Copies hidden, not deleted.
+- 6 junk items removed from Monthly bills (added by taps during 15 Dec recording).
+- To check cards: Tap to see more, shows the email it came from + Open the email.
+- Colours: selected tab / Light-Deep / selected day teal; one soft pink #f6d5d4 (Coming up card, Share, shared labels); Edit = orange pill #ffb066 everywhere, no pencil; heart red.
+- Family: names row + sub row (Share list, Search); Search off the top row.
+- Coming up card: short title, details smaller, tighter; round arrows under it (not on the 30-day strip).
+- Renewal progress line removed for good. Dates: past dates drop off; ongoing holidays say "On now · until ...".
+- Gmail restricted-scope verification SUBMITTED 15 Dec (reviewer link https://wearelifeadmin.com/?gmailtest). May need CASA; Darren decides on cost.
+
+## Still on the list
+- Outlook/Hotmail on the device (after Gmail approval), then "Not on Gmail?" screen; iCloud via iPhone app.
+- Colour: EE teal (#019BA5) and powder blue options parked ("hold tight on the teal").
+- Two chats were editing the app at once on 16 Dec: merged. Pick one chat for app changes, or pull + merge docs/ before every build.
+- Live rollout after Google approves Gmail; iPhone TestFlight batch; DPIA / Children's Code; Plaid research; next hard save (Version 22) when asked.
