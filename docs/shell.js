@@ -131,6 +131,17 @@ window.LA_SHELL=1;
     },
     "Gmail": {
       /* Runs in the person's browser: the token and the emails never leave the device */
+      /* Full text of the newest message in a thread, for reading a renewal price. Read on the device only. */
+      thread_text: function(i){
+        var T = "https://gmail.googleapis.com/gmail/v1/users/me/threads/" + encodeURIComponent(i.id) + "?format=full", H = {headers:{Authorization:"Bearer " + token()}};
+        var dec = function(d){ try { var b = atob(String(d).replace(/-/g, "+").replace(/_/g, "/")); return decodeURIComponent(escape(b)); } catch (e) { try { return atob(String(d).replace(/-/g, "+").replace(/_/g, "/")); } catch (e2) { return ""; } } };
+        var walk = function(p, out){ if (!p) return; if (p.body && p.body.data && /^text\/(plain|html)/.test(p.mimeType || "")) out.push({t:p.mimeType, s:dec(p.body.data)}); (p.parts || []).forEach(function(c){ walk(c, out); }); };
+        return fetch(T, H).then(function(r){ return r.json().then(function(j){ if (!r.ok) throw {code:"tool_error", server:"Gmail", message:(j.error && j.error.message) || ("HTTP " + r.status)};
+          var ms = j.messages || [], m = ms[ms.length - 1] || {}, out = []; walk(m.payload, out);
+          var pl = out.filter(function(x){ return x.t === "text/plain"; }).map(function(x){ return x.s; }).join("\n");
+          if (!pl) pl = out.map(function(x){ return x.s.replace(/<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&pound;/g, "£").replace(/&#163;/g, "£").replace(/&amp;/g, "&"); }).join("\n");
+          return {text:pl.replace(/\s+/g, " ").slice(0, 20000), snippet:m.snippet || ""}; }); });
+      },
       search_threads: function(i){
         var G = "https://gmail.googleapis.com/gmail/v1/users/me/messages", H = {headers:{Authorization:"Bearer " + token()}};
         var fail = function(r, j){ if (r.status === 403 || r.status === 401) ls("la_gmail", null); throw {code:"tool_error", server:"Gmail", message:(j.error && j.error.message) || ("HTTP " + r.status)}; };
