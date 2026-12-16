@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Can you take this one? · Life Admin</title>
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fbf6ea;--peach:#ffe6d2;--apricot:#ffb070;--pink:#ff4d8d;--deep:#0f3d24;--mint:#7fd1ae;--ink:#1d1a16;--muted:#6b6258}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(180deg,#ffb37a 0%,#ffd3ad 38%,var(--cream) 100%);color:var(--ink);font:400 17px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;align-items:center;padding:28px 18px 40px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--deep);font-size:20px;letter-spacing:-.02em;text-decoration:none}
+.brand img{width:44px;height:44px;border-radius:12px;box-shadow:0 6px 18px rgba(160,70,20,.2)}
+.sun{position:fixed;top:-70px;right:-80px;width:190px;opacity:.45;pointer-events:none;z-index:-1}.brand{position:relative;z-index:1}
+.card{position:relative;width:min(460px,100%);background:#fff;border-radius:30px;padding:26px 22px 22px;margin-top:22px;box-shadow:0 18px 50px rgba(150,70,30,.16)}
+.script{font:italic 500 25px/1.2 Lora,Georgia,serif;color:var(--pink);margin:0 0 4px}
+h1{font:800 27px/1.15 Inter,sans-serif;margin:0 0 14px;letter-spacing:-.02em;color:var(--deep)}
+.item{background:var(--cream);border-radius:18px;padding:14px 16px;margin:0 0 12px}
+.item b{display:block;font-size:17px;color:var(--deep);margin-bottom:4px}
+.item div{font-size:15px;color:#3d372f;white-space:pre-wrap;word-wrap:break-word}
+.note{font:italic 500 17px/1.4 Lora,Georgia,serif;color:#5b4632;margin:4px 0 14px}
+.btns{display:grid;gap:10px;margin-top:6px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:58px;border-radius:999px;border:0;font:800 18px Inter,sans-serif;cursor:pointer;text-decoration:none;transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.yes{background:var(--deep);color:#fff;box-shadow:0 10px 24px rgba(15,61,36,.28)}
+.no{background:#fff;color:var(--deep);border:2px solid #f0dcc6;font-weight:700;font-size:16px;min-height:50px}
+.small{font-size:13px;color:var(--muted);text-align:center;margin:14px 0 0}
+.done{text-align:center;padding:10px 0 4px}
+.done .big{font-size:56px;line-height:1}
+.done h1{margin-top:10px}
+.pom{width:96px;display:block;margin:0 auto 10px;border-radius:22px}
+footer{margin-top:26px;font-size:13px;color:var(--muted);text-align:center;max-width:420px}
+footer a{color:var(--deep)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<img class="sun" src="sun.svg" alt="">
+<a class="brand" href="https://wearelifeadmin.com/"><img src="icon-192.png" alt="">Life admin</a>
+
+<div class="card" id="ask">
+  <img class="pom" src="pom.webp" alt="">
+  <p class="script" id="kicker">A little favour…</p>
+  <h1 id="h">Can you take this one off their plate?</h1>
+  <p class="note" id="note" hidden></p>
+  <div class="item"><b id="t"></b><div id="b"></div></div>
+  <div class="btns">
+    <a class="btn yes" id="yes" href="#">Yes, I've got it 💪</a>
+    <a class="btn no" id="no" href="#">Not this time</a>
+  </div>
+  <p class="small">Tapping a button opens your email with the answer ready. Just press send.</p>
+</div>
+
+<div class="card done" id="thx" hidden>
+  <div class="big">💚</div>
+  <h1>Load shared. Legend.</h1>
+  <p id="thxp">Press send on that email and it's officially yours. Thanks for taking one for the team.</p>
+</div>
+<div class="card done" id="nope" hidden>
+  <div class="big">🤝</div>
+  <h1>No worries at all.</h1>
+  <p>Press send so they know. Honest beats overloaded, every time.</p>
+</div>
+<div class="card" id="bad" hidden><h1>This link looks incomplete.</h1><p>Ask whoever sent it to send it again.</p></div>
+
+<footer>Shared with <a href="https://wearelifeadmin.com/">Life Admin</a>: less admin, more life. No account needed. Nothing on this page is stored or tracked.</footer>
+
+<script>
+(function(){
+  function dec(s){try{s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return JSON.parse(decodeURIComponent(escape(atob(s))))}catch(e){return null}}
+  var d=dec(location.hash.slice(1));
+  if(!d||!d.t){document.getElementById("ask").hidden=true;document.getElementById("bad").hidden=false;return}
+  var from=d.f||"Someone";
+  var lines=["A little favour…","Fancy being a hero?","Many hands, light admin…","Sharing is caring…"];
+  document.getElementById("kicker").textContent=lines[(d.t.length)%lines.length];
+  document.getElementById("h").textContent="Can you take this one off "+from+"'s plate?";
+  document.getElementById("t").textContent=d.t;
+  document.getElementById("b").textContent=d.b||"";
+  if(d.n){var n=document.getElementById("note");n.textContent="“"+d.n+"” – "+from;n.hidden=false}
+  document.title="Can you take this one, from "+from+"? · Life Admin";
+  function mail(sub,body){return"mailto:"+encodeURIComponent(d.e||"")+"?subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(body)}
+  var yes=document.getElementById("yes"),no=document.getElementById("no");
+  yes.href=mail("Yes, I've got it: "+d.t,"Yes, I've got it. ✓\n\n"+d.t+"\n\nConsider it off your plate.\n\n(Answered with Life Admin, wearelifeadmin.com)");
+  no.href=mail("Can't this time: "+d.t,"Sorry, I can't take this one right now.\n\n"+d.t+"\n\n(Answered with Life Admin, wearelifeadmin.com)");
+  yes.addEventListener("click",function(){setTimeout(function(){document.getElementById("ask").hidden=true;document.getElementById("thx").hidden=false;document.getElementById("thxp").textContent="Press send on that email and it's officially yours. "+from+" owes you one."},400)});
+  no.addEventListener("click",function(){setTimeout(function(){document.getElementById("ask").hidden=true;document.getElementById("nope").hidden=false},400)});
+})();
+</script>
+</body>
+</html>
