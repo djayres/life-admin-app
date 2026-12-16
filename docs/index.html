@@ -1502,7 +1502,7 @@ async function delDate(row,btn){if(btn.dataset.sure!=="1"){btn.dataset.sure="1";
 document.addEventListener("input",ev=>{if(ev.target&&ev.target.id==="dateIn"){$("dateMsg").textContent="";renderDates()}});
 document.addEventListener("keydown",ev=>{if(ev.target&&ev.target.id==="dateIn"&&ev.key==="Enter"){ev.preventDefault();addDate($("dateGo"))}});
 async function decide(row,dec,btn){
- const r=D.rev[row-1];const note=($("n"+row)?.value||"").trim();const label=dec+(note?": "+note:"");btn.disabled=true;
+ const r=D.rev[row-1];if(dec==="Add"&&r&&rfAdvert(r[1]+" "+(r[10]||""))){try{await put(q(TABS.rev)+"!G"+row,[["Tidied"]])}catch(e){}r[6]="Tidied";render();return}const note=($("n"+row)?.value||"").trim();const label=dec+(note?": "+note:"");btn.disabled=true;
  try{const kind=r[8];let processed="";
   if(dec==="Add"&&kind==="date"){
    const dt=parseDate(String(r[9]||""))||parseDate(String(r[1]||""));
@@ -1820,10 +1820,14 @@ async function rfDeviceAI(lines){const LM=window.LanguageModel;if(!LM||!LM.avail
   for(let i=0;i<lines.length&&Date.now()-t0<90000;i+=10){try{const r=await sess.prompt("EMAILS:\n"+lines.slice(i,i+10).join("\n"),{responseConstraint:schema});const a=JSON.parse(r);if(Array.isArray(a))out.push(...a)}catch(e){}}
   try{sess.destroy()}catch(e){}
   return out.filter(x=>x&&x.payee).slice(0,25)}catch(e){return null}}
+/* 16 Dec: catch-all for comparison, quote, cashback and money-tips senders we haven't named */
+const RF_CMP2=/(compar[ei]|quote|cashback|cash back|money ?saving|moneytips|money tips|price ?comparison|best ?deals?|deal ?finder|switch ?and ?save|savings ?expert|credit ?score|referral|affiliate|voucher|coupon)/i;
+const RF_REAL=/\b(quotemehappy|quote me happy)\b/i; /* real insurers whose names happen to contain these words */
+function rfAdvert(t){t=String(t||"");return RF_CMP.test(t)||(RF_CMP2.test(t.replace(RF_REAL,"")))}
 /* 15 Dec: last filter for both the rules and the device AI. Drops comparison sites, garages selling MOTs, vague titles, and anything with no date and no price */
 const RF_JUNKT=/^(renewal|reminder|your renewal|renewal reminder|important information|account update|update|your account|unknown sender|notification|payment|invoice|receipt|order|subscription|membership|insurance|policy)$/i;
 function rfKeep(x){const t=String(x.payee||"").trim(),p=String(x.provider||"");if(!t||RF_JUNKT.test(t.replace(/[^a-z ]/gi,"").trim()))return false;
- if(RF_CMP.test(t+" "+p)||/\b(clickmechanic|fixter|bookmygarage|halfords autocentre offer)\b/i.test(t+" "+p))return false;
+ if(rfAdvert(t+" "+p)||/\b(clickmechanic|fixter|bookmygarage|halfords autocentre offer)\b/i.test(t+" "+p))return false;
  if(/\b(newsletter|digest|stock report|investor|how to|leader of|weekly|webinar|podcast|tips|news)\b/i.test(t+" "+p))return false;
  if(/@/.test(t))return false;
  if(x.kind!=="date"&&!x.due_date&&!(Number(x.amount)>0))return false;return true}
