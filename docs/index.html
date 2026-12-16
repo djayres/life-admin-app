@@ -470,7 +470,7 @@ a.b.cmp,a.b.cmp:visited{background:#111!important;border-color:#111!important;co
 #onb .ob-ac{color:#fff!important;opacity:.85;text-decoration:underline;text-underline-offset:3px}
 #onb .ob-pomimg{right:6%!important;bottom:4%!important;width:min(72%,340px)!important;max-height:62%!important;object-fit:cover!important;border-radius:26px;box-shadow:0 14px 34px rgba(0,0,0,.12)}
 /* Happy dates (birthdays, anniversaries…) are blush pink until someone takes them on */
-.fi.dt.happy{background:#fbe4e8!important;border-color:#f4c7cf!important}.fi.dt.happy.shok,.fi.dt.happy.sh.ok{background:#e8f8ef!important;border-color:#9fd6b5!important}
+.fi.dt.happy.shok,.fi.dt.happy.sh.ok{background:#e8f8ef!important;border-color:#9fd6b5!important}
 .lev.happy{background:#fbe4e8!important}.lev.happy em{background:#e5738a!important}
 /* Comms buttons are always bright teal (Share me, WhatsApp, email, voice note, Share the app) */
 .lvoice{background:#0fb5ae!important}.lvoice .lvic{color:#0fb5ae!important}
@@ -574,6 +574,11 @@ html body .shb.wait{background:#fbe4e8!important;color:#111!important}
 html body .edbtn.wait{background:#fbe4e8!important;border-color:#f4c7cf!important;color:#111!important}
 html body .shwait{box-shadow:inset 0 0 0 2px #f4c7cf!important}
 html body #loveBtn svg path{fill:#e0242f!important}
+
+/* 16 Dec: Edit buttons on To check (Answered) and Dates match the orange top bar; no pink on party dates */
+html body .done .redo,html body .fi.dt .edbtn,html body .fi.dt .edbtn.wait,html body .fi.dt .dx{background:#ffb066!important;border:0!important;color:#111!important;font-weight:600!important;box-shadow:none!important}
+html body .fi.dt .edbtn *{color:#111!important;stroke:currentColor}
+html body .fi.dt.shwait{box-shadow:none!important}
 </style>
 </head>
 <body><div class="hsky" aria-hidden="true"><div class="hs-fx"></div></div><script>(function(){var k,sky=document.querySelector(".hsky .hs-fx"),R=function(a,b){return a+Math.random()*(b-a)};if(!sky)return;
