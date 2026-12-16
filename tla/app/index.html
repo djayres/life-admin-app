@@ -356,7 +356,13 @@ html body .fchip.on,html body .fchip[aria-pressed=true]{background:#0fb5ae!impor
 html body .fchip.ftool.on{background:#0fb5ae!important;border-color:#0fb5ae!important;color:#fff!important}
 .srpanel #srPage .pname{display:none}.lnavrow{display:flex;align-items:center;gap:14px;margin-top:12px}.lnavrow .ldots2{margin:0!important}
 .lnav{display:flex;gap:10px}.arw{width:44px;height:44px;border-radius:50%;border:0;background:#0fb5ae;color:#fff;display:grid;place-items:center;cursor:pointer;padding:0;transition:opacity .2s,transform .1s}
-.arw:active{transform:scale(.94)}.arw:disabled{opacity:.3;cursor:default}.it .due,span.due{display:none!important}</style>
+.arw:active{transform:scale(.94)}.arw:disabled{opacity:.3;cursor:default}.it .due,span.due{display:none!important}/* 16 Dec: Coming up card, tighter: short title a touch bigger than "Remind me", the rest smaller, less empty space */
+html body .lcard{padding:18px 18px 16px!important}
+html body .lcard h2{font:600 21px/1.15 Inter,system-ui,sans-serif!important;letter-spacing:-.02em!important;margin:4px 0 2px!important}
+.lcard .lwho{margin:0 0 2px;font-size:15px;font-weight:500;opacity:.9}
+html body .lcard .lsub{font-size:13.5px!important}html body .lcard .lprice{font-size:14px!important;margin:8px 0 0!important}
+html body .lcard .lbtns{margin-top:12px!important;gap:6px!important}html body .lcard .lb{padding:7px 13px!important;font-size:13px!important}
+</style>
 <style id="clean">
 /* Clean theme (Dec 2026): white, black, thin type. Remove this block to go back to apricot. */
 :root{--deep:#111;--ink:#111;--bg:#fff;--card:#fff;--muted:#6f6f6f;--line:#ececec;--sand:#f4f4f4;--hot:#111}
@@ -1155,7 +1161,7 @@ function renderLight(){const el=$("light");if(!el||!D.ren)return;const t0=today(
  const one=(it,k,tot)=>{const r=it.r,c=it.c,n=lDays(c.d),last=money(r[6]),q=money(r[11]),lk=compareLinks(r[0]).filter(l=>!/gov\.uk/.test(l[1]))[0];
   const when=n<0?`Overdue by ${-n} day${n===-1?"":"s"}`:n===0?"Due today":`${/insurance|broadband|energy|mobile|sim|tv/i.test(r[0])?"Renews":"Due"} in ${n} day${n===1?"":"s"}`;
   const pl=last&&q&&q-last>0.005?`<p class="lprice">${gbp(last)} → ${gbp(q)}. That's ${gbp((q-last)*(/monthly/i.test(r[7]||"")?12:1))} a year more.</p>`:last?`<p class="lprice">Last time: ${gbp(last)}</p>`:"";
-  return`<div class="lcard${n<0?" late":""}"><p class="lk">Coming up${tot>1?` <span>${k+1} of ${tot}</span>`:""}</p><h2>${esc(r[0])}</h2><p class="lsub">${when}${r[2]?" · "+esc(r[2]):""}</p>${pl}
+  return`<div class="lcard${n<0?" late":""}"><p class="lk">Coming up${tot>1?` <span>${k+1} of ${tot}</span>`:""}</p>${(()=>{const t=String(r[0]||""),k=t.indexOf(":"),h=k>0?t.slice(0,k).trim():t,rest=k>0?t.slice(k+1).trim():"";return`<h2>${esc(h)}</h2>${rest?`<p class="lwho">${esc(rest)}</p>`:""}`})()}<p class="lsub">${when}${r[2]?" · "+esc(r[2]):""}</p>${pl}
   <div class="lbtns">${lk?`<a class="lb dark" href="${lk[1]}" target="_blank" rel="noopener">Compare deals ↗</a>`:""}<button class="lb" data-eact="done:ren:${it.row}">✓ Done</button><button class="lb" data-eact="share:ren:${it.row}">Share me</button><button class="lb ghost" data-ldeep="ren:${it.row}">Details</button></div></div>`};
  const deck=(lead?[lead]:[]).concat(late.filter(x=>x!==lead),up.filter(x=>x!==lead)).slice(0,10);
  let card;if(deck.length)card=`<div class="ldeck" id="ldeck">${deck.map((it,k)=>one(it,k,deck.length)).join("")}</div>${deck.length>1?`<div class="lnavrow">${ARW("ldeck")}<div class="ldots2">${deck.map((_,k)=>`<i${k?"":` class="on"`}></i>`).join("")}</div></div>`:""}`;
