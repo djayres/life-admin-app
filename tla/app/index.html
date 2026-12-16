@@ -550,6 +550,14 @@ html body #loveBtn svg path{fill:#fff!important;stroke:#111!important;stroke-wid
 /* 16 Dec: Check my emails / calendar now buttons in the Coming up pink; ring pink when all sorted (last of the green) */
 html body #sweepBtn,html body #calNowBtn{background:#f6d5d4!important;border-color:#f6d5d4!important;color:#111!important;opacity:1!important;box-shadow:none!important}html body #calNowBtn.go,html body #calNowBtn.ok,html body #sweepBtn:disabled{background:#eabcbb!important;border-color:#eabcbb!important;color:#111!important}
 html body #arc[stroke="var(--ok)"]{stroke:#f6d5d4!important}
+/* 16 Dec: Docs page tidy. Pink badge padlock, bolder heading, no card boxes, short centred breaker lines, black paperclips */
+html body .vhead{background:none!important;border:0!important;box-shadow:none!important;padding:4px 4px 0!important;margin-bottom:0!important}
+html body .vhead .vtop{display:flex;align-items:center;gap:12px;color:#111!important;font:600 18px Inter,system-ui,sans-serif!important;margin-bottom:6px}
+html body .vlock{flex:none;width:42px;height:42px;border-radius:50%;background:#f6d5d4;display:grid;place-items:center}html body .vlock svg{width:24px;height:24px}
+html body #vault .vitem{background:none!important;border:0!important;box-shadow:none!important;padding:0 4px!important;margin:0!important}
+html body .vhead::after,html body #vault .vitem:not(:last-child)::after{content:"";display:block;width:50%;height:2px;border-radius:2px;background:#d6d6d6;margin:26px auto}
+html body #vault .docs a{display:flex;align-items:center;gap:8px}html body #vault .docs a .clip{flex:none;width:18px;height:18px}
+
 /* 16 Dec: heart on the Share pink, white and a bit bigger */
 html body .hbtns .heart#loveBtn{background:#f6d5d4!important;box-shadow:none!important}html body .hbtns #loveBtn svg{width:28px!important;height:28px!important}
 .tlab{display:inline-block;vertical-align:middle;margin-left:6px;padding:3px 8px 2px;border-radius:999px;background:#0f3d24;color:#fff;font:800 11px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.06em}
@@ -639,7 +647,7 @@ document.addEventListener("scroll",function(){clearTimeout(window.__hsT);window.
     <h2 id="doneH" hidden>Answered</h2><div id="answered"></div>
   </div></section>
   <section class="page"><div class="inner">
-    <div class="card total"><span>🔒 Document vault</span><b id="vaultN">0</b><span id="vaultSub">Policies, schedules, MOT certificates and receipts, saved privately in your Google Drive.</span></div>
+    <div class="card total vhead"><span class="vtop"><span class="vlock" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.5 11V7.5a4.5 4.5 0 0 1 9 0V11" fill="none" stroke="#111" stroke-width="4.4" stroke-linecap="round"/><path d="M7.5 11V7.5a4.5 4.5 0 0 1 9 0V11" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><rect x="4.5" y="10.5" width="15" height="11" rx="2.5" fill="#fff" stroke="#111" stroke-width="1.3"/><circle cx="12" cy="16" r="1.4" fill="#111"/></svg></span>Document vault</span><b id="vaultN">0</b><span id="vaultSub">Policies, schedules, MOT certificates and receipts, saved privately in your Google Drive.</span></div>
     <div id="vault"></div>
     <div class="famcard"><img class="fpic" src="family2.webp" alt=""><h3>Your family's corner</h3><p>Notes, term dates, birthdays and presents for everyone at home.</p><button class="b p" type="button" id="famGo">Open the family pages</button></div>
     <div class="card tell"><h2>Tell your friends</h2><p>Know someone drowning in renewals and bills? Send them Life Admin.</p><button type="button" id="tellBtn">Share Life Admin</button></div>
@@ -944,7 +952,7 @@ function priceCheck(r,row,c){const links=compareLinks(r[0]);const last=money(r[6
  return`<div class="pcard">${line}<div class="links">${lk}${acctBtn(r)}<button class="b sm" data-fetch="${row}">🔄 Fetch latest price</button><button class="b sm" data-enterq="${row}">✏️ Enter quote</button></div><p class="nt" id="pf${row}"></p>
  <div class="qrow" id="qr${row}" ${OPEN.has(row)&&quote?"":"hidden"}><input inputmode="decimal" id="q${row}" placeholder="This year's quote £" value="${quote?quote.toFixed(2):""}" aria-label="This year's quote for ${esc(r[0])}"><button class="b" data-quote="${row}">Save</button></div></div>`}
 function docList(r,row){const items=String(r[12]||"").split("\n").map(s=>s.trim()).filter(Boolean).map(s=>{const i=s.lastIndexOf("|");return i>0?[s.slice(0,i),s.slice(i+1)]:["Document",s]}).filter(d=>/^https:\/\//.test(d[1]));
- return{n:items.length,html:`<div class="docs"><h4>Documents</h4>${items.map(d=>`<a href="${esc(d[1])}" target="_blank" rel="noopener">📄 ${esc(d[0])}</a>`).join("")||`<span class="nt">None yet. Add the policy, certificate or letter.</span>`}
+ return{n:items.length,html:`<div class="docs"><h4>Documents</h4>${items.map(d=>`<a href="${esc(d[1])}" target="_blank" rel="noopener"><svg class="clip" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${esc(d[0])}</span></a>`).join("")||`<span class="nt">None yet. Add the policy, certificate or letter.</span>`}
  <label class="b up">＋ Add photo or PDF<input type="file" accept="image/*,application/pdf" data-doc="${row}"></label><span class="nt" id="ds${row}"></span></div>`}}
 const isHappy=r=>/birthday|anniversary|wedding|engagement|christening|baby|graduation|party|celebrat/i.test(String(r[1]||"")+" "+String(r[5]||"")+" "+String(r[0]||""));
 let MODE="light",LSEL=0,LDECK=0,LBAN=1+Math.floor(Math.random()*34),LBPLAY=0,LBHOLD=0;
@@ -1225,7 +1233,7 @@ function renderExtras(){
  let total=0;
  $("vault").innerHTML=rows.filter(x=>!/^tax:/i.test(x.r[0])).map(x=>{const d=docList(x.r,x.row);total+=d.n;
   return `<div class="card vitem"><h3>${esc(x.r[0])}</h3><span class="note">${esc(x.r[2])}${x.r[3]?" · "+esc(x.r[3]):""}</span>${d.html.replace('id="ds'+x.row+'"','id="vs'+x.row+'"')}</div>`}).join("")||`<div class="empty">Nothing tracked yet.</div>`;
- $("vaultN").textContent=total+(total===1?" document":" documents");
+ $("vaultN").textContent=total+(total===1?" Document":" Documents");
 }
 /* ---------- family ---------- */
 const GSTEPS=["Idea","Bought","Wrapped","Given"];
