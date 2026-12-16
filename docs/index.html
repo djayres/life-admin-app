@@ -548,8 +548,8 @@ body.lite #nav,body.lite #pages{display:none!important}
 .lrow .lw{flex:1;min-width:0}.lrow .lw b{display:block;font-weight:500}.lrow .lw small{color:#6f6f6f;font-size:13px}
 .lrow .lt{font-size:12px;background:#f3f3f3;border-radius:999px;padding:4px 10px;white-space:nowrap}
 .lfoot{margin:28px 0 0;text-align:center;color:#6f6f6f;font-size:14px}.lfoot button{border:0;background:none;font:500 14px Inter,system-ui,sans-serif;color:#111;text-decoration:underline;cursor:pointer}
-/* Coming up card: cheerier blush pink, raspberry Compare button (16 Dec) */
-.lcard:not(.late):not(.calm){background:#ffd3dd;color:#4a1a2a}
+/* Coming up card: soft pink, halfway between the old blush (#ecd6cb) and the brighter #ffd3dd (16 Dec) */
+.lcard:not(.late):not(.calm){background:#f6d5d4;color:#4a1a2a}
 .lcard:not(.late):not(.calm) .lb{border-color:rgba(74,26,42,.3);color:#4a1a2a}
 .lcard:not(.late):not(.calm) .lb.dark{background:#d93d6b;color:#fff;border-color:#d93d6b}
 .lsx{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:2px 0 14px}.lsxb{width:100%}
@@ -568,17 +568,19 @@ html body nav button[aria-selected=true] .pip,html body nav button[aria-selected
 .card.q .qhint{font-size:13px;color:#888}
 
 html body .card.q button.b.p[data-dec="Add"],html body button.b.p[data-dec="Add"]{background:#0fb5ae!important;border-color:#0fb5ae!important;color:#fff!important}
-/* 16 Dec: simple colours. Pink with black text for sharing; red heart */
-html body #shareBtn{background:#fbe4e8!important;color:#111!important;box-shadow:none!important}html body #shareBtn *{color:#111!important;stroke:currentColor}
-html body .shb.wait{background:#fbe4e8!important;color:#111!important}
-html body .edbtn.wait{background:#fbe4e8!important;border-color:#f4c7cf!important;color:#111!important}
-html body .shwait{box-shadow:inset 0 0 0 2px #f4c7cf!important}
+/* 16 Dec: simple colours. One soft pink (#f6d5d4, between the old blush and the brighter pink) with black text for sharing */
+html body .hbtns .sharebtn#shareBtn,html body #shareBtn{background:#f6d5d4!important;color:#111!important;box-shadow:none!important}html body .hbtns .sharebtn#shareBtn *{color:#111!important;stroke:currentColor}
+html body .shb.wait{background:#f6d5d4!important;color:#111!important}
+html body .shwait{box-shadow:inset 0 0 0 2px #eabcbb!important}
+/* Edit buttons everywhere: the orange pill from To check, no pencil, same size */
+html body .edbtn{min-height:34px!important;height:34px;padding:0 16px!important;border:0!important;border-radius:999px!important;background:#ffb066!important;color:#111!important;font:600 14px Inter,system-ui,sans-serif!important;box-shadow:none!important;gap:0!important}
+html body .edbtn svg{display:none!important}
+html body .card.q .edbtn{min-height:34px!important;padding:0 16px!important;background:#ffb066!important;color:#111!important;font-weight:600!important;font-size:14px!important}html body .card.q .edbtn.wait{background:#f6d5d4!important}
+html body .edbtn.wait{background:#f6d5d4!important;color:#111!important}
+html body .edbtn.ok{background:#e9f6ee!important;color:#1d6b40!important}
+html body .done .redo{min-height:34px!important;height:34px;padding:0 16px!important;font-size:14px!important;background:#ffb066!important}
+html body .fi.dt .edbtn,html body .fi.dt .edbtn.wait,html body .fi.dt .dx{background:#ffb066!important}html body .fi.dt.shwait{box-shadow:none!important}
 html body #loveBtn svg path{fill:#e0242f!important}
-
-/* 16 Dec: Edit buttons on To check (Answered) and Dates match the orange top bar; no pink on party dates */
-html body .done .redo,html body .fi.dt .edbtn,html body .fi.dt .edbtn.wait,html body .fi.dt .dx{background:#ffb066!important;border:0!important;color:#111!important;font-weight:600!important;box-shadow:none!important}
-html body .fi.dt .edbtn *{color:#111!important;stroke:currentColor}
-html body .fi.dt.shwait{box-shadow:none!important}
 </style>
 </head>
 <body><div class="hsky" aria-hidden="true"><div class="hs-fx"></div></div><script>(function(){var k,sky=document.querySelector(".hsky .hs-fx"),R=function(a,b){return a+Math.random()*(b-a)};if(!sky)return;

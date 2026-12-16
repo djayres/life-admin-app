@@ -306,7 +306,57 @@ a.b.cmp{background:#0f6e56!important;border-color:#0f6e56!important;color:#fff!i
 .fi.dt.ed{display:block;padding-right:0}.dform{display:grid;gap:8px;padding:6px 0}.dform input{min-height:44px;border-radius:12px;border:1px solid var(--line);padding:0 12px;font:inherit;background:#fff}.dform .row{display:flex;gap:8px;flex-wrap:wrap}.dform .del{color:#b42318;margin-left:auto}.dform .drem{justify-self:start;min-height:38px;padding:0 16px;background:#fff!important;color:#111!important;border:1px solid var(--line)!important;box-shadow:none!important;font-weight:600}.dform .drem.on{background:#bfe8cc!important;color:#0f3d24!important;border-color:#9fd9b2!important}.fi.dt .dx.set{background:#bfe8cc!important;color:#0f3d24!important}
 .dti .ed1{display:inline-flex;align-items:center;justify-content:center;margin-top:8px;min-height:32px;padding:0 14px;align-self:flex-start;line-height:1}.dti .what{display:flex;flex-direction:column;align-items:flex-start}.done{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.done .redo{margin-left:auto;min-height:30px;padding:0 14px;background:#ffe2c8!important;color:#111!important;border:0!important;box-shadow:none!important;font-weight:600}
 #calNowBtn.go,#calNowBtn.ok{background:#1f9a5b!important;border-color:#1f9a5b!important;color:#fff!important}#calNowBtn.go{animation:calp 1.1s ease-in-out infinite;pointer-events:none}@keyframes calp{50%{opacity:.7}}
-</style>
+
+/* Share list lives in Family as a mint first tab; Search tab (14 Dec) */
+:root .fchip.sl{background:#dcf5e8!important;border-color:#9ddbbd!important;color:#155c3c!important;font-weight:700!important}
+:root .fchip.sl.on{background:#3aa877!important;border-color:#3aa877!important;color:#fff!important}
+.slpanel #lsPage h2.pname{font-size:22px;margin-top:6px}
+#srPage textarea,#esheet .srlab input{width:100%;box-sizing:border-box;border:1.5px solid #e2d8c8;border-radius:12px;padding:10px 12px;font:16px Inter,system-ui,sans-serif;margin:8px 0;background:#fff;color:#111}
+.srbring{margin-top:18px}.srbring h3{margin:0 0 4px}
+.srm{display:flex;flex-direction:column;gap:3px;padding:12px 14px;border:1px solid #eadfce;border-radius:14px;background:#fff;margin:8px 0}
+.srm b{font-size:15px}.srm span{font-size:13px;color:#6b6b6b}.srm small{font-size:13px;color:#444}.srm .b{align-self:flex-start;margin-top:6px}
+.srwa{margin:8px 0}.srwa .note{margin-top:0}
+a.b{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+#esheet .srlab{display:block;font-weight:700;font-size:14px;margin:4px 0 2px}
+#esheet .srwhy{margin:2px 0 10px}
+#esheet .eopt.srsug{border:2px solid #3aa877!important;background:#effaf4!important}
+#esheet .srtag{font-style:normal;font-size:11px;font-weight:700;background:#3aa877;color:#fff;border-radius:8px;padding:2px 7px;margin-left:6px;vertical-align:2px}
+#esheet .srpick{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+
+/* New day one: which AI, connect, first sweep (14 Dec) */
+#obai{position:fixed;inset:0;z-index:210;background:#fff;color:#111;font-family:Inter,system-ui,sans-serif;overflow-y:auto;transition:opacity .45s ease}
+#obai.bye{opacity:0}#obai *{box-sizing:border-box}
+#obai .oa-pic{height:min(30vh,300px);overflow:hidden;position:relative;background:#eef0f2}
+#obai .oa-pic img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+#obai .oa-pic:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:60px;background:linear-gradient(rgba(255,255,255,0),#fff)}
+#obai .oa-body{max-width:520px;margin:0 auto;padding:4px 24px calc(28px + env(safe-area-inset-bottom))}
+#obai .wl-k{font:500 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#0fb5ae;margin:0 0 8px}
+#obai h2{font:300 clamp(28px,8vw,38px)/1.08 Inter,system-ui,sans-serif!important;letter-spacing:-.03em;margin:0 0 12px;color:#111!important}#obai h2 b{font-weight:500}
+#obai .oa-p{font:300 16px/1.5 Inter,sans-serif;color:#555;margin:0 0 14px}#obai .oa-p b{font-weight:500;color:#111}
+#obai .oa-list{display:flex;flex-direction:column;gap:10px;margin:6px 0 10px}
+#obai .oa-ai{display:flex;align-items:center;gap:14px;text-align:left;border:1.5px solid #e6e6e6;border-radius:18px;background:#fff;padding:13px 16px;font:inherit;color:#111;cursor:pointer}
+#obai .oa-ai.on,#obai .oa-ai:focus-visible{border-color:#0fb5ae;background:#f0fbfa}
+#obai .oa-ai b{display:block;font:600 17px Inter,sans-serif}#obai .oa-ai small{display:block;font:400 13.5px Inter,sans-serif;color:#777;margin-top:2px}
+#obai .oa-dot{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font:700 18px Inter,sans-serif;flex:none}
+#obai .oa-q{background:#e9e4dc;color:#6b5f50}
+#obai .oa-go{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border-radius:999px;border:0;background:#111;color:#fff;font:600 17px Inter,sans-serif;text-decoration:none;cursor:pointer;margin:8px 0}
+#obai .oa-sec{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;border-radius:999px;border:1px solid #ddd;background:#fff;color:#111;font:500 15px Inter,sans-serif;cursor:pointer;margin:8px 0}
+#obai .oa-later{display:block;margin:10px auto 0;border:0;background:none;color:#777;font:500 15px Inter,sans-serif;text-decoration:underline;cursor:pointer;padding:8px}
+#obai .oa-steps{margin:4px 0 14px;padding-left:22px;font:300 16px/1.5 Inter,sans-serif;color:#444}#obai .oa-steps li{margin:0 0 6px}#obai .oa-steps b{font-weight:600;color:#111}
+#obai .oa-copy{border:1px dashed #cfcfcf;border-radius:16px;padding:12px 14px 4px;margin:4px 0 6px}
+#obai .oa-copy code{display:block;font:500 14px ui-monospace,Menlo,monospace;color:#111;word-break:break-all;user-select:all;-webkit-user-select:all}
+#obai .oa-test{background:#fff6e0;border-radius:12px;padding:10px 12px;font:400 14px/1.45 Inter,sans-serif;color:#6b5200;margin:0 0 12px}
+#obai .oa-tip{background:#f0fbfa;border-radius:14px;padding:12px 14px}
+#obai .oa-bar{height:6px;border-radius:9px;background:#eee;overflow:hidden;margin-top:18px}#obai .oa-bar u{display:block;height:100%;width:40%;background:#0fb5ae;border-radius:9px;animation:oab 1.3s ease-in-out infinite}
+@media (min-width:700px){#obai .oa-pic{max-width:520px;height:300px;margin:28px auto 6px;border-radius:24px}#obai .oa-pic:after{display:none}}
+@keyframes oab{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+html body .card.q .qbody a.b.sm{display:inline-block!important;padding:8px 16px!important;border:1.5px solid #0fb5ae!important;border-radius:18px!important;background:#fff!important;color:#0a7a75!important;font-weight:700!important;text-decoration:none!important;min-height:0!important}.qsrc{margin:8px 0;padding:10px 12px;border-radius:12px;background:#f3faf8;font-size:14px;line-height:1.45;color:#3d4a43}html body nav button[data-i="5"]{display:none!important}#pages>section.srgone{display:none!important}
+html body .fchip.on,html body .fchip[aria-pressed=true]{background:#0fb5ae!important;border-color:#0fb5ae!important;color:#fff!important}
+.fsub2{margin-top:10px!important;gap:8px}html body .fchip.ftool{min-height:34px!important;padding:0 14px!important;font-size:14px!important;background:#f3f3f3!important;border-color:#f3f3f3!important;color:#333!important}
+html body .fchip.ftool.on{background:#0fb5ae!important;border-color:#0fb5ae!important;color:#fff!important}
+.srpanel #srPage .pname{display:none}.lnavrow{display:flex;align-items:center;gap:14px;margin-top:12px}.lnavrow .ldots2{margin:0!important}
+.lnav{display:flex;gap:10px}.arw{width:44px;height:44px;border-radius:50%;border:0;background:#0fb5ae;color:#fff;display:grid;place-items:center;cursor:pointer;padding:0;transition:opacity .2s,transform .1s}
+.arw:active{transform:scale(.94)}.arw:disabled{opacity:.3;cursor:default}</style>
 <style id="clean">
 /* Clean theme (Dec 2026): white, black, thin type. Remove this block to go back to apricot. */
 :root{--deep:#111;--ink:#111;--bg:#fff;--card:#fff;--muted:#6f6f6f;--line:#ececec;--sand:#f4f4f4;--hot:#111}
@@ -425,7 +475,7 @@ header .brand .logo{box-shadow:0 1px 3px rgba(0,0,0,.12)!important;border-radius
 .vnsend,.vnagain,.vnclose{width:100%;margin-top:8px;min-height:50px}
 .modesw{display:flex;gap:4px;background:#f3f3f3;border-radius:999px;padding:4px;margin:10px 0 8px;width:max-content}
 .modesw button{border:0;background:none;border-radius:999px;padding:8px 16px;font:500 14px Inter,system-ui,sans-serif;color:#555;cursor:pointer}
-.modesw button[aria-pressed=true]{background:#111;color:#fff}
+.modesw button[aria-pressed=true]{background:#0fb5ae;color:#fff}
 #light{display:none;padding:4px max(5vw,16px) 40px}
 body.lite #light{display:block}
 body.lite #nav,body.lite #pages{display:none!important}
@@ -439,7 +489,7 @@ body.lite #nav,body.lite #pages{display:none!important}
 .lday{flex:0 0 50px;height:76px;border:1px solid #ececec;background:#fff;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;scroll-snap-align:start;color:#111;font-family:Inter,system-ui,sans-serif}
 .lday i{font-style:normal;font-size:12px;color:#8a8a8a}.lday b{font-size:20px;font-weight:500}
 .lday.m1{border-left:2px solid #111}
-.lday.on{background:#111;border-color:#111;color:#fff}.lday.on i{color:#bbb}
+.lday.on{background:#0fb5ae;border-color:#0fb5ae;color:#fff}.lday.on i{color:#e6fbf9}
 .ldots{display:flex;gap:3px;height:6px}.ldots em{width:6px;height:6px;border-radius:50%;background:#111}.ldots em.d{background:#e94d8b}.lday.on .ldots em.b{background:#fff}
 .lday-list{margin-top:10px;display:grid;gap:6px}
 .lev{display:flex;align-items:center;gap:10px;border:0;background:#f7f7f7;border-radius:12px;padding:10px 12px;text-align:left;font:400 15px Inter,system-ui,sans-serif;color:#111;cursor:pointer}
@@ -464,16 +514,39 @@ body.lite #nav,body.lite #pages{display:none!important}
 .lrow .lw{flex:1;min-width:0}.lrow .lw b{display:block;font-weight:500}.lrow .lw small{color:#6f6f6f;font-size:13px}
 .lrow .lt{font-size:12px;background:#f3f3f3;border-radius:999px;padding:4px 10px;white-space:nowrap}
 .lfoot{margin:28px 0 0;text-align:center;color:#6f6f6f;font-size:14px}.lfoot button{border:0;background:none;font:500 14px Inter,system-ui,sans-serif;color:#111;text-decoration:underline;cursor:pointer}
-/* Coming up card: cheerier blush pink, raspberry Compare button (16 Dec) */
-.lcard:not(.late):not(.calm){background:#ffd3dd;color:#4a1a2a}
+/* Coming up card: soft pink, halfway between the old blush (#ecd6cb) and the brighter #ffd3dd (16 Dec) */
+.lcard:not(.late):not(.calm){background:#f6d5d4;color:#4a1a2a}
 .lcard:not(.late):not(.calm) .lb{border-color:rgba(74,26,42,.3);color:#4a1a2a}
 .lcard:not(.late):not(.calm) .lb.dark{background:#d93d6b;color:#fff;border-color:#d93d6b}
 .lsx{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:2px 0 14px}.lsxb{width:100%}
 
-/* 16 Dec: Edit buttons on To check (Answered) and Dates match the orange top bar; no pink on party dates */
-html body .done .redo,html body .fi.dt .edbtn,html body .fi.dt .edbtn.wait,html body .fi.dt .dx{background:#ffb066!important;border:0!important;color:#111!important;font-weight:600!important;box-shadow:none!important}
-html body .fi.dt .edbtn *{color:#111!important;stroke:currentColor}
-html body .fi.dt.shwait{box-shadow:none!important}
+/* To check: Add to my list in friendly teal (14 Dec) */
+button.b[data-dec="Add"]{background:#0fb5ae!important;border-color:#0fb5ae!important;color:#fff!important;font-weight:600!important;box-shadow:0 4px 14px rgba(15,181,174,.35);transition:transform .12s ease,box-shadow .2s ease}
+button.b[data-dec="Add"]:active{transform:scale(.96);box-shadow:0 2px 8px rgba(15,181,174,.3)}
+button.b[data-dec="Add"]:before{content:"＋ ";font-weight:700}
+
+/* To check (14 Dec): green tab, one-tap Add on every card, Edit kept quiet */
+html body nav button[aria-selected=true]{background:#0fb5ae!important;color:#fff!important}
+html body nav button:not([aria-selected=true]) .pip,html body nav button:not([aria-selected=true]) .cnt{background:#0fb5ae!important;color:#fff!important}
+html body nav button[aria-selected=true] .pip,html body nav button[aria-selected=true] .cnt{background:#fff!important;color:#0a7a75!important}
+.card.q button.qadd{display:inline-flex;width:auto;min-height:40px!important;height:40px;padding:0 16px!important;margin:10px 0 2px;font:700 14px "Plus Jakarta Sans",Inter,sans-serif!important;border-radius:999px;justify-content:center;align-items:center;box-shadow:none!important}
+.card.q .edbtn{border:0!important;background:none!important;color:#8a8a8a!important;min-height:32px!important;padding:0 4px!important;font-weight:500!important;font-size:13px!important;box-shadow:none!important}
+.card.q .qhint{font-size:13px;color:#888}
+
+html body .card.q button.b.p[data-dec="Add"],html body button.b.p[data-dec="Add"]{background:#0fb5ae!important;border-color:#0fb5ae!important;color:#fff!important}
+/* 16 Dec: simple colours. One soft pink (#f6d5d4, between the old blush and the brighter pink) with black text for sharing */
+html body .hbtns .sharebtn#shareBtn,html body #shareBtn{background:#f6d5d4!important;color:#111!important;box-shadow:none!important}html body .hbtns .sharebtn#shareBtn *{color:#111!important;stroke:currentColor}
+html body .shb.wait{background:#f6d5d4!important;color:#111!important}
+html body .shwait{box-shadow:inset 0 0 0 2px #eabcbb!important}
+/* Edit buttons everywhere: the orange pill from To check, no pencil, same size */
+html body .edbtn{min-height:34px!important;height:34px;padding:0 16px!important;border:0!important;border-radius:999px!important;background:#ffb066!important;color:#111!important;font:600 14px Inter,system-ui,sans-serif!important;box-shadow:none!important;gap:0!important}
+html body .edbtn svg{display:none!important}
+html body .card.q .edbtn{min-height:34px!important;padding:0 16px!important;background:#ffb066!important;color:#111!important;font-weight:600!important;font-size:14px!important}html body .card.q .edbtn.wait{background:#f6d5d4!important}
+html body .edbtn.wait{background:#f6d5d4!important;color:#111!important}
+html body .edbtn.ok{background:#e9f6ee!important;color:#1d6b40!important}
+html body .done .redo{min-height:34px!important;height:34px;padding:0 16px!important;font-size:14px!important;background:#ffb066!important}
+html body .fi.dt .edbtn,html body .fi.dt .edbtn.wait,html body .fi.dt .dx{background:#ffb066!important}html body .fi.dt.shwait{box-shadow:none!important}
+html body #loveBtn svg path{fill:#e0242f!important}
 </style>
 </head>
 <body><div class="hsky" aria-hidden="true"><div class="hs-fx"></div></div><script>(function(){var k,sky=document.querySelector(".hsky .hs-fx"),R=function(a,b){return a+Math.random()*(b-a)};if(!sky)return;
@@ -502,7 +575,7 @@ document.addEventListener("scroll",function(){clearTimeout(window.__hsT);window.
     <button role="tab" aria-selected="false" data-i="2">To check<span class="pip" id="pip" hidden></span></button>
     <button role="tab" aria-selected="false" data-i="3">Docs</button>
     <button role="tab" aria-selected="false" data-i="4">Dates</button>
-    <button role="tab" aria-selected="false" data-i="5">Share list</button>
+    <button role="tab" aria-selected="false" data-i="5">Search</button>
   </nav>
 </header>
 
@@ -570,7 +643,16 @@ document.addEventListener("scroll",function(){clearTimeout(window.__hsT);window.
     <p class="nt" id="dateMsg"></p>
     <div id="dlist"></div>
   </div></section>
-  <section class="page"><div class="inner" id="lsPage">
+  <section class="page"><div class="inner" id="srPage">
+    <h2 class="pname">Search</h2>
+    <p class="lsintro">Ask for anything. Say it or type it, like “find emails about Jennifer’s Duke of Edinburgh” or “Adeline’s birthday party in WhatsApp”.</p>
+    <div class="addbar"><button class="mic" id="srMic" aria-label="Speak"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg></button><input id="srIn" placeholder="What are you looking for?" aria-label="What are you looking for?" maxlength="160" enterkeyhint="search"><button class="b p" id="srGo">Search</button></div>
+    <p class="nt" id="srMsg"></p>
+    <div id="srOut"></div>
+    <div class="card srbring"><h3>Bring something in</h3><p class="note">Found it in WhatsApp or an email? Copy the message, paste it here, and I’ll suggest where it should live.</p><textarea id="srPaste" rows="4" placeholder="Paste the message here" aria-label="Paste the message here"></textarea><button class="b p" id="srPasteGo">Bring it in</button></div>
+  </div></section>
+</div>
+<div id="lsHold" hidden><div id="lsPage">
     <div id="lsHome">
     <h2 class="pname">Share list</h2>
     <p class="lsintro">A birthday coming up? A family project, a house move, Christmas? Build the list here, invite the people helping by WhatsApp, and share the load.</p>
@@ -580,8 +662,7 @@ document.addEventListener("scroll",function(){clearTimeout(window.__hsT);window.
     <div id="lsList"></div>
     </div>
     <div id="lsOne" hidden></div>
-  </div></section>
-</div>
+  </div></div>
 
 <script src="pdf.min.js"></script>
 <script src="lists.js?v=4"></script>
@@ -591,7 +672,7 @@ const GM="Gmail", GD="Google Drive", GS="Google Sheets", GC="Google Calendar", T
 const TABS={ren:"Renewals",bills:"Monthly bills",rev:"To review",log:"Change log",stamp:"Status",fam:"Family",gifts:"Presents",notes:"Notes",lists:"Share lists"};
 const HEAD={ren:["Item","Who","Provider","Policy / reference","Due / renewal date","Days left","Last price (£)","How it's paid","Status","Notes","Source","Renewal quote (£)","Documents","Account link","Calendar","Shared"],
  bills:["Bill","Provider","Reference","Day of month","Latest amount (£)","Contract end / type","Notes"],
- rev:["Found on","Payee","Amount (£)","How often","Last seen","Question","Decision","Decided on","Kind","Due date","Provider","Shared"],
+ rev:["Found on","Payee","Amount (£)","How often","Last seen","Question","Decision","Decided on","Kind","Due date","Provider","Shared","Email","From the email"],
  log:["Date","Change","Detail"],stamp:["Check","When","Detail"],
  fam:["Person","What","Date","End date","Repeats","Kind","Notes","Reminder","Calendar","Shared"],gifts:["For","Present","Occasion","Price (£)","Status","Where from","Added","Notes"],notes:["Person","Title","Body","Updated","Shared"],lists:["List","Title","Key","Added","Role"]};
 const D={ren:[],bills:[],rev:[],stamp:[],log:[],fam:[],gifts:[],notes:[],lists:[]};const MISSING=new Set();
@@ -627,7 +708,7 @@ async function findSheet(){
  const f=(p?.files||p?.items||p?.content?.files||[])[0];return f?.id||null}
 async function loadAll(){
  await Promise.all(Object.keys(TABS).map(async k=>{try{D[k]=vals(await call(GS,"get_values",{spreadsheetId:SHEET,range:q(TABS[k])+"!A1:P300"}));if(!D[k].length)D[k]=[HEAD[k]]}catch(e){D[k]=[HEAD[k]];if(k==="fam"||k==="gifts"||k==="notes"||k==="lists")MISSING.add(k)}}));
- render()}
+ render();if(!sample&&window.LA_SHELL&&SHEET)setTimeout(()=>{try{if(D.rev&&D.rev[0]&&D.rev[0].length<14)put(q(TABS.rev)+"!M1:N1",[["Email","From the email"]]).catch(()=>{})}catch(e){}try{tidyCheck()}catch(e){}},50)}
 async function put(range,values){return call(GS,"update_values",{spreadsheetId:SHEET,range,values})}
 async function ensureTab(k){if(!MISSING.has(k))return;try{await call(GS,"update_spreadsheet",{spreadsheetId:SHEET,requests:[{addSheet:{properties:{title:TABS[k],gridProperties:{frozenRowCount:1}}}}]})}catch(e){}
  await put(q(TABS[k])+"!A1",[HEAD[k]]);D[k]=[HEAD[k]];MISSING.delete(k)}
@@ -654,8 +735,19 @@ async function createSheet(){
 /* ---------- AI helpers ---------- */
 const KNOWN=()=>[...D.ren.slice(1).map(r=>r[0]+" / "+r[2]),...D.bills.slice(1).map(r=>r[0]+" / "+r[1]),...D.rev.slice(1).map(r=>r[1]),...D.fam.slice(1).filter(r=>r[0]&&!/^profile$/i.test(r[5]||"")).map(r=>r[0]+" "+r[1])].filter(s=>s&&s.trim()!=="/").join("; ")||"nothing yet";
 function cleanItems(v){const a=Array.isArray(v)?v:(v?.items||[]);return a.filter(x=>x&&x.payee).slice(0,25)}
+/* 16 Dec: duplicate check. Two things are the same if they share most of their words and (when both have one) the same date */
+const DUP_STOP=new Set("the a an of for and to on at in your my our is are with from by day".split(" "));
+function dupWords(t){return new Set(String(t||"").toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9]+/g," ").split(" ").map(w=>w.length>3?w.replace(/s$/,""):w).filter(w=>w&&!DUP_STOP.has(w)))}
+function dupDay(d){const x=pdate(d);return x&&!isNaN(x)?x.getFullYear()*400+x.getMonth()*32+x.getDate():0}
+function sameThing(a,b){const A=a.w||(a.w=dupWords(a.t)),B=b.w||(b.w=dupWords(b.t));if(!A.size||!B.size)return false;let n=0;A.forEach(w=>{if(B.has(w))n++});const ov=n/Math.min(A.size,B.size);
+ const da=a.d===undefined?(a.d=dupDay(a.dt)):a.d,db=b.d===undefined?(b.d=dupDay(b.dt)):b.d;if(da&&db)return da===db?ov>=0.75:false;return ov>=0.8}
+function knownThings(skipRev){const k=[];(D.ren||[]).slice(1).forEach(r=>r[0]&&k.push({t:r[0]+" "+(r[2]||""),dt:r[4]}));(D.bills||[]).slice(1).forEach(r=>r[0]&&k.push({t:r[0]}));
+ (D.fam||[]).slice(1).forEach(r=>r[1]&&!/^profile$/i.test(r[5]||"")&&k.push({t:(r[0]||"")+" "+r[1],dt:r[2]}));if(!skipRev)(D.rev||[]).slice(1).forEach(r=>r[1]&&r[6]!=="Tidied"&&k.push({t:r[1]+" "+(r[10]||""),dt:r[9]}));return k}
+function isKnown(x,known){const me={t:(x.payee||"")+" "+(x.provider||""),dt:x.due_date};return known.some(k=>sameThing(me,k))}
 async function addFindings(items,source){
- const rows=items.map(x=>[uk(new Date()),String(x.payee).slice(0,80),x.amount?Number(x.amount)||"":"",String(x.how_often||"").slice(0,60),String(x.last_seen||"").slice(0,20),String(x.question||"").slice(0,240),"","",x.kind==="renewal"?"renewal":x.kind==="date"?"date":"bill",String(x.due_date||"").slice(0,20),String(x.provider||"").slice(0,80)]);
+ const nk=t=>String(t||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim(),have=new Set();(D.rev||[]).slice(1).forEach(r=>have.add(nk(r[1])));(D.ren||[]).slice(1).forEach(r=>have.add(nk(r[0])));(D.bills||[]).slice(1).forEach(r=>have.add(nk(r[0])));
+ const known=knownThings();items=items.filter(x=>{const k=nk(x.payee);if(!k||have.has(k)||isKnown(x,known))return false;have.add(k);known.push({t:(x.payee||"")+" "+(x.provider||""),dt:x.due_date});return true});
+ const rows=items.map(x=>[uk(new Date()),String(x.payee).slice(0,80),x.amount?Number(x.amount)||"":"",String(x.how_often||"").slice(0,60),String(x.last_seen||"").slice(0,20),String(x.question||"").slice(0,240),"","",x.kind==="renewal"?"renewal":x.kind==="date"?"date":"bill",String(x.due_date||"").slice(0,20),String(x.provider||"").slice(0,80),"",String(x.tid||"").slice(0,40),String(x.src||"").slice(0,300)]);
  if(rows.length)await append("rev",rows);return rows.length}
 
 /* ---------- Calendar sweep: daily (first open of the day), once Calendar is connected ---------- */
@@ -693,7 +785,23 @@ async function sweepCalendar(auto){
  return n}
 function calSweepDue(){const st=(D.stamp||[]).find(r=>r[0]==="Calendar"),d=st&&pdate(st[1]);let l=0;try{l=+localStorage.getItem("la_calsweep")||0}catch{}
  const last=Math.max(l,d?d.getTime():0);return !last||new Date(last).toDateString()!==new Date().toDateString()}
+const SWEEP_Q=["MOT (due OR reminder OR expires)","insurance (renewal OR \"renewal date\" OR \"policy schedule\" OR \"auto renew\")","(energy OR electricity OR gas) (tariff OR \"fixed until\" OR \"end date\" OR switch)","(broadband OR mobile OR SIM OR \"TV licence\") (contract OR bill OR renewal)","(\"direct debit\" OR subscription OR membership) (confirmation OR renewal OR \"will renew\")","(\"vehicle tax\" OR DVLA OR \"council tax\" OR water) (bill OR \"direct debit\" OR renewal)","(HMRC OR \"self assessment\" OR \"payment on account\") (tax OR return OR reminder)","(birthday OR anniversary OR \"save the date\" OR \"you're invited\" OR party) -category:social"];
+/* Email sweep on the device (14 Dec): Gmail read in the browser, finds picked by deviceFind. No Claude, nothing sent to us. */
+async function deviceSweepEmails(){const b=$("sweepBtn");if(b)b.disabled=true;
+ try{try{await tidyCheck()}catch(e){}const seen=new Set(),lines=[],ids=[];
+  for(const [i,qs] of SWEEP_Q.entries()){busy("Reading your emails on this device ("+(i+1)+"/"+SWEEP_Q.length+")…");
+   const p=await call(GM,"search_threads",{query:qs+" newer_than:14m -category:promotions",pageSize:20});
+   for(const t of (p?.threads||[])){if(seen.has(t.id))continue;seen.add(t.id);const m=t.messages?.[0]||{};ids.push(t.id);lines.push([String(m.date||"").slice(0,10),m.sender||"",m.subject||"",(m.snippet||"").replace(/[͏\s]+/g," ").slice(0,220)].join(" | "))}}
+  busy("Picking out what matters ("+lines.length+" emails)…");
+  const r=await deviceFind(lines);r.items.forEach(x=>{let i=Number.isInteger(x.li)?x.li:-1;if(i<0){const w=String(x.provider||x.payee||"").toLowerCase().split(/[^a-z0-9]+/).filter(z=>z.length>3)[0];if(w)i=lines.findIndex(l=>l.toLowerCase().includes(w))}if(i>=0){x.tid=ids[i];if(!x.src){const [,f,sb,bd]=lines[i].split(" | ");x.src=(String(f||"").replace(/<.*$/,"").trim()+": "+(sb||"")+(bd?" — "+bd:"")).slice(0,300)}}});const n=await addFindings(cleanItems(r.items),"Gmail");
+  await setStatus("Emails","Read on this device"+(r.how==="ai"?" with its built-in AI":"")+" ("+lines.length+" emails); "+(n?n+" new to check":"nothing new"));
+  await log("Email sweep",lines.length+" emails read on the device; "+n+" new to check");
+  busy("");flash(n?n+" new thing"+(n>1?"s":"")+" to check. Swipe to To check.":"Emails checked: nothing new.");render();
+  try{await sweepCalendar(false)}catch(e){}
+ }catch(e){busy("");flash(e?.code?errText(e,GM):"The email check didn't finish: "+(e?.message||e))}
+ finally{if(b)b.disabled=false}}
 async function sweepEmails(){
+ if(!sample&&window.LA_gmailReady&&LA_gmailReady())return deviceSweepEmails();
  if(!sample&&window.LA_SHELL&&!window.LA_CLAUDE_URL){const em=(D.stamp||[]).find(r=>r[0]==="Emails");flash("Your emails are checked for you automatically every morning, so there's nothing to press."+(em&&em[1]?" Last checked "+em[1]+(em[2]?": "+em[2].replace(/^Gmail searched/,"searched")+".":"."):""));return}
  if(!sample){if(window.LA_openClaude)return LA_openClaude("Email sweeps");flash("Sweeping needs Claude's help, which this view doesn't have. Open the page on claude.ai.");return}
  $("sweepBtn").disabled=true;
@@ -879,6 +987,96 @@ async function vrSave(btn){const what=String($("vrWhat").value||"").trim(),dv=$(
   sheetClose();render();flash("Saved. "+(calOn()?"Your phone will remind you on "+d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})+" at "+tv+".":"It's in Dates. Turn on reminders in Settings to get an alert."))}catch(e){btn.disabled=false;flash(errText(e,GS))}}
 document.addEventListener("click",e=>{const v=e.target.closest&&e.target.closest("[data-vr],[data-vrmic],[data-vrsave]");if(!v)return;
  if(v.dataset.vr)return vrSheet();if(v.dataset.vrmic)return vrMic();if(v.dataset.vrsave)return vrSave(v)});
+/* ---------- Search: say what you're after, find it, then file it (14 Dec) ---------- */
+const SR={rec:null,hits:[],mail:[],item:null,sg:null,q:""};
+const SRSTOP=new Set("a an the my me i in on of for to about and or any anything something look looking find search show get bring check emails email mail gmail inbox whatsapp whatsapps messages message chats chat comments comment from with that this what when where is was are be please can you could just all our there".split(" "));
+function famShow(k){try{localStorage.setItem("la_fsel",String(k))}catch(e){}document.querySelectorAll("[data-fsel]").forEach(b=>{const on=+b.dataset.fsel===k;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});document.querySelectorAll("[data-fp]").forEach(p=>p.hidden=+p.dataset.fp!==k)}
+function goLists(){go(BASE.length);famShow(-1)}
+function srClean(t){return String(t||"").toLowerCase().replace(/duke of edinburgh/g,"dofe").replace(/[’']s\b/g,"").replace(/[^a-z0-9£ ]+/g," ").split(/\s+/).filter(w=>w&&!SRSTOP.has(w))}
+function srWhere(t){const s=String(t).toLowerCase();return{em:/e-?mails?|gmail|inbox|\bmail\b/.test(s),wa:/whats ?app/.test(s)}}
+function srLocal(terms){const out=[],T=terms.map(t=>t.length>4?t.slice(0,-1):t),need=Math.max(1,Math.ceil(T.length*.6));
+ const add=(o,text)=>{const s=String(text||"").toLowerCase().replace(/duke of edinburgh/g,"dofe");let n=0;T.forEach(t=>{if(s.includes(t))n++});if(n>=need){o.n=n;out.push(o)}};
+ (D.notes||[]).slice(1).forEach((r,i)=>{if(r[1])add({k:"notes",row:i+2,who:r[0],title:r[1],where:"Family · "+r[0]+"’s notes"},r.slice(0,3).join(" "))});
+ (D.ren||[]).slice(1).forEach((r,i)=>{if(r[0])add({k:"ren",row:i+2,title:r[0],where:"Next up"+(r[4]?" · due "+r[4]:"")},r.slice(0,10).join(" "))});
+ (D.fam||[]).slice(1).forEach((r,i)=>{if(r[1]&&!/^profile$/i.test(r[5]||""))add({k:"fam",row:i+2,title:r[1]==="Reminder"?r[0]:r[0]+": "+r[1],where:"Dates"+(r[2]?" · "+r[2]:"")},r.slice(0,7).join(" "))});
+ (D.rev||[]).slice(1).forEach((r,i)=>{if(r[1]&&!r[6])add({k:"rev",row:i+2,title:r[1],where:"To check"},r.slice(0,11).join(" "))});
+ (D.gifts||[]).slice(1).forEach((r,i)=>{if(r[1])add({k:"gifts",row:i+2,who:r[0],title:r[0]+": "+r[1],where:"Family · presents"},r.join(" "))});
+ (D.bills||[]).slice(1).forEach((r,i)=>{if(r[0])add({k:"bills",row:i+2,title:r[0],where:"Costs"},r.join(" "))});
+ lsRows().forEach(x=>{const t=(LSUM[x.id]&&LSUM[x.id].title)||x.title;add({k:"lists",id:x.id,title:t,where:"Family · Share list"},t)});
+ return out.sort((a,b)=>b.n-a.n)}
+function srGmailQ(terms){return terms.map(t=>t==="dofe"?'(dofe OR "duke of edinburgh")':t).join(" ")}
+async function srRun(){const inp=$("srIn"),raw=String(inp.value||"").trim(),msg=$("srMsg"),out=$("srOut");if(!raw){inp.focus();return}
+ const terms=srClean(raw);if(!terms.length){msg.textContent="Tell me a bit more, e.g. “Jennifer’s Duke of Edinburgh”.";return}
+ msg.textContent="";const w=srWhere(raw),all=!w.em&&!w.wa,words=terms.map(t=>t==="dofe"?"DofE":t).join(" ");SR.q=words;
+ SR.hits=srLocal(terms);
+ let h='<h3 class="lsh">In Life Admin</h3>'+(SR.hits.length?SR.hits.slice(0,8).map((x,i)=>`<button class="lscard" data-srgo="${i}"><b>${esc(x.title)}</b><span>${esc(x.where)}</span><i aria-hidden="true">›</i></button>`).join(""):'<p class="lsnone">Nothing saved in Life Admin matches yet.</p>');
+ if(w.em||all)h+='<h3 class="lsh">In your email</h3><div id="srMail"><p class="lsnone">Looking…</p></div>';
+ if(w.wa||all)h+=`<h3 class="lsh">In WhatsApp</h3><div class="card srwa"><p class="note">WhatsApp keeps your chats locked on your phone, so no app can search them for you. Open WhatsApp, tap search and type <b>${esc(words)}</b>. When you find it, press and hold the message, tap <b>Copy</b>, then paste it into <b>Bring something in</b> below.</p><button class="b" data-srwa="1">Copy the search words</button></div>`;
+ out.innerHTML=h;if(w.em||all)srMail(srGmailQ(terms),words)}
+async function srMail(q,words){const box=$("srMail");if(!box)return;
+ try{const p=await Promise.race([call(GM,"search_threads",{query:q+" newer_than:3y",pageSize:8,view:"THREAD_VIEW_SUMMARY"}),new Promise((_,r)=>setTimeout(()=>r({code:"slow"}),20000))]);
+  const th=p?.threads||p?.content?.threads||[];SR.mail=th;
+  box.innerHTML=th.length?th.map((t,i)=>{const m=t.messages?.[0]||{};return`<div class="srm"><b>${esc(m.subject||"(no subject)")}</b><span>${esc(String(m.sender||"").replace(/<.*>/,"").trim())}${m.date?" · "+esc(String(m.date).slice(0,10)):""}</span><small>${esc(String(m.snippet||"").replace(/[͏\s]+/g," ").slice(0,160))}</small><button class="b" data-srmail="${i}">Bring it in</button></div>`}).join(""):'<p class="lsnone">No emails matched. Try fewer words.</p>'}
+ catch(e){const u="https://mail.google.com/mail/u/0/#search/"+encodeURIComponent(q);
+  box.innerHTML=`<div class="card srwa"><p class="note">Your email opens in Gmail for this search. Find the email, copy the part that matters, then paste it into <b>Bring something in</b> below.</p><a class="b p" href="${esc(u)}" target="_blank" rel="noopener">Search Gmail for “${esc(words)}”</a></div>`}}
+async function srMailIn(i,btn){const t=SR.mail[i];if(!t)return;const m=t.messages?.[0]||{};let body=String(m.snippet||"");btn.disabled=true;
+ try{const th=await call(GM,"get_thread",{threadId:t.id,messageFormat:"PLAIN_TEXT"});const ms=th?.messages||th?.content?.messages||[];const x=ms[ms.length-1]||ms[0]||{};const b=x.body||x.plainTextBody||x.text||x.content||x.snippet;if(b)body=String(b)}catch(e){}
+ btn.disabled=false;body=body.replace(/[͏‌]+/g,"").replace(/\n{3,}/g,"\n\n").trim().slice(0,3000);
+ srFile(m.subject||"Email",(m.sender?"From "+String(m.sender).replace(/<.*>/,"").trim()+(m.date?", "+String(m.date).slice(0,10):"")+"\n\n":"")+body)}
+function srGo(i){const x=SR.hits[i];if(!x)return;
+ if(x.k==="notes"||x.k==="gifts"){const p=PEOPLE.indexOf(x.who);go(BASE.length);if(p>=0)famShow(p);if(x.k==="notes"){NOPEN.add(x.row);try{renderFamily()}catch(e){}}return}
+ if(x.k==="lists"){goLists();setTimeout(()=>lsOpen(x.id),350);return}
+ go({ren:0,bills:1,rev:2,fam:4}[x.k]||0)}
+function srSuggest(t){const s=String(t).toLowerCase(),words=s.split(/[^a-z]+/);
+ const who=PEOPLE.find(p=>{const n=p.toLowerCase();return words.some(w=>w===n||(w.length>=3&&n.startsWith(w)))});
+ const ls=lsRows().map(x=>({id:x.id,title:(LSUM[x.id]&&LSUM[x.id].title)||x.title})).find(x=>srClean(x.title).filter(w=>w.length>3).some(w=>s.includes(w)));
+ const pay=/renew|insurance|policy|\bmot\b|contract|direct debit|subscription|premium|invoice|payment due|bill\b|£\s?\d/.test(s);
+ const dt=vrParse(t).date;
+ if(ls)return{k:"project",id:ls.id,lt:ls.title,who,why:`It sounds like part of “${ls.title}”, so I’d add it to that project.`};
+ if(pay)return{k:"next",who,why:"It looks like something to pay or renew, so I’d put it in Next up with a reminder."};
+ if(who&&!dt)return{k:"family",who,why:`It’s about ${who}, so I’d keep it in ${who}’s notes in Family.`};
+ if(dt)return{k:"next",who,why:"It has a date in it, so I’d put it in Next up with a reminder for that day."+(who?` You could also keep it in ${who}’s notes.`:"")};
+ return{k:"family",who:who||PEOPLE[0],why:"I’d keep it as a note in Family, so it’s easy to find again."}}
+function srFile(title,body){const T=String(title||"").replace(/\s+/g," ").trim().slice(0,90);SR.item={title:T,body:String(body||"").trim()};const sg=srSuggest(T+"\n"+SR.item.body);SR.sg=sg;
+ const opt=(k,ico,t,sub)=>`<button class="eopt${sg.k===k?" srsug":""}" data-srf="${k}"><span class="ei" aria-hidden="true">${ico}</span><span><b>${t}${sg.k===k?'<em class="srtag">Suggested</em>':""}</b><small>${sub}</small></span></button>`;
+ const M={next:opt("next","⏰","Next up","Set a reminder so it comes up at the right time"),family:opt("family","👪","Family",sg.who?esc(sg.who)+"’s notes":"Keep it in someone’s notes"),project:opt("project","📋","A project",sg.k==="project"?"Add it to "+esc(sg.lt):"Add it to a Share list, or start a new one")};
+ const order=["next","family","project"].sort((a,b)=>(b===sg.k)-(a===sg.k));
+ sheetOpen(`<p class="eh">Where would you like this to go?</p><label class="srlab">Call it<input id="srT" value="${esc(T)}" maxlength="90"></label><p class="note srwhy">${esc(sg.why)}</p>${order.map(k=>M[k]).join("")}`)}
+function srTitle(){const v=String(($("srT")||{}).value||"").trim();return v||SR.item.title||"Note"}
+function srNext(){const title=srTitle(),dt=vrParse(title+" "+SR.item.body).date;sheetClose();
+ setTimeout(()=>{vrSheet();const tx=$("vrTx");if(!tx)return;tx.value=title;vrPreview(title);if(dt){const d=$("vrDate");if(d)d.value=ymd(dt);const n=$("vrOut")&&$("vrOut").querySelector(".note");if(n)n.remove()}},260)}
+function srFamPick(){const title=srTitle(),sg=SR.sg||{};SR.item.title=title;
+ if(!PEOPLE.length){sheetClose();go(BASE.length);famShow(0);flash("Add your family first, then you can keep notes for each person.");return}
+ sheetOpen(`<p class="eh">Whose notes?</p><p class="es">${esc(title)}</p><div class="srpick">${PEOPLE.map((p,i)=>`<button class="fchip${p===sg.who?" on":""}" data-srwho="${i}">${esc(p)}</button>`).join("")}</div>`)}
+async function srFamSave(i,btn){const who=PEOPLE[i];if(!who||!SR.item)return;if(!SHEET){flash("Sign in first.");return}btn.disabled=true;
+ try{await append("notes",[[who,SR.item.title,SR.item.body,stamp()]]);try{await log("Filed from Search",who+": "+SR.item.title)}catch(e){}
+  sheetClose();NOPEN.add(D.notes.length);render();go(BASE.length);famShow(i);flash("Saved to "+who+"’s notes.");srDone()}catch(e){btn.disabled=false;flash(errText(e,GS))}}
+function srProjPick(){const title=srTitle(),sg=SR.sg||{};SR.item.title=title;const ls=lsRows().reverse();
+ sheetOpen(`<p class="eh">Which project?</p><p class="es">${esc(title)}</p>${ls.map(x=>`<button class="eopt${x.id===sg.id?" srsug":""}" data-srls="${x.id}"><span class="ei" aria-hidden="true">📋</span><span><b>Add to ${esc((LSUM[x.id]&&LSUM[x.id].title)||x.title)}</b></span></button>`).join("")}<button class="eopt" data-srls="new"><span class="ei" aria-hidden="true">＋</span><span><b>Start a new project</b><small>${esc(title)}</small></span></button>`)}
+async function srProjSave(id,btn){if(!SR.item)return;btn.disabled=true;
+ try{const it=SR.item,line=(it.title+(it.body&&it.body!==it.title?" – "+it.body.replace(/\s+/g," "):"")).slice(0,300);let l;
+  if(id==="new")l=await lsStart(it.title,it.body.replace(/\s+/g," ").slice(0,300));else l=await LAL.add(id,[line],firstName());
+  sheetClose();goLists();setTimeout(()=>lsOpen(l.id||id),350);srDone()}catch(e){btn.disabled=false;flash("Couldn't reach Share list: "+(e.message||e))}}
+function srDone(){const pz=$("srPaste");if(pz)pz.value=""}
+function srMic(){const S=window.SpeechRecognition||window.webkitSpeechRecognition,b=$("srMic"),inp=$("srIn"),n=$("srMsg");
+ if(!S){inp.focus();n.textContent="Tap the microphone on your keyboard and say it.";return}
+ if(SR.rec){SR.rec.stop();return}
+ try{const r=new S();SR.rec=r;r.lang="en-GB";r.interimResults=true;r.continuous=false;
+  r.onresult=e=>{let x="";for(let i=0;i<e.results.length;i++)x+=e.results[i][0].transcript;inp.value=x};
+  r.onerror=e=>{n.textContent=/not-allowed/.test(e.error)?"The microphone isn't allowed. Type it, or use the microphone on your keyboard.":"Didn't catch that. Tap and try again."};
+  r.onend=()=>{SR.rec=null;b.classList.remove("on");if(inp.value.trim()){n.textContent="";srRun()}};
+  r.start();b.classList.add("on");n.textContent="Listening…"}catch(e){SR.rec=null;inp.focus()}}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("#srGo,#srMic,#srPasteGo,[data-srgo],[data-srmail],[data-srwa],[data-srf],[data-srwho],[data-srls]");if(!t)return;
+ if(t.id==="srGo")return srRun();if(t.id==="srMic")return srMic();
+ if(t.id==="srPasteGo"){const v=String($("srPaste").value||"").trim();if(!v){$("srPaste").focus();return}const first=v.split(/\n/).find(l=>l.trim())||v;return srFile(first.replace(/^\[[^\]]*\]\s*/,"").replace(/^[^:]{1,30}:\s/,""),v)}
+ if(t.dataset.srgo!==undefined)return srGo(+t.dataset.srgo);
+ if(t.dataset.srmail!==undefined)return srMailIn(+t.dataset.srmail,t);
+ if(t.dataset.srwa){const w=SR.q;try{navigator.clipboard.writeText(w).then(()=>{t.textContent="Copied. Now open WhatsApp and paste into its search"},()=>{t.textContent="Type “"+w+"” into WhatsApp search"})}catch(er){t.textContent="Type “"+w+"” into WhatsApp search"}return}
+ if(t.dataset.srf){const k=t.dataset.srf;return k==="next"?srNext():k==="family"?srFamPick():srProjPick()}
+ if(t.dataset.srwho!==undefined)return srFamSave(+t.dataset.srwho,t);
+ if(t.dataset.srls)return srProjSave(t.dataset.srls,t)});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&e.target.id==="srIn"){e.preventDefault();srRun()}});
+try{window.LA_dbg={D,HEAD,get BASE(){return BASE},deviceFind,rulesFind}}catch(e){}
 const VN={rec:null,stream:null,chunks:[],blob:null,wav:null,t0:0,tm:null,url:""};
 function vnSheet(state){const sec=VN.t0?Math.round((Date.now()-VN.t0)/1000):0,mm=Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0");
  let h='<p class="eh">Voice note</p>';
@@ -904,6 +1102,9 @@ async function vnSend(){const b=VN.wav||VN.blob;if(!b)return;const ext=VN.wav?"w
  say("Your phone can't hand the file straight to WhatsApp here, so I've saved it to your downloads. In WhatsApp tap the paperclip, then Audio, and pick it.");setTimeout(()=>{location.href="https://wa.me/"},1800)}
 function setMode(m,quiet){MODE=m;document.body.classList.toggle("lite",m==="light");document.querySelectorAll("#modesw [data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===m));if(m==="light"){LSEL=0;renderLight()}if(!quiet)window.scrollTo({top:0})}
 function lDays(d){return Math.round((d-today())/864e5)}
+const ARW=(id)=>`<div class="lnav"><button type="button" class="arw" data-arw="${id}" data-d="-1" aria-label="Previous"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6l-6 6 6 6"/></svg></button><button type="button" class="arw" data-arw="${id}" data-d="1" aria-label="Next"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg></button></div>`;
+function arwState(id){const el=$(id);if(!el)return;const max=el.scrollWidth-el.clientWidth-2;document.querySelectorAll('.arw[data-arw="'+id+'"]').forEach(b=>{b.disabled=+b.dataset.d<0?el.scrollLeft<=2:el.scrollLeft>=max})}
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest(".arw[data-arw]");if(!b)return;const el=$(b.dataset.arw);if(!el)return;const d=+b.dataset.d;if(b.dataset.arw==="ldeck"){el.scrollTo({left:(Math.round(el.scrollLeft/el.clientWidth)+d)*el.clientWidth,behavior:"smooth"})}else el.scrollBy({left:d*Math.max(120,el.clientWidth-60),behavior:"smooth"})});
 function renderLight(){const el=$("light");if(!el||!D.ren)return;const t0=today(),end=new Date(t0.getTime()+30*864e5);
  const h=new Date().getHours(),gr=h<12?"Morning":h<18?"Afternoon":"Evening",nm=firstName();
  const rows=D.ren.slice(1).map((r,i)=>({r,row:i+2,c:classify(r)})).filter(x=>x.r[0]&&x.c.d&&!/^(ended|finished)/i.test(x.r[8]||"")).sort((a,b)=>a.c.d-b.c.d);
@@ -930,7 +1131,7 @@ function renderLight(){const el=$("light");if(!el||!D.ren)return;const t0=today(
   return`<div class="lcard${n<0?" late":""}"><p class="lk">Coming up${tot>1?` <span>${k+1} of ${tot}</span>`:""}</p><h2>${esc(r[0])}</h2><p class="lsub">${when}${r[2]?" · "+esc(r[2]):""}</p>${pl}
   <div class="lbtns">${lk?`<a class="lb dark" href="${lk[1]}" target="_blank" rel="noopener">Compare deals ↗</a>`:""}<button class="lb" data-eact="done:ren:${it.row}">✓ Done</button><button class="lb" data-eact="share:ren:${it.row}">Share me</button><button class="lb ghost" data-ldeep="ren:${it.row}">Details</button></div></div>`};
  const deck=(lead?[lead]:[]).concat(late.filter(x=>x!==lead),up.filter(x=>x!==lead)).slice(0,10);
- let card;if(deck.length)card=`<div class="ldeck" id="ldeck">${deck.map((it,k)=>one(it,k,deck.length)).join("")}</div>${deck.length>1?`<div class="ldots2">${deck.map((_,k)=>`<i${k?"":` class="on"`}></i>`).join("")}</div>`:""}`;
+ let card;if(deck.length)card=`<div class="ldeck" id="ldeck">${deck.map((it,k)=>one(it,k,deck.length)).join("")}</div>${deck.length>1?`<div class="lnavrow">${ARW("ldeck")}<div class="ldots2">${deck.map((_,k)=>`<i${k?"":` class="on"`}></i>`).join("")}</div></div>`:""}`;
  else card=`<div class="lcard calm"><p class="lk">Coming up</p><h2>Nothing.</h2><p class="lsub">Nothing due in the next 30 days. Enjoy it.</p></div>`;
  const nd=dts.filter(x=>x.o.d<end),fd=dts[0];
  const part=h<12?"morning":h<18?"afternoon":"evening",gl=(h>=21||h<4)?"Hello, night owl.":(h>=4&&h<7)?"Good morning, early bird.":[`How's your ${part} going?`,`Hope your ${part}'s a good one.`,`How's your day going?`][new Date().getDate()%3];
@@ -943,8 +1144,8 @@ function renderLight(){const el=$("light");if(!el||!D.ren)return;const t0=today(
  <div class="ltiles"><button class="ltile" data-ldeep="tab:1"><b>£${Math.round(pm).toLocaleString("en-GB")}</b><span>a month on bills and renewals</span></button><button class="ltile" data-ldeep="tab:4"><b>${nd.length}</b><span>${nd.length===1?"date":"dates"} coming${fd?`. ${esc(fd.r[0])}${/birthday/i.test(fd.r[1]||"")?"'s birthday":fd.r[1]?" · "+esc(fd.r[1]):""}, ${fd.o.d.toLocaleDateString("en-GB",{day:"numeric",month:"short"})}`:""}</span></button></div>
  ${found?`<button class="lfound" data-ldeep="tab:2"><b>${found}</b><span>Things I found. Yours?<small>From your emails and statement</small></span><i>→</i></button>`:""}
  ${rest.length?`<div class="lsec"><h3>Little things, sorted.</h3>${rest.map(x=>`<button class="lrow" data-ldeep="ren:${x.row}"><span class="ld"><b>${x.c.d.getDate()}</b><i>${MON[x.c.d.getMonth()]}</i></span><span class="lw"><b>${esc(x.r[0])}</b><small>${esc(x.r[2]||"")}${money(x.r[6])?" · "+gbp(money(x.r[6])):""}</small></span><span class="lt">${lDays(x.c.d)} day${lDays(x.c.d)===1?"":"s"}</span></button>`).join("")}</div>`:""}`;
- const st=$("lstrip");if(st){const on=st.querySelector(".on");if(on&&LSEL>4)st.scrollLeft=on.offsetLeft-st.clientWidth/2+on.offsetWidth/2}
- const dk=$("ldeck");if(dk){dk.scrollLeft=LDECK*dk.clientWidth;dk.onscroll=()=>{const k=Math.round(dk.scrollLeft/dk.clientWidth);LDECK=k;document.querySelectorAll(".ldots2 i").forEach((d,m)=>d.classList.toggle("on",m===k))}}
+ const st=$("lstrip");if(st){const on=st.querySelector(".on");if(on&&LSEL>4)st.scrollLeft=on.offsetLeft-st.clientWidth/2+on.offsetWidth/2;st.addEventListener("scroll",()=>arwState("lstrip"),{passive:true});arwState("lstrip")}
+ const dk=$("ldeck");if(dk){dk.scrollLeft=LDECK*dk.clientWidth;dk.onscroll=()=>{const k=Math.round(dk.scrollLeft/dk.clientWidth);LDECK=k;document.querySelectorAll(".ldots2 i").forEach((d,m)=>d.classList.toggle("on",m===k));arwState("ldeck")};arwState("ldeck")}
  if(LBAN>=4&&!LBPLAY)setTimeout(lbWatch,250)}
 function renderNext(){
  const rows=D.ren.slice(1).map((r,i)=>({r,row:i+2,c:classify(r)})).filter(x=>x.r[0]&&!/^(ended|finished)/i.test(x.r[8]||""));
@@ -970,7 +1171,7 @@ function renderNext(){
    <div class="more" ${OPEN.has(x.row)?"":"hidden"}>${r[9]?`<p class="nt">${esc(r[9])}</p>`:""}${docs.html}${renEdit(r,x.row)}</div>
    <div class="donerow">${shBadge("ren",x.row)}${edBtn("ren",x.row,r[0])}</div></div>`}).join("")||`<div class="empty">Renewals you add will appear here in date order.</div>`;
  $("list").innerHTML+=stopped.length?`<details class="stopped"><summary>Finished or stopped (${stopped.length})</summary>${stopped.map(x=>`<div class="stop1"><span><b>${esc(x.r[0])}</b><small>${esc(x.r[8])}</small></span><button class="b sm" data-rback="${x.row}">Track again</button></div>`).join("")}</details>`:"";
- const checks=D.stamp.slice(1).filter(r=>r[0]&&r[0]!=="Next check"&&r[0]!=="Email reminders");const nextRow=D.stamp.find(r=>r[0]==="Next check");
+ const checks=(()=>{const m=new Map();D.stamp.slice(1).filter(r=>r[0]&&r[0]!=="Next check"&&r[0]!=="Email reminders").forEach(r=>{const k=String(r[0]).replace(/ checked$/i,"").trim().toLowerCase(),o=m.get(k),a=pdate(r[1]),b=o&&pdate(o[1]);if(!o||(a&&(!b||a>=b)))m.set(k,r)});return [...m.values()]})();const nextRow=D.stamp.find(r=>r[0]==="Next check");
  $("sweep").innerHTML=checks.map(r=>{const d=pdate(r[1]);const age=d?Math.round((today()-d)/864e5):null;
   const cls=!d?"warn":age>8?"warn":/^(no |not )/i.test(r[2]||"")?"warn":"ok";
   const t=String(r[1]||"").match(/\d{1,2}:\d{2}/);
@@ -994,10 +1195,10 @@ function renderCosts(){
 const QOPEN=new Set();
 function renderReview(){
  const rows=D.rev.slice(1).map((r,i)=>({r,row:i+2})).filter(x=>x.r[1]);
- const open=rows.filter(x=>!x.r[6]),done=rows.filter(x=>x.r[6]);
+ const open=rows.filter(x=>!x.r[6]),done=rows.filter(x=>x.r[6]&&x.r[6]!=="Tidied");
  $("pip").hidden=!open.length;$("pip").textContent=open.length;
  $("qs").innerHTML=open.map(x=>{const r=x.r,o=QOPEN.has(x.row);return `<div class="card q${shCls("rev",x.row)?" sh"+shCls("rev",x.row):""}${o?"":" fold"}" data-qfold="${x.row}"><div class="top"><span class="qchev" aria-hidden="true">${o?"▾":"▸"}</span><b>${esc(r[1])}</b><span class="amt">${money(r[2])?gbp(money(r[2])):""}</span>${edBtn("rev",x.row,r[1])}</div>${shBadge("rev",x.row)}
-  ${o?"":`<button class="qhint" aria-expanded="false">${esc(r[3]||"Tap to see more")}</button>`}<div class="qbody"${o?"":" hidden"}><p>${esc([r[3],r[4]&&"last "+r[4],r[9]&&"due "+r[9]].filter(Boolean).join(" · "))}<br>${esc(r[5])}</p><input id="n${x.row}" placeholder="Optional note" aria-label="Note for ${esc(r[1])}">
+  ${o?"":`<button class="b p qadd" data-dec="Add" data-row="${x.row}">Add to my list</button>`}${o?"":`<button class="qhint" aria-expanded="false">${esc((r[9]?(r[8]==="date"?"On ":"Due ")+r[9]+" · ":"")+"Tap to see more")}</button>`}<div class="qbody"${o?"":" hidden"}><p>${esc([r[3],r[4]&&"last "+r[4],r[9]&&"due "+r[9]].filter(Boolean).join(" · "))}<br>${esc(r[5])}</p>${r[13]?`<p class="qsrc"><b>From the email</b><br>${esc(r[13])}</p>`:""}${r[12]?`<p><a class="b sm" href="https://mail.google.com/mail/u/0/#all/${encodeURIComponent(r[12])}" target="_blank" rel="noopener">Open the email</a></p>`:""}<input id="n${x.row}" placeholder="Optional note" aria-label="Note for ${esc(r[1])}">
   <div class="row"><button class="b p" data-dec="Add" data-row="${x.row}">Add to my list</button><button class="b" data-dec="Leave off" data-row="${x.row}">Leave off</button></div></div></div>`}).join("")||`<div class="empty">✓ Nothing to check. You're up to date.</div>`;
  $("doneH").hidden=!done.length;
  $("answered").innerHTML=done.slice(-15).reverse().map(x=>`<div class="done">${esc(x.r[1])}: <b>${esc(x.r[6])}</b>${/^leave off/i.test(x.r[6]||"")?`<button class="b sm redo" data-redo="${x.row}">Edit</button>`:/^add/i.test(x.r[6]||"")?`<small> · remove it from your list if it was a mistake</small>`:""}</div>`).join("")}
@@ -1020,28 +1221,32 @@ const fmtD=d=>d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:
 const inDays=d=>{const n=Math.round((d-today())/864e5);return n===0?"today":n===1?"tomorrow":n<0?(-n)+" days ago":n+" days"};
 const KICON={reminder:"⏰",birthday:"🎂",anniversary:"💍",term:"🏫",holiday:"🌴",school:"📅",event:"📅"};
 const kicon=k=>KICON[String(k||"").toLowerCase().split(" ")[0]]||"📅";
-function famItems(){return D.fam.slice(1).map((r,i)=>({r,row:i+2,o:nextOcc(r)})).filter(x=>x.r[0]&&!/^profile$/i.test(x.r[5]||""))}
+/* school name -> child, from the profile rows (e.g. "Fletewood School" -> Adeline), so school-calendar copies match the child's own dates */
+function schoolMap(){const m=[];(D.fam||[]).slice(1).forEach(r=>{if(/^profile$/i.test(r[5]||"")&&r[0]&&r[1]){const w=String(r[1]).toLowerCase().replace(/[’']s\b/g,"").match(/[a-z]{4,}/);if(w&&!/^(school|year|final|primary|secondary|college)$/.test(w[0]))m.push([new RegExp("\\b"+w[0]+"(?:[’']s)?\\b","gi"),String(r[0])])}});return m}
+function famItems(){const seen=[],sm=schoolMap();return D.fam.slice(1).map((r,i)=>({r,row:i+2,o:nextOcc(r)})).filter(x=>{if(!x.r[0]||/^profile$/i.test(x.r[5]||""))return false;let t=(x.r[0]||"")+" "+(x.r[1]||"");sm.forEach(([re,p])=>{t=t.replace(re,p)});const me={t,dt:x.r[2]};if(seen.some(k=>sameThing(me,k)))return false;seen.push(me);return true})}
 function people(){const seen=[];D.fam.slice(1).forEach(r=>{const p=String(r[0]||"").trim();if(p&&!seen.includes(p))seen.push(p)});D.gifts.slice(1).forEach(r=>{const p=String(r[0]||"").trim();if(p&&!seen.includes(p))seen.push(p)});return seen}
 function itemLine(x,showWho){const o=x.o,r=x.r;const ongoing=o.end&&o.d<=today()&&o.end>=today();
  const when=ongoing?"now, until "+fmtD(o.end):fmtD(o.d)+(o.end?" to "+fmtD(o.end):"");
  const age=o.age&&/birthday/i.test(r[5]||"")&&o.born>1900?` (${o.age})`:"";
  return`<div class="fi ${ongoing||Math.round((o.d-today())/864e5)<=14?"near":""}"><span class="ic">${kicon(r[5])}</span><div><b>${showWho?esc(r[0])+": ":""}${esc(r[1])}${age}</b><span>${when} · ${ongoing?"on now":inDays(o.d)}</span>${r[6]?`<small>${esc(r[6])}</small>`:""}</div></div>`}
 /* ---------- people & notes ---------- */
-const DEFAULT_PEOPLE=[];const NOPEN=new Set(),NEDIT=new Set();let PEOPLE=[];
+const DEFAULT_PEOPLE=[];let LSP=null;const NOPEN=new Set(),NEDIT=new Set();let PEOPLE=[];
 const MIC='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg>';
 function peopleList(){const s=[];D.fam.slice(1).forEach(r=>{if(/^profile$/i.test(r[5]||"")){const p=String(r[0]||"").trim();if(p&&!s.includes(p))s.push(p)}});return s.length?s:DEFAULT_PEOPLE.slice()}
-const BASE=["next","costs","review","docs","dates","lists"];
+const BASE=["next","costs","review","docs","dates","search"];
 function buildPeople(){const ps=peopleList();if(ps.join("|")===PEOPLE.join("|")&&document.querySelector("[data-padd]"))return;PEOPLE=ps;
  document.querySelectorAll("nav button[data-pt],section[data-pt]").forEach(n=>n.remove());
  const nav=$("nav");{const b=document.createElement("button");b.setAttribute("role","tab");b.setAttribute("aria-selected","false");b.dataset.i=BASE.length;b.dataset.pt="1";b.textContent="Family";nav.appendChild(b);}
- let sel=0;try{sel=+localStorage.getItem("la_fsel")||0}catch(e){}if(sel>ps.length)sel=0;
+ let sel=0;try{const v=localStorage.getItem("la_fsel");if(v!==null&&v!=="")sel=+v}catch(e){}if(!(sel>=-2&&sel<=ps.length))sel=0;LSP=LSP||$("lsPage");
  const s=document.createElement("section");s.className="page";s.dataset.pt="1";
  s.innerHTML=`<div class="inner"><h2 class="pname">Family</h2><div class="fsub" role="tablist" aria-label="Family members">${ps.map((p,i)=>`<button class="fchip${i===sel?" on":""}" role="tab" aria-selected="${i===sel}" data-fsel="${i}">${esc(p)}</button>`).join("")}<button class="fchip add${sel===ps.length?" on":""}" role="tab" aria-selected="${sel===ps.length}" data-fsel="${ps.length}" aria-label="Add a family member">＋</button></div>
+  <div class="fsub fsub2" role="tablist" aria-label="Family tools"><button class="fchip ftool${sel===-1?" on":""}" role="tab" aria-selected="${sel===-1}" data-fsel="-1">Share list</button><button class="fchip ftool${sel===-2?" on":""}" role="tab" aria-selected="${sel===-2}" data-fsel="-2">Search</button></div>
+  <div class="fpanel slpanel" data-fp="-1" ${sel===-1?"":"hidden"}><div id="slSlot"></div></div><div class="fpanel srpanel" data-fp="-2" ${sel===-2?"":"hidden"}><div id="srSlot"></div></div>
   ${ps.map((p,i)=>`<div class="fpanel" data-fp="${i}" ${i===sel?"":"hidden"}><h3 class="fpn">${esc(p)}</h3>
    <div class="addbar"><button class="mic" data-mic="${i}" id="mic${i}" aria-label="Speak">${MIC}</button><input class="tellin" data-ti="${i}" id="tellIn${i}" placeholder="Add a note, e.g. Term dates" aria-label="Add a note for ${esc(p)}"><button class="b p" data-tellgo="${i}" id="tellGo${i}">Add</button></div>
    <p class="nt" id="tellMsg${i}"></p><div id="pnotes${i}"></div></div>`).join("")}
   <div class="fpanel" data-fp="${ps.length}" ${sel===ps.length?"":"hidden"}><h3 class="fpn">Add a family member</h3><p class="note">${ps.length?"They get their own page of notes, like everyone else.":"Add yourself and your family. Each person gets their own page of notes: term dates, birthdays, presents, anything."}</p><div class="addbar"><input id="newPerson" placeholder="Name" aria-label="Name"><button class="b p" data-padd="1">Add</button></div><p class="nt" id="paddMsg"></p></div></div>`;
- pages.appendChild(s);
+ pages.appendChild(s);if(LSP)$("slSlot").appendChild(LSP);{const sp=$("srPage");if(sp){const old=sp.closest("section");$("srSlot").appendChild(sp);if(old&&old!==s)old.classList.add("srgone")}}
  {const sb=document.createElement("button");sb.setAttribute("role","tab");sb.setAttribute("aria-selected","false");sb.dataset.i=BASE.length+1;sb.dataset.pt="1";sb.textContent="Settings";nav.appendChild(sb);
   const ss=document.createElement("section");ss.className="page";ss.dataset.pt="1";ss.innerHTML='<div class="inner"><h2 class="pname">Settings</h2><div id="setInline"></div></div>';pages.appendChild(ss);}
  {const ab=document.createElement("button");ab.setAttribute("role","tab");ab.setAttribute("aria-selected","false");ab.dataset.i=BASE.length+2;ab.dataset.pt="1";ab.textContent="Our ad";nav.appendChild(ab);
@@ -1193,7 +1398,7 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
  if(t.dataset.lsfam)return lsFamSheet(t.dataset.lsfam);
  if(t.dataset.lsfwho){LSFWHO=t.dataset.lsfwho;document.querySelectorAll("[data-lsfwho]").forEach(b=>b.classList.toggle("on",b===t));return}
  if(t.dataset.lsfsave)return lsFamSave(t.dataset.lsfsave,t);
- if(t.dataset.lsgo){e.stopPropagation();const id=t.dataset.lsgo;go(5);setTimeout(()=>lsOpen(id),350)}});
+ if(t.dataset.lsgo){e.stopPropagation();const id=t.dataset.lsgo;goLists();setTimeout(()=>lsOpen(id),350)}});
 function lsBack(){if(LSV)LSV.stop();LSV=null;LSOPEN=null;$("lsOne").hidden=true;$("lsOne").innerHTML="";$("lsHome").hidden=false;LSUMAT=0;renderLists()}
 async function lsStart(title,note,items){const l=await LAL.create({title,note:note||"",items:items||[],by:firstName()||"Me"});
  await append("lists",[[l.id,l.title,l.key,uk(new Date()),"Mine"]]);try{await log("Share list started",l.title)}catch(e){}return l}
@@ -1202,7 +1407,7 @@ function toList(k,row){const t=String(itemTitle(k,row)||"").slice(0,80),ls=lsRow
 async function lsFromItem(k,row,id,btn){if(btn)btn.disabled=true;
  try{const t=String(itemTitle(k,row)||"").slice(0,80),full=String(itemLine(k,row)||"");let body=full.startsWith(t)?full.slice(t.length).replace(/^[\s,:·-]+/,""):full;
   let l;if(id){l=await LAL.add(id,[full.slice(0,300)],firstName())}else{l=await lsStart(t,body.charAt(0).toUpperCase()+body.slice(1))}
-  sheetClose();go(5);setTimeout(()=>lsOpen(l.id),350)}catch(e){if(btn)btn.disabled=false;flash("Couldn't reach Share list: "+(e.message||e))}}
+  sheetClose();goLists();setTimeout(()=>lsOpen(l.id),350)}catch(e){if(btn)btn.disabled=false;flash("Couldn't reach Share list: "+(e.message||e))}}
 document.addEventListener("click",async e=>{const t=e.target.closest("[data-lsopen],[data-lsto],#lsGo");if(!t)return;
  if(t.dataset.lsopen)return lsOpen(t.dataset.lsopen);
  if(t.dataset.lsto)return lsFromItem(t.dataset.k,+t.dataset.row,t.dataset.lsto,t);
@@ -1288,7 +1493,7 @@ async function delDate(row,btn){if(btn.dataset.sure!=="1"){btn.dataset.sure="1";
 document.addEventListener("input",ev=>{if(ev.target&&ev.target.id==="dateIn"){$("dateMsg").textContent="";renderDates()}});
 document.addEventListener("keydown",ev=>{if(ev.target&&ev.target.id==="dateIn"&&ev.key==="Enter"){ev.preventDefault();addDate($("dateGo"))}});
 async function decide(row,dec,btn){
- const r=D.rev[row-1];const note=($("n"+row)?.value||"").trim();const label=dec+(note?": "+note:"");btn.disabled=true;
+ const r=D.rev[row-1];if(dec==="Add"&&r&&rfAdvert(r[1]+" "+(r[10]||""))){try{await put(q(TABS.rev)+"!G"+row,[["Tidied"]])}catch(e){}r[6]="Tidied";render();return}const note=($("n"+row)?.value||"").trim();const label=dec+(note?": "+note:"");btn.disabled=true;
  try{const kind=r[8];let processed="";
   if(dec==="Add"&&kind==="date"){
    const dt=parseDate(String(r[9]||""))||parseDate(String(r[1]||""));
@@ -1379,10 +1584,10 @@ function sheetClose(){try{if(VN.rec&&VN.rec.state==="recording"){VN.rec.onstop=(
 function eOpt(act,ico,t,sub,cls){return`<button class="eopt${cls?" "+cls:""}" data-eact="${act}"><span class="ei" aria-hidden="true">${ico}</span><span><b>${t}</b>${sub?`<small>${sub}</small>`:""}</span></button>`}
 function menuFor(k,row){const s=shGet(k,row),t=esc(itemTitle(k,row));let h=`<p class="eh">${t}</p>`;
  if(k==="ren")h+=eOpt(`done:ren:${row}`,"✓","Done","Sorted for now. It moves down to next time")+eOpt(`fin:ren:${row}`,"✓✓","All done","Finished for good, off your list")+eOpt(`det:ren:${row}`,EDI,"Edit details","Name, provider, date or price");
- if(k==="rev")h+=eOpt(`radd:rev:${row}`,"＋","Add to my list","")+eOpt(`roff:rev:${row}`,"–","Leave off","Not one of mine");
+ if(k==="rev")h+=eOpt(`radd:rev:${row}`,"＋","Add to my list","Yes, keep track of this for me","sh")+eOpt(`roff:rev:${row}`,"–","Leave off","Not one of mine");
  if(k==="fam")h+=eOpt(`fed:fam:${row}`,EDI,"Edit","Name, what it is, date, notes")+eOpt(`frem:fam:${row}`,"⏰",((D.fam[row-1]||[])[7]?"Reminder on":"Remind me 14 days before"),((D.fam[row-1]||[])[7]?"Tap to turn it off":"Google emails you"));
  if(k==="notes"){const n=noteDates(row).length,on=noteRems(row).length;h+=eOpt(`ned:notes:${row}`,EDI,"Edit","Change the heading or what it says")+(on?eOpt(`nrem:notes:${row}`,"⏰",`Reminders on (${on})`,"Tap to turn them off"):n?eOpt(`nrem:notes:${row}`,"⏰","Remind me 14 days before",`Puts the ${n} date${n>1?"s":""} in Dates. Google emails you`):"")}
- if(!s)h+=eOpt(`share:${k}:${row}`,"🤝","Share me","Ask someone to take this off your plate","sh");
+ if(!s)h+=eOpt(`share:${k}:${row}`,"🤝","Share me","Ask someone to take this off your plate",k==="rev"?"":"sh");
  else if(s.st==="off")h+=eOpt(`acc:${k}:${row}`,"✓",`${esc(s.who)} said yes`,"Turns it green","sh")+eOpt(`nudge:${k}:${row}`,"✉",`Nudge ${esc(s.who)}`,"Send it again")+eOpt(`unshare:${k}:${row}`,"↩","Take it back","Stop sharing");
  else if(s.st==="no")h+=eOpt(`reshare:${k}:${row}`,"🤝","Ask someone else","Share me with another person","sh")+eOpt(`unshare:${k}:${row}`,"↩","Keep it myself","Clear the share");
  else if(s.st==="acc")h+=eOpt(`shdone:${k}:${row}`,"✓",`${esc(s.who)}'s done it`,"Shows a tick","sh")+eOpt(`unshare:${k}:${row}`,"↩","Take it back","Stop sharing");
@@ -1469,7 +1674,7 @@ document.addEventListener("click",ev=>{{const c=ev.target.closest&&ev.target.clo
  if(t.dataset.tellgo!==undefined){const i=+t.dataset.tellgo;return tell(i,$("tellIn"+i).value)}
  if(t.dataset.nopen||t.dataset.nedit||t.dataset.ncancel||t.dataset.nsave||t.dataset.ndel||t.dataset.padd)return noteAct(t);
  if(t.dataset.enterq){const q=$("qr"+t.dataset.enterq);if(q){q.hidden=false;$("q"+t.dataset.enterq)?.focus()}return}
- if(t.dataset.fsel!==undefined){const k=+t.dataset.fsel;try{localStorage.setItem("la_fsel",String(k))}catch(e){}document.querySelectorAll("[data-fsel]").forEach(b=>{const on=+b.dataset.fsel===k;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});document.querySelectorAll("[data-fp]").forEach(p=>p.hidden=+p.dataset.fp!==k);return}
+ if(t.dataset.fsel!==undefined){famShow(+t.dataset.fsel);return}
  if(t.dataset.emenu){const [k,r]=t.dataset.emenu.split(":");return menuFor(k,+r)}
  if(t.dataset.eact)return eAct(t);
  if(t.dataset.eclose)return sheetClose();
@@ -1546,7 +1751,7 @@ document.addEventListener("change",async ev=>{const inp=ev.target;if(!inp.datase
 });
 
 /* ---------- tabs ---------- */
-const pages=$("pages");let tabs=[...document.querySelectorAll("nav button")],names=["next","costs","review","docs","dates","lists"];
+const pages=$("pages");let tabs=[...document.querySelectorAll("nav button")],names=["next","costs","review","docs","dates","search"];
 function mark(i){if(window.__wtPtEl)window.__wtPtEl.style.visibility=i===0?"":"hidden";if(i===2)setTimeout(()=>{if((D.stamp||[]).some(r=>r[0]==="Emails"&&r[1]))wtSet("check")},1500);tabs.forEach((b,j)=>b.setAttribute("aria-selected",j===i));try{const t=tabs[i],nv=t.parentNode,a=t.getBoundingClientRect(),n=nv.getBoundingClientRect();nv.scrollTo({left:Math.max(0,nv.scrollLeft+a.left-n.left-(n.width-a.width)/2),behavior:"smooth"})}catch{}}
 [...pages.children].forEach((c,j)=>{if(c.dataset.li===undefined)c.dataset.li=j});
 /* Costs and Docs sit after Family (7 Dec): the tabs keep their numbers, only where they show moves */
@@ -1555,9 +1760,128 @@ function tabOrder(){const nav=$("nav");const fb=nav.querySelector('button[data-i
  tabs=[...nav.querySelectorAll("button")].sort((a,b)=>a.dataset.i-b.dataset.i)}
 function secAt(i){return pages.querySelector('section[data-li="'+i+'"]')||pages.children[i]}
 function go(i,instant){pages.scrollTo({left:secAt(i).offsetLeft-pages.children[0].offsetLeft,behavior:instant?"auto":"smooth"});mark(i);try{history.replaceState(null,"","#"+names[i])}catch{}}
-let st;pages.addEventListener("scroll",()=>{clearTimeout(st);st=setTimeout(()=>{const v=Math.round(pages.scrollLeft/pages.clientWidth),vc=pages.children[v],i=vc&&vc.dataset.li!==undefined?+vc.dataset.li:v;mark(i);try{history.replaceState(null,"","#"+names[i])}catch{}},80)});
+let st;pages.addEventListener("scroll",()=>{clearTimeout(st);st=setTimeout(()=>{const v=Math.round(pages.scrollLeft/pages.clientWidth),vc=[...pages.children].filter(c=>!c.classList.contains("srgone"))[v],i=vc&&vc.dataset.li!==undefined?+vc.dataset.li:v;mark(i);try{history.replaceState(null,"","#"+names[i])}catch{}},80)});
 document.addEventListener("keydown",e=>{const i=tabs.findIndex(b=>b.getAttribute("aria-selected")==="true");if(e.key==="ArrowRight"&&i<tabs.length-1)go(i+1);if(e.key==="ArrowLeft"&&i>0)go(i-1)});
 
+/* ---------- On-device email finder (14 Dec). Uses the device's own built-in AI when the browser has one
+   (Chrome's Gemini Nano via window.LanguageModel; the iPhone app will use Apple's on-device model), otherwise rules.
+   Emails are read and judged on the device. Nothing is sent to us or to any AI company. ---------- */
+const RF_MON={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+const RF_KNOWN=[[/\b(admiral|aviva|direct line|churchill|hastings|more ?than|axa|ageas|esure|sheilas|privilege|by miles|nfu|lv=|saga|petplan|bought by many|manypets|animal friends)\b/i,"Insurance"],[/\b(octopus|british gas|edf|e\.?on|ovo|scottish power|so energy|utility warehouse|outfox)\b/i,"Energy"],[/\b(bt|sky|virgin media|talktalk|plusnet|vodafone|ee|three|o2|giffgaff|tesco mobile|id mobile|hyperoptic|community fibre|smarty|lebara|voxi)\b/i,"Broadband or mobile"],[/\b(dvla|vehicle tax)\b/i,"Vehicle tax"],[/\b(hmrc|self assessment)\b/i,"Self Assessment"],[/\bcouncil\b/i,"Council tax"],[/\bwater\b/i,"Water"],[/\btv licen[cs]e\b/i,"TV licence"],[/\b(netflix|spotify|disney|amazon prime|apple|youtube|now tv|paramount|audible|icloud)\b/i,"Subscription"],[/\b(gym|fitness|leisure)\b/i,"Membership"],[/\b(mot)\b/i,"MOT"],[/\b(breakdown|rac|aa)\b/i,"Breakdown cover"]];
+const RF_TOPIC=[[/car insurance|motor insurance/i,"Car insurance"],[/home insurance|buildings and contents|contents insurance/i,"Home insurance"],[/pet insurance|lifetime cover/i,"Pet insurance"],[/travel insurance/i,"Travel insurance"],[/life insurance|life cover/i,"Life insurance"],[/vehicle tax/i,"Vehicle tax"],[/\bMOT\b/,"MOT"],[/breakdown/i,"Breakdown cover"],[/tariff|energy|electricity|\bgas\b/i,"Energy"],[/broadband|fibre/i,"Broadband"],[/\bSIM\b|mobile/i,"Mobile"],[/vehicle tax/i,"Vehicle tax"],[/council tax/i,"Council tax"],[/water/i,"Water"],[/tv licen[cs]e/i,"TV licence"],[/self assessment|tax return/i,"Self Assessment"],[/gym|membership/i,"Membership"],[/subscription|streaming/i,"Subscription"],[/insurance|policy/i,"Insurance"]];
+const RF_VERB={"MOT":"is due on","Energy":"ends on","Broadband":"ends on","Mobile":"ends on","Membership":"ends on","Self Assessment":"is due by","Vehicle tax":"renews on"};
+const RF_DATEY=/(?:['’]s \d{1,3}(?:st|nd|rd|th)\b|\bturns? \d{1,3}\b|\bis \d{1,3} on\b)|\b(birthday|anniversary|party|wedding|save the date|nativity|concert|parents.{0,2}evening|school trip|non-uniform|you.re invited|christening|graduation|sports day)\b/i;
+const RF_RENEW=/\b(renew|renewal|expires?|expiry|mot\b|insurance|policy|licen[cs]e|contract|tariff|fixed until|minimum term|ends? on|due by|tax return|cover)\b/i;
+const RF_BILL=/\b(direct debit|a month|per month|monthly|subscription|membership|bill is ready|instal?ments?)\b/i;
+const RF_CMP=/\b(clickmechanic|comparethemarket|compare the market|confused\.com|confused|gocompare|go\.?compare|go compare|moneysupermarket|money supermarket|quotezone|uswitch|meerkat|moneysavingexpert|money saving expert|martin lewis|mse|which\?|money\.co\.uk|nerdwallet|moneyfacts|totallymoney|totally money|clearscore|experian|creditkarma|credit karma|quidco|topcashback|top cashback|petinsurancequotes|compare ?the ?quote|insurance ?choice|simplybusiness|policy ?expert|uswitch\.com|energyhelpline|look after my bills|lookaftermybills|switchcraft|octopus referral)\b/i;
+const RF_ADS=/\b(compare \d|compare (car|home|pet|travel)|save up to|exclusive offer|% off|sale ends|black friday|win a|prize draw|marketing email|is your .{0,20} due\?)\b/i;
+function rfDates(t){const out=[];const s=String(t);
+ for(const m of s.matchAll(/(\d{1,2})(?:st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?,?\s+(20\d\d)/gi))out.push({i:m.index,d:new Date(+m[3],RF_MON[m[2].toLowerCase().slice(0,3)]-1,+m[1])});
+ for(const m of s.matchAll(/\b(\d{1,2})\/(\d{1,2})\/(20\d\d)\b/g)){const d=new Date(+m[3],+m[2]-1,+m[1]);if(!isNaN(d))out.push({i:m.index,d})}
+ return out}
+function rfBestDate(t){const ds=rfDates(t);if(!ds.length)return null;const s=String(t).toLowerCase(),now=today();let best=null,score=-9;
+ for(const x of ds){const pre=s.slice(Math.max(0,x.i-45),x.i);let sc=/(renew|due|end|expir|deadline|until|by|from|on)\s*$|(renews?|due|ends?|expires?|until|deadline)/.test(pre)?3:0;if(x.d>=now)sc+=2;else if(now-x.d>40*864e5)sc-=3;
+  if(sc>score||(sc===score&&best&&x.d>best.d)){score=sc;best=x}}return best.d}
+function rfAmount(t,monthly){const s=String(t);let m=(monthly&&s.match(/£\s?([\d,]+(?:\.\d\d)?)\s*(?:a month|per month|each month|on the \d)/i))||s.match(/(?:renewal price|premium|price|you(?:'|’)ll pay|you pay|total|cost|fee|charges?)[^£]{0,40}£\s?([\d,]+(?:\.\d\d)?)/i)||s.match(/£\s?([\d,]+(?:\.\d\d)?)\s*(?:a month|per month|a year|per year)/i)||s.match(/£\s?([\d,]+(?:\.\d\d)?)/);return m?Number(m[1].replace(/,/g,"")):null}
+const rfD=d=>d?String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0")+"/"+d.getFullYear():"";
+const rfNice=d=>d?d.getDate()+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]+" "+d.getFullYear():"";
+function rulesFind(lines){const out=[],seen=new Set(),now=today();
+ for(const [li,l] of lines.entries()){const [d,from,subj,body]=String(l).split(" | ");let prov=String(from||"").replace(/<.*$/,"").replace(/["\\]/g,"").trim()||"Unknown sender";{const em=prov.match(/@([a-z0-9.-]+)/i)||String(from||"").match(/@([a-z0-9.-]+)/i);if(/@|^[^ ]+\.[a-z]{2,}$/i.test(prov)&&em){const parts=em[1].toLowerCase().split(".").filter(x=>!/^(mail|email|e|updates?|news|info|noreply|no-reply|hello|notifications?|co|com|uk|org|net|family|io)$/.test(x));const w=parts[parts.length-1]||parts[0]||em[1];prov=w.charAt(0).toUpperCase()+w.slice(1)}}const txt=(subj||"")+". "+(body||"");
+  if((RF_ADS.test(txt)||RF_CMP.test(prov+" "+String(from||"")))&&!/\byour (policy|renewal|bill|plan|contract|membership) (number|schedule|documents?|is|has|will)\b/i.test(txt))continue;
+  const isDate=RF_DATEY.test(txt),isRen=!isDate&&RF_RENEW.test(txt),isBill=!isDate&&!isRen&&RF_BILL.test(txt);if(!isDate&&!isRen&&!isBill)continue;
+  let due=rfBestDate(txt);const monthly=/£\s?[\d,.]+\s*(a month|per month)|each month|monthly direct debit|a month by direct debit/i.test(txt),amt=isDate?null:rfAmount(txt,monthly);if(monthly&&due&&due<now)due=null;
+  if((isRen||isDate)&&due&&due<now-7*864e5&&!monthly)continue;
+  const cat=(RF_TOPIC.find(k=>k[0].test(subj||""))||RF_TOPIC.find(k=>k[0].test(body||""))||RF_KNOWN.find(k=>k[0].test(prov+" "+subj))||[])[1]||"";
+  const short=prov.replace(new RegExp("\\s*\\b("+["car insurance","home insurance","pet insurance","insurance","broadband","energy","mobile","service","subscriptions?","reminders","breakdown"].join("|")+")\\b","ig"),"").trim()||prov;
+  let title=isDate?String(subj||"").replace(/^(re|fwd?):\s*/i,"").replace(/^you.re invited:\s*/i,"").replace(/\s*(-|–|on)\s*\d{1,2}(st|nd|rd|th)?\s+[A-Za-z]+\s+20\d\d.*$/,"").replace(/\s+booking$/i,"").replace(/^your\s+/i,"").slice(0,60):(cat?cat+": "+short:prov).slice(0,60);
+  const own=!isDate&&cat&&(/^(TV licence|Self Assessment|Council tax|Vehicle tax|Water)$/.test(cat)||short.toLowerCase()===cat.toLowerCase());if(own&&/^(TV licence|Self Assessment|Vehicle tax)$/.test(cat))title=cat;
+  title=title.replace(/[!.?]+$/,"");title=title.charAt(0).toUpperCase()+title.slice(1);
+  const k=(isDate?"d":"x")+title.toLowerCase();if(seen.has(k))continue;seen.add(k);
+  const ls=String(d||"").match(/(\d{4})-(\d\d)-(\d\d)/);
+  const gb=n=>"£"+(Number.isInteger(n)?n:n.toFixed(2));
+  const q=isDate?title+(due?", "+rfNice(due):"")+". Add it to your dates?":(isRen&&due)?(own?"Your "+(/^(Council tax|Water|Vehicle tax)$/.test(cat)?cat.toLowerCase():cat):(cat||prov)+" with "+short)+" "+(RF_VERB[cat]||"renews on")+" "+rfNice(due)+(amt?" ("+gb(amt)+(monthly?" a month":"")+")":"")+". Track it?":(amt?gb(amt)+(monthly?" a month":"")+" to "+short:short)+". Add it?";
+  out.push({li,src:(String(from||"").replace(/<.*$/,"").trim()+": "+String(subj||"")+(body?" — "+body:"")).slice(0,300),payee:title,provider:prov,kind:isDate?"date":isRen&&due?"renewal":"bill",due_date:rfD(due),amount:amt,how_often:monthly?"Monthly":isRen?"Yearly":"",last_seen:ls?ls[3]+"/"+ls[2]+"/"+ls[1]:"",question:q})}
+ return out.slice(0,25)}
+async function rfDeviceAI(lines){const LM=window.LanguageModel;if(!LM||!LM.availability||!lines.length)return null;
+ try{const io={expectedInputs:[{type:"text",languages:["en"]}],expectedOutputs:[{type:"text",languages:["en"]}]};if((await LM.availability(io))!=="available")return null;
+  const sys="You help a UK household track life admin. You get email summaries (date | sender | subject | snippet). Return only real recurring commitments (insurance and MOT renewals, energy, broadband and mobile contracts, subscriptions, memberships, council tax, vehicle tax, Self Assessment) and real people's dates (birthdays, anniversaries, parties, school events) with a concrete date. Skip marketing and one-off purchases. Dates as dd/mm/yyyy. Amounts in pounds as numbers.";
+  const sess=await LM.create({...io,initialPrompts:[{role:"system",content:sys}]});
+  const schema={type:"array",maxItems:12,items:{type:"object",required:["payee","kind","question"],properties:{payee:{type:"string"},provider:{type:"string"},kind:{type:"string",enum:["renewal","bill","date"]},due_date:{type:"string"},amount:{type:["number","null"]},how_often:{type:"string"},question:{type:"string"}}}};
+  const out=[];const t0=Date.now();
+  for(let i=0;i<lines.length&&Date.now()-t0<90000;i+=10){try{const r=await sess.prompt("EMAILS:\n"+lines.slice(i,i+10).join("\n"),{responseConstraint:schema});const a=JSON.parse(r);if(Array.isArray(a))out.push(...a)}catch(e){}}
+  try{sess.destroy()}catch(e){}
+  return out.filter(x=>x&&x.payee).slice(0,25)}catch(e){return null}}
+/* 16 Dec: adverts = the named comparison, cashback, quote and money-tips senders only (no word guessing: real insurers use those words too) */
+function rfAdvert(t){return RF_CMP.test(String(t||""))}
+/* 15 Dec: last filter for both the rules and the device AI. Drops comparison sites, garages selling MOTs, vague titles, and anything with no date and no price */
+const RF_JUNKT=/^(renewal|reminder|your renewal|renewal reminder|important information|account update|update|your account|unknown sender|notification|payment|invoice|receipt|order|subscription|membership|insurance|policy)$/i;
+function rfKeep(x){const t=String(x.payee||"").trim(),p=String(x.provider||"");if(!t||RF_JUNKT.test(t.replace(/[^a-z ]/gi,"").trim()))return false;
+ if(rfAdvert(t+" "+p)||/\b(clickmechanic|fixter|bookmygarage|halfords autocentre offer)\b/i.test(t+" "+p))return false;
+ if(/\b(newsletter|digest|stock report|investor|how to|leader of|weekly|webinar|podcast|tips|news)\b/i.test(t+" "+p))return false;
+ if(/@/.test(t))return false;
+ if(x.kind!=="date"&&!x.due_date&&!(Number(x.amount)>0))return false;return true}
+/* Tidy To check: unanswered items that fail the finder's rules are marked "Tidied" (hidden, kept in the Sheet) */
+async function tidyCheck(){const rows=(D.rev||[]).slice(1).map((r,i)=>({r,row:i+2})).filter(x=>x.r[1]&&!x.r[6]);const known=knownThings(true);(D.rev||[]).slice(1).forEach(r=>r[1]&&r[6]&&r[6]!=="Tidied"&&known.push({t:r[1]+" "+(r[10]||""),dt:r[9]}));const keep=[];const drop=rows.filter(x=>{const me={payee:x.r[1],provider:x.r[10],kind:x.r[8],due_date:x.r[9],amount:x.r[2]};if(!rfKeep(me)||isKnown(me,known)||isKnown(me,keep))return true;keep.push({t:x.r[1]+" "+(x.r[10]||""),dt:x.r[9]});return false});rows.length=0;rows.push(...drop);
+ rows.forEach(x=>{x.r[6]="Tidied"});if(rows.length)render();
+ for(const x of rows){try{await put(q(TABS.rev)+"!G"+x.row,[["Tidied"]])}catch(e){}}if(rows.length){try{await log("Tidied To check",rows.length+" unlikely items hidden")}catch(e){}}return rows.length}
+window.LA_dbg={get D(){return D},rfKeep,tidyCheck,deviceFind,rulesFind,render:()=>render()};
+async function deviceFind(lines){const rules=rulesFind(lines).filter(rfKeep);let ai=null;
+ try{ai=await Promise.race([rfDeviceAI(lines),new Promise(r=>setTimeout(()=>r(null),100000))])}catch(e){ai=null}
+ if(ai)ai=ai.filter(rfKeep);if(ai&&ai.length){const have=new Set(ai.map(x=>String(x.payee).toLowerCase()));window.__rfHow="ai";return{how:"ai",items:ai.concat(rules.filter(x=>x.kind==="renewal"&&!have.has(String(x.payee).toLowerCase()))).slice(0,25)}}
+ window.__rfHow="rules";return{how:"rules",items:rules}}
+/* ---------- New day one (14 Dec): Google, which AI, connect, first sweep. TLA first, behind LA_NEWONB ---------- */
+const OBAI={claude:{n:"Claude",c:"#d97757",url:"https://claude.ai/customize/connectors",steps:["Tap <b>Copy the address</b> below, then <b>Open Claude</b>. Claude’s <b>Connectors</b> page opens in your browser. Sign in if it asks.","Find <b>Gmail</b>, tap <b>Connect</b> and tap <b>Allow</b>. This lets Claude read your emails for you.","Tap <b>Add custom connector</b>, call it Life Admin, paste the address and tap <b>Add</b>.","Sign in with Google and tap <b>Allow</b>, then come back here."],ask:"https://claude.ai/new?q="},
+ chatgpt:{n:"ChatGPT",c:"#10a37f",note:"Needs ChatGPT Plus or Pro.",url:"https://chatgpt.com/#settings/Connectors",steps:["Tap <b>Copy the address</b> below, then <b>Open ChatGPT</b>.","In <b>Apps &amp; Connectors</b>, connect <b>Gmail</b> and tap <b>Allow</b>.","Open <b>Advanced</b>, turn on <b>Developer mode</b>, tap <b>Create</b>, call it Life Admin, paste the address and choose <b>OAuth</b>.","Sign in with Google and tap <b>Allow</b>, then come back here."],ask:"https://chatgpt.com/?q="},
+ grok:{n:"Grok",c:"#111",note:"Needs a paid Grok plan.",url:"https://grok.com/connectors",steps:["Tap <b>Copy the address</b> below, then <b>Open Grok</b>. Grok’s <b>Connectors</b> page opens.","Connect <b>Gmail</b> and tap <b>Allow</b>.","Tap <b>New connector</b>, then <b>Custom</b>, and paste the address.","Sign in with Google and tap <b>Allow</b>, then come back here."],ask:"https://grok.com/?q="}};
+const OBAI_MCP="https://api.wearelifeadmin.com/mcp";
+function obaiGet(){try{return localStorage.getItem("la_ai")||""}catch(e){return ""}}
+function obaiDl(){const u=navigator.userAgent||"";return /iPhone|iPad|iPod/i.test(u)?["App Store","https://apps.apple.com/app/claude-by-anthropic/id6473753684"]:/Android/i.test(u)?["Google Play","https://play.google.com/store/apps/details?id=com.anthropic.claude"]:["claude.ai","https://claude.ai/download"]}
+function obAI(resume){if($("obai"))return;const el=document.createElement("div");el.id="obai";el.setAttribute("role","dialog");el.setAttribute("aria-label","Set up Life Admin");document.body.appendChild(el);if(!resume){if(window.LA_ONETAP)obaiSweep();else obaiPick()}}
+function obaiShell(pic,html){const el=$("obai");if(!el)return;el.innerHTML=`<div class="oa-pic"><img src="${pic}" alt=""></div><div class="oa-body">${html}</div>`;el.scrollTop=0}
+function obaiStep(v){try{localStorage.setItem("la_obstep",v)}catch(e){}}
+function obaiPick(){obaiStep("pick");const ai=obaiGet();
+ obaiShell("banner-pom2-still.webp",`<p class="wl-k">Step 2 of 3</p><h2>Which AI <b>do you use?</b></h2><p class="oa-p">Life Admin works with the AI you already have. Your AI reads your emails with your permission, so they never come to us.</p>
+ <div class="oa-list">${Object.entries(OBAI).map(([k,a])=>`<button class="oa-ai${ai===k?" on":""}" data-oai="${k}"><span class="oa-dot" style="background:${a.c}">${a.n[0]}</span><span><b>${a.n}</b>${a.note?`<small>${a.note}</small>`:"<small>Works on the free plan</small>"}</span></button>`).join("")}
+ <button class="oa-ai" data-oai="none"><span class="oa-dot oa-q">?</span><span><b>I don’t use one</b><small>We’ll help you get Claude. It’s free.</small></span></button></div>
+ <button class="oa-later" data-oalater="1">Skip for now</button>`)}
+function obaiNone(){obaiStep("none");const [st,u]=obaiDl();
+ obaiShell("banner-beep-still.webp",`<p class="wl-k">Step 2 of 3</p><h2>Get Claude. <b>It’s free.</b></h2><p class="oa-p">Life Admin works best with Claude, and the free version is all you need. Download it, sign in, then come back here.</p>
+ <a class="oa-go" href="${u}" target="_blank" rel="noopener">Download Claude from ${st}</a><button class="oa-sec" data-oai="claude">I’ve got Claude now</button><button class="oa-later" data-oaback="1">Back</button>`)}
+function obaiConnect(k){const a=OBAI[k];if(!a)return;obaiStep("connect:"+k);try{localStorage.setItem("la_ai",k)}catch(e){}
+ const test="";
+ obaiShell("banner-build-still.webp",`<p class="wl-k">Step 3 of 3</p><h2>Connect Life Admin <b>to ${a.n}.</b></h2>${test}<ol class="oa-steps">${a.steps.map(x=>`<li>${x}</li>`).join("")}</ol>
+ <div class="oa-copy"><code>${OBAI_MCP}</code><button class="oa-sec" data-oacopy="1">Copy the address</button></div>
+ <a class="oa-go" href="${a.url}" target="_blank" rel="noopener">Open ${a.n}</a><button class="oa-sec" data-oadone="1">Done</button><button class="oa-later" data-oaback="1">Back</button>`)}
+const OBAI_MSG="Sweep my emails into Life Admin";
+function obaiFirst(){const k=obaiGet(),a=OBAI[k];if(!a)return obaiSweep();obaiStep("first");
+ obaiShell("banner-beep-still.webp",`<p class="wl-k">Your first sweep</p><h2>Let’s find your <b>first things.</b></h2><p class="oa-p">Tap the button and ${a.n} opens with a message ready: <b>“${OBAI_MSG}”</b>. Send it, and ${a.n} reads your emails and puts what matters into Life Admin.</p><p class="oa-p">When it says it’s finished, come back here.</p>
+ <a class="oa-go" href="${a.ask+encodeURIComponent(OBAI_MSG)}" target="_blank" rel="noopener">Start my first sweep in ${a.n}</a><button class="oa-sec" data-oaback3="1">I’m back</button><button class="oa-later" data-oaback2="1">Back</button>`)}
+async function obaiSweep(back){obaiStep("sweep");const k=obaiGet(),a=OBAI[k];
+ obaiShell("banner-relax-still.webp",`<p class="wl-k">Nearly there</p><h2>Having a look<b>…</b></h2><p class="oa-p">Reading your emails and calendar for renewals, bills and dates, right here on your device. This takes a few seconds.</p><div class="oa-bar"><u></u></div>`);
+ if(!back){try{await tidyCheck()}catch(e){}}
+ const open=()=>(D.rev||[]).slice(1).filter(r=>r[1]&&!r[6]).length,n0=back?+(localStorage.getItem("la_ob_n0")||0):open();try{if(!back)localStorage.setItem("la_ob_n0",String(n0))}catch(e){}
+ try{if(back){try{await loadAll()}catch(e){}}if(window.LA_NEWONB==="tla"&&!back)await sweepEmails();else if((sample||(window.LA_gmailReady&&LA_gmailReady()))&&!back)await sweepEmails();if(calOn())await sweepCalendar(false)}catch(e){}
+ const n=Math.max(0,open()-n0);
+ const ask=window.LA_ONETAP?`<p class="oa-p oa-tip">Read on this device${window.__rfHow==="ai"?" with its own built-in AI":""}. Your emails never left it.</p>`:a?`<p class="oa-p oa-tip">From now on, just open ${a.n} and say <b>“Sweep my emails into Life Admin”</b>.</p>`:"";
+ obaiShell("banner-relax-still.webp",n?`<p class="wl-k">All set up</p><h2>I found <b>${n} thing${n>1?"s":""}.</b></h2><p class="oa-p">They’re waiting in <b>To check</b>. Add the ones that matter and leave off the rest.</p>${ask}<button class="oa-go" data-oaend="2">Show me</button>`:`<p class="wl-k">All set up</p><h2>You’re <b>all clear.</b></h2><p class="oa-p">Nothing needs you right now. New renewals, bills and dates will land in <b>To check</b> as they turn up.</p>${ask}<button class="oa-go" data-oaend="0">Lovely</button>`)}
+function obaiEnd(to){obaiStep("");wls("la_wt",JSON.stringify({new:1,intro:1,done:1}));wls("la_obai","1");const el=$("obai");if(el){el.classList.add("bye");setTimeout(()=>el.remove(),500)}render();const i=+to||0;if(i&&typeof setMode==="function")setMode("deep",true);go(i,true);setTimeout(()=>{if(i&&MODE!=="deep")setMode("deep",true);go(i,true)},350);setTimeout(()=>{if(i&&MODE!=="deep")setMode("deep",true);go(i,true)},900)}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("#obai [data-oai],#obai [data-oalater],#obai [data-oaback],#obai [data-oacopy],#obai [data-oadone],#obai [data-oaend],#obai [data-oaback2],#obai [data-oaback3]");if(!t)return;
+ if(t.dataset.oai)return t.dataset.oai==="none"?obaiNone():obaiConnect(t.dataset.oai);
+ if(t.dataset.oalater){try{localStorage.setItem("la_ai","later")}catch(er){}return obaiSweep()}
+ if(t.dataset.oaback)return obaiPick();
+ if(t.dataset.oacopy){try{navigator.clipboard.writeText(OBAI_MCP).then(()=>{t.textContent="Copied ✓"},()=>{t.textContent="Press and hold the address to copy it"})}catch(er){t.textContent="Press and hold the address to copy it"}return}
+ if(t.dataset.oadone)return obaiFirst();
+ if(t.dataset.oaback2)return obaiConnect(obaiGet());
+ if(t.dataset.oaback3)return obaiSweep(true);
+ if(t.dataset.oaend!==undefined)return obaiEnd(t.dataset.oaend)});
+try{if(/[?&]newday/.test(location.search))sessionStorage.setItem("la_newday","1")}catch(e){}
+/* ?newday (14-15 Dec): remembered in this tab through Google's sign-in, then shows Having a look / I found N once the tracker is open */
+setTimeout(()=>{let nd=false;try{nd=sessionStorage.getItem("la_newday")==="1"}catch(e){}
+ if(nd){let k=0;(function w(){if(SHEET&&$("pages")&&!$("pages").hidden){window.LA_NEWONB=window.LA_NEWONB||"la";window.LA_ONETAP=1;try{sessionStorage.removeItem("la_newday");localStorage.removeItem("la_obstep");history.replaceState(null,"",location.pathname+location.hash)}catch(e){}if(!$("obai")){obAI(true);obaiSweep()}return}if(++k<300)setTimeout(w,1000)})();return}
+},0);
+setTimeout(()=>{try{if(sessionStorage.getItem("la_newday")==="1")return}catch(e){}if(!window.LA_NEWONB&&window.LA_gmailTester&&LA_gmailTester()){window.LA_NEWONB="la";window.LA_ONETAP=1}
+{let stp="";try{stp=localStorage.getItem("la_obstep")||""}catch(e){}if(window.LA_ONETAP){if(stp&&stp!=="sweep")try{localStorage.removeItem("la_obstep")}catch(e){}const nd=/[?&]newday/.test(location.search)||(()=>{try{return sessionStorage.getItem("la_newday")==="1"}catch(e){return false}})();if(!nd&&stp!=="sweep")stp="";else stp=stp==="sweep"&&!nd?"sweep":"go"}
+if(window.LA_NEWONB&&(stp||/[?&]newday/.test(location.search))){let k=0;(function w(){if(SHEET&&$("pages")&&!$("pages").hidden){obAI(true);if(stp==="go"){try{sessionStorage.removeItem("la_newday");history.replaceState(null,"",location.pathname+location.hash)}catch(e){}obaiSweep();return}const m=/[?&]newday/.test(location.search)?"pick":stp;if(m==="none")obaiNone();else if(/^connect:/.test(m))obaiConnect(m.slice(8));else if(m==="first")obaiFirst();else if(m==="sweep")obaiSweep(true);else obaiPick();return}if(++k<60)setTimeout(w,1000)})()}}},0);
 /* ---------- boot ---------- */
 function showApp(){const first=!!wtGet().new&&!wtGet().intro;$("setup").hidden=true;$("pages").hidden=false;$("nav").hidden=false;$("modesw").hidden=false;$("light").hidden=false;setMode(first?"deep":MODE,true);if(first){window.__wtHold=Date.now();try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}const home=()=>{try{$("pages").scrollLeft=0;go(0,true);window.scrollTo({top:0})}catch(e){}};home();[60,300,800,1500].forEach(t=>setTimeout(home,t))}render();const i=names.indexOf(location.hash.slice(1));if(!first&&i>0)setTimeout(()=>go(i,true),50)}
 async function findMine(btn){btn.disabled=true;
@@ -1565,7 +1889,7 @@ async function findMine(btn){btn.disabled=true;
   try{localStorage.setItem("la_sheet_id",id)}catch(e){}busy("Opening your tracker…");setTimeout(()=>location.reload(),400)}
  catch(e){btn.disabled=false;flash("Couldn't open Google's file picker. Check your connection and try again.")}}
 async function setup(btn){btn.disabled=true;
- try{await createSheet();busy("");wls("la_wt",JSON.stringify({new:1}));wls("la_opens","1");wls("la_nlast","0");showApp();if(sample)await sweepEmails()}
+ try{await createSheet();busy("");wls("la_wt",JSON.stringify(window.LA_NEWONB?{new:1,intro:1,done:1}:{new:1}));wls("la_opens","1");wls("la_nlast","0");showApp();if(window.LA_NEWONB){obAI();return}if(sample)await sweepEmails()}
  catch(e){btn.disabled=false;busy("");flash(errText(e,e?.server))}}
 async function boot(){
  const [m,s]=await Promise.all([window.claude?.use("mcp").catch(()=>null),window.claude?.use("sample").catch(()=>null)]);
@@ -1574,6 +1898,7 @@ async function boot(){
  try{busy("Looking for your tracker…");SHEET=await findSheet()}
  catch(e){busy("");$("start").hidden=false;flash(errText(e,GD));return}
  busy("");
+ if(!SHEET&&window.LA_NEWONB&&!(window.LA_pickFile&&/[?&]find/.test(location.search))){$("stamp").textContent="Welcome";$("start").hidden=false;busy("Making your private tracker in Google Drive…");return setup($("go"))}
  if(!SHEET){$("stamp").textContent="Welcome";$("start").hidden=false;if(window.LA_pickFile&&$("haveMine"))$("haveMine").hidden=false;return}
  showApp();$("stamp").textContent="Loading your tracker…";
  try{await loadAll()}catch(e){flash(errText(e,GS))}
@@ -1599,10 +1924,10 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
 /* EXTRAS: share, settings, legal, nudges */
 (function(){
  const LINK="https://wearelifeadmin.com/";
- const TEXT="I use Life Admin to run my finances. It finds every renewal, bill and subscription for me and tells me before anything auto-renews at a rip-off price. Try it:";
+ const TEXT="Love this app. Life Admin, use it to run all of my life admin. Stays on top of my diary, bills, all of the family stuff. Have a look.";
  const FEEDBACK="hello@wearelifeadmin.com";
  const REVIEW_URL=""; // set once the app has a Google Play / App Store listing
- const VERSION="1.20";
+ const VERSION="1.21";
  const $=id=>document.getElementById(id);
  const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}};
  const esc=t=>String(t||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -1644,7 +1969,7 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
     '<label class="srow"><span>Next up reminders<small>Renewals, bills and MOTs</small></span><input type="checkbox" class="tgl" id="sRem"'+(r.on?" checked":"")+'></label>'+
     '<label class="srow"><span>Dates reminders<small>Birthdays and anniversaries</small></span><input type="checkbox" class="tgl" id="sRemD"'+(r.dates?" checked":"")+'></label>'+
     '<label class="srow"><span>Family reminders<small>Term dates and notes on your family pages</small></span><input type="checkbox" class="tgl" id="sRemF"'+(r.fam?" checked":"")+'></label>'+
-    (window.LA_NOCAL||!window.LA_calConnect?'':'<label class="srow"><span>Google Calendar<small>'+(window.LA_calReady&&LA_calReady()?'Reminders go into your calendar and Google emails you':'Turn on to get your reminders in Google Calendar')+'</small></span><input type="checkbox" class="tgl" id="sCalTgl"'+(window.LA_calReady&&LA_calReady()?' checked':'')+'></label>'+(window.LA_calReady&&LA_calReady()&&localStorage.getItem("la_callist")!=="1"?'<button type="button" class="srow" id="sCalAll"><span>Check all my calendars<small>Let the daily check see your Family and other calendars too, not just your main one</small></span><span class="chev">›</span></button>':''))+
+    (window.LA_gmailTester&&LA_gmailTester()?'<label class="srow"><span>Gmail<small>'+(LA_gmailReady()?'Read on this device for renewals, bills and dates. Nothing is sent to us':'Turn on to let Life Admin find renewals, bills and dates in your emails')+'</small></span><input type="checkbox" class="tgl" id="sGmailTgl"'+(LA_gmailReady()?' checked':'')+'></label>':'')+(window.LA_NOCAL||!window.LA_calConnect?'':'<label class="srow"><span>Google Calendar<small>'+(window.LA_calReady&&LA_calReady()?'Reminders go into your calendar and Google emails you':'Turn on to get your reminders in Google Calendar')+'</small></span><input type="checkbox" class="tgl" id="sCalTgl"'+(window.LA_calReady&&LA_calReady()?' checked':'')+'></label>'+(window.LA_calReady&&LA_calReady()&&localStorage.getItem("la_callist")!=="1"?'<button type="button" class="srow" id="sCalAll"><span>Check all my calendars<small>Let the daily check see your Family and other calendars too, not just your main one</small></span><span class="chev">›</span></button>':''))+
    '</div><p id="sRemMsg" style="color:var(--muted);font-size:13px;margin:6px 4px 0"></p></div>'+
    '<div class="sgrp"><h3>About us</h3><div class="slist">'+row("sWhy","Why we built this","Our mission, in plain English")+'</div></div>'+
    '<div class="sgrp"><h3>Spread the word</h3><div class="slist">'+row("sShare","Tell your friends","Send Life Admin to someone drowning in bills")+'</div></div>'+
@@ -1656,6 +1981,7 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
   const tg=$("sRem"),td=$("sRemD"),tf=$("sRemF"),msg=$("sRemMsg");
   const save=async()=>{const v=await remSet(tg.checked,14,td.checked,tf.checked);const k=[v.on&&"Next up",v.dates&&"Dates",v.fam&&"Family"].filter(Boolean);msg.textContent=k.length?"Saved. We'll email you 14 days before: "+k.join(", ")+".":"All reminders are off.";window.LA_calSync&&LA_calSync()};
   tg.onchange=save;td.onchange=save;tf.onchange=save;
+  if($("sGmailTgl"))$("sGmailTgl").onchange=e=>{const on=e.target.checked;if(on){if(window.LA_gmailSwitch)LA_gmailSwitch(true)}else{window.LA_gmailSwitch&&LA_gmailSwitch(false);const sm=e.target.closest("label").querySelector("small");if(sm)sm.textContent="Off. Life Admin won't look at your emails. To remove access at Google too, visit myaccount.google.com/permissions"}};
   if($("sCalTgl"))$("sCalTgl").onchange=e=>{const on=e.target.checked;if(!window.LA_calSwitch(on))return;const sm=e.target.closest("label").querySelector("small");if(sm)sm.textContent=on?"Reminders go into your calendar and Google emails you":"Turn on to get your reminders in Google Calendar";const cb=document.getElementById("calNowBtn");if(cb)cb.hidden=!on};if($("sCalAll"))$("sCalAll").onclick=()=>window.LA_calConnect();
   $("sShare").onclick=share;$("sIdea").onclick=suggest;if($("sReview"))$("sReview").onclick=review;
   $("sTerms").onclick=()=>page("Terms and conditions",TERMS,openSet);
