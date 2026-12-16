@@ -1483,7 +1483,9 @@ const DEDIT=new Set();
 function renderDates(){const el=$("dlist");if(!el)return;const qv=String($("dateIn")?.value||"").trim().toLowerCase();
  const all=famItems().filter(x=>x.o);all.sort((a,b)=>a.o.d-b.o.d);
  const qq=qv.replace(/\b\d.*$/,"").trim();
- const list=qq?all.filter(x=>(x.r[0]+" "+x.r[1]+" "+x.r[5]+" "+x.r[6]).toLowerCase().includes(qq)):all;
+ /* 16 Dec: once a date has been and gone it leaves this screen (today stays; multi-day ones stay until their last day). A search still finds past ones */
+ const t0=today(),live=all.filter(x=>{const e=x.o.end;const last=e&&!isNaN(e)&&e>x.o.d?e:x.o.d;return last>=t0});
+ const list=qq?all.filter(x=>(x.r[0]+" "+x.r[1]+" "+x.r[5]+" "+x.r[6]).toLowerCase().includes(qq)):live;
  el.innerHTML=list.map(x=>{const o=x.o,r=x.r,n=Math.round((o.d-today())/864e5);
   const age=o.age&&/birthday/i.test(r[5]||"")&&o.born>1900?` (${o.age})`:"";
   if(DEDIT.has(x.row))return`<div class="fi dt ed"><div class="dform"><input id="dn${x.row}" value="${esc(r[0])}" aria-label="Name" placeholder="Name"><input id="dw${x.row}" value="${esc(r[1])}" aria-label="What" placeholder="Birthday, anniversary…"><input id="dd${x.row}" value="${esc(r[2])}" aria-label="Date" placeholder="12 Feb 1960"><input id="dno${x.row}" value="${esc(r[6])}" aria-label="Notes" placeholder="Notes (optional)">
