@@ -145,3 +145,4 @@ Store listings for each: screenshots, short description, icon.
 - Colour: EE teal (#019BA5) and powder blue options parked ("hold tight on the teal").
 - Two chats were editing the app at once on 16 Dec: merged. Pick one chat for app changes, or pull + merge docs/ before every build.
 - Live rollout after Google approves Gmail; iPhone TestFlight batch; DPIA / Children's Code; Plaid research; next hard save (Version 22) when asked.
+- Phone calendars (16 Dec): the website can only see Google Calendar. The Android app (and iPhone app via EventKit) should ask for calendar permission and read ALL calendars on the phone on the device (Samsung Calendar local, Google, Outlook, iCloud). Found because Darren's "Citadel dinner w Mike" was saved only to Samsung Calendar.
