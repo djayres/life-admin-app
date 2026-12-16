@@ -531,7 +531,7 @@ html body .card.q button.b.p[data-dec="Add"],html body button.b.p[data-dec="Add"
 .tlanote{font-size:13px!important;color:var(--muted);margin:6px 0 0}
 
 /* ===== EE look (16 Dec): bright teal, yellow tabs, round chevron arrows ===== */
-:root{--teal:#00b3bd;--teal-d:#008a93;--teal-t:#dff6f7;--yel:#f3ee1c}
+:root{--teal:#00b3bd;--teal-d:#008a93;--teal-t:#dff6f7}
 /* black buttons and selected states -> bright teal */
 #obai .oa-go,#onb .wl-go,#onb .ob-go,#onb .ob-next,.ob-cta,.mbtn,
 button.b.p,:root:not([data-theme=light]) button.b.p,:root[data-theme=dark] button.b.p,.b.p,
@@ -546,12 +546,8 @@ nav button[aria-selected=true] .cnt,nav button[aria-selected=true] b,nav button[
 .modesw{background:var(--teal-t)!important}.modesw button{color:var(--teal-d)}
 #setp .top{background:var(--teal)!important}
 a{color:var(--teal-d)}#onb a,#obai a:not(.oa-go){color:var(--teal-d)!important}
-/* green tabs -> yellow */
-nav button[data-i="2"],nav button[data-i="2"][aria-selected=true]{background:var(--yel)!important;color:#111!important}
-nav button[data-i="2"][aria-selected=true]{box-shadow:inset 0 0 0 2px #111!important}
-nav button[data-i="2"] .cnt,nav button[data-i="2"] b,nav button[data-i="2"] span{background:#111!important;color:var(--yel)!important}
-:root .fchip.sl{background:#fdfbd0!important;border-color:var(--yel)!important;color:#111!important}
-:root .fchip.sl.on{background:var(--yel)!important;border-color:var(--yel)!important;color:#111!important}
+/* To check tab and Share list chip keep their original green (yellow tried and dropped, 16 Dec) */
+nav button[data-i="2"],nav button[data-i="2"][aria-selected=true]{background:#0fb5ae!important;color:#fff!important}
 /* round chevron arrows (EE style) */
 .earr{width:48px;height:48px;border-radius:50%;border:0;background:var(--teal-t);color:var(--teal-d);display:grid;place-items:center;cursor:pointer;flex:none;padding:0;transition:background .2s,transform .12s}
 .earr svg{width:22px;height:22px}.earr:active{transform:scale(.94)}.earr:hover{background:#c9eff1}
