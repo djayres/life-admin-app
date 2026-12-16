@@ -568,6 +568,12 @@ html body nav button[aria-selected=true] .pip,html body nav button[aria-selected
 .card.q .qhint{font-size:13px;color:#888}
 
 html body .card.q button.b.p[data-dec="Add"],html body button.b.p[data-dec="Add"]{background:#0fb5ae!important;border-color:#0fb5ae!important;color:#fff!important}
+/* 16 Dec: simple colours. Pink with black text for sharing; red heart */
+html body #shareBtn{background:#fbe4e8!important;color:#111!important;box-shadow:none!important}html body #shareBtn *{color:#111!important;stroke:currentColor}
+html body .shb.wait{background:#fbe4e8!important;color:#111!important}
+html body .edbtn.wait{background:#fbe4e8!important;border-color:#f4c7cf!important;color:#111!important}
+html body .shwait{box-shadow:inset 0 0 0 2px #f4c7cf!important}
+html body #loveBtn svg path{fill:#e0242f!important}
 </style>
 </head>
 <body><div class="hsky" aria-hidden="true"><div class="hs-fx"></div></div><script>(function(){var k,sky=document.querySelector(".hsky .hs-fx"),R=function(a,b){return a+Math.random()*(b-a)};if(!sky)return;
@@ -1242,7 +1248,9 @@ const fmtD=d=>d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:
 const inDays=d=>{const n=Math.round((d-today())/864e5);return n===0?"today":n===1?"tomorrow":n<0?(-n)+" days ago":n+" days"};
 const KICON={reminder:"⏰",birthday:"🎂",anniversary:"💍",term:"🏫",holiday:"🌴",school:"📅",event:"📅"};
 const kicon=k=>KICON[String(k||"").toLowerCase().split(" ")[0]]||"📅";
-function famItems(){const seen=[];return D.fam.slice(1).map((r,i)=>({r,row:i+2,o:nextOcc(r)})).filter(x=>{if(!x.r[0]||/^profile$/i.test(x.r[5]||""))return false;const me={t:(x.r[0]||"")+" "+(x.r[1]||""),dt:x.r[2]};if(x.r[1]&&seen.some(k=>sameThing(me,k)))return false;seen.push(me);return true})}
+/* school name -> child, from the profile rows (e.g. "Fletewood School" -> Adeline), so school-calendar copies match the child's own dates */
+function schoolMap(){const m=[];(D.fam||[]).slice(1).forEach(r=>{if(/^profile$/i.test(r[5]||"")&&r[0]&&r[1]){const w=String(r[1]).toLowerCase().replace(/[’']s\b/g,"").match(/[a-z]{4,}/);if(w&&!/^(school|year|final|primary|secondary|college)$/.test(w[0]))m.push([new RegExp("\\b"+w[0]+"(?:[’']s)?\\b","gi"),String(r[0])])}});return m}
+function famItems(){const seen=[],sm=schoolMap();return D.fam.slice(1).map((r,i)=>({r,row:i+2,o:nextOcc(r)})).filter(x=>{if(!x.r[0]||/^profile$/i.test(x.r[5]||""))return false;let t=(x.r[0]||"")+" "+(x.r[1]||"");sm.forEach(([re,p])=>{t=t.replace(re,p)});const me={t,dt:x.r[2]};if(seen.some(k=>sameThing(me,k)))return false;seen.push(me);return true})}
 function people(){const seen=[];D.fam.slice(1).forEach(r=>{const p=String(r[0]||"").trim();if(p&&!seen.includes(p))seen.push(p)});D.gifts.slice(1).forEach(r=>{const p=String(r[0]||"").trim();if(p&&!seen.includes(p))seen.push(p)});return seen}
 function itemLine(x,showWho){const o=x.o,r=x.r;const ongoing=o.end&&o.d<=today()&&o.end>=today();
  const when=ongoing?"now, until "+fmtD(o.end):fmtD(o.d)+(o.end?" to "+fmtD(o.end):"");
