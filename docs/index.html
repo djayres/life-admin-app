@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Life Admin">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#ffb066">
+<meta name="theme-color" content="#1d4ed8">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <script src="config.js"></script>
@@ -391,14 +391,14 @@ header{padding-top:max(14px,env(safe-area-inset-top))}
 
 /* clean splash (3 Dec): white, the new picture, thin black type */
 #splash{background:#fff!important;color:#111!important}
-#splash .spt{background:#5b97a0!important}
+#splash .spt{background:#537fa0!important}
 #splash .spf{left:0!important;top:0!important;bottom:0!important;width:100%!important;height:100%!important;max-height:none!important;object-fit:cover!important;object-position:50% 30%!important}
 #splash .spb{background:#fff!important;box-shadow:none!important;margin-top:-24px!important;border-radius:24px 24px 0 0!important}
 #splash h1{font:400 clamp(24px,7.2vw,34px)/1.05 Inter,system-ui,sans-serif!important;letter-spacing:-.04em!important;color:#111!important}
 #splash p{color:#6f6f6f!important;font-weight:400!important;font-family:Inter,system-ui,sans-serif!important}
 #splash .bar{background:#eee!important;height:4px!important;min-height:0!important;padding:0!important;border:0!important;border-radius:2px!important}#splash .bar i{background:#111!important;box-shadow:none!important;height:4px!important}
 /* 17 Dec: lower panel in the picture's teal, white type and bar */
-#splash{background:#5b97a0!important}#splash .spb{background:#5b97a0!important}#splash h1{color:#fff!important}#splash p{color:#fff!important;opacity:.92!important}#splash .bar{background:rgba(255,255,255,.3)!important}#splash .bar i{background:#fff!important}#splash input{color:#111}#splash button{background:#fff!important;color:#111!important}
+#splash{background:#1d4ed8!important}#splash .spb{background:#1d4ed8!important;background-image:none!important}#splash h1{color:#fff!important}#splash p{color:#fff!important;opacity:.92!important}#splash .bar{background:rgba(255,255,255,.3)!important}#splash .bar i{background:#fff!important}#splash input{color:#111}#splash button{background:#fff!important;color:#111!important}
 </style>
 <style id="clean">
 /* Clean theme (Dec 2026): white, black, thin type. Remove this block to go back to apricot. */
@@ -2325,7 +2325,7 @@ document.addEventListener("click",function(ev){try{const t=ev.target;if(!t||!t.c
  var greet=function(n){var h=new Date().getHours();var g=h<5?"Up late":h<12?"Good morning":h<17?"Good afternoon":"Good evening";return n?g+",\n"+n:g};
  function splash(){var old=document.getElementById("splash");if(old)old.remove();
   var sp=document.createElement("div");sp.id="splash";document.body.appendChild(sp);
-  var SCENE='<div class="spt"><img class="spf" src="hero.webp" alt=""></div>';
+  var SCENE='<div class="spt"><img class="spf" src="hero-blue.webp" alt=""></div>';
   var show=function(n){sp.innerHTML=SCENE+'<div class="spb"><h1>'+greet(n).replace(/[<>&]/g,"")+'</h1><p>Getting your life admin…</p><div class="bar"><i></i></div></div>';
   (function(){var f=sp.querySelector('.bar i'),w=0;if(!f)return;clearInterval(window.__laBar);window.__laBar=setInterval(function(){if(!document.body.contains(f)){clearInterval(window.__laBar);return}w+=1.2;if(w>100)w=100;f.style.width=w+'%';if(w>=100)clearInterval(window.__laBar)},40)})();
    var gone=false,done=function(){if(gone)return;gone=true;sp.classList.add("out");setTimeout(function(){sp.remove()},500)};
@@ -2351,7 +2351,7 @@ document.addEventListener("click",function(ev){try{const t=ev.target;if(!t||!t.c
  var v=document.getElementById("vault");if(v&&window.LA_signOut){var b=document.createElement("button");b.className="signout";b.textContent="Sign out";b.onclick=window.LA_signOut;v.parentNode.appendChild(b)}
 })();
 </script>
-<script>window.LA_BUILD="1797508876";(function(){function busy(){var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return true;var m=document.getElementById("emenu");return !!(m&&!m.hidden)}
+<script>window.LA_BUILD="1797509056";(function(){function busy(){var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return true;var m=document.getElementById("emenu");return !!(m&&!m.hidden)}
 function chk(){if(busy())return;fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=String(v||"").trim();if(!/^\d+$/.test(v)||v===window.LA_BUILD||+v<+window.LA_BUILD)return;try{if(sessionStorage.getItem("la_upd")===v)return;sessionStorage.setItem("la_upd",v)}catch(e){}location.replace(location.pathname+"?v="+v+location.hash)}).catch(function(){})}
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});window.addEventListener("pageshow",function(){setTimeout(chk,1500)});setTimeout(chk,5000);setInterval(chk,15*60000)})();</script></body>
 </html>
