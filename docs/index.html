@@ -396,6 +396,8 @@ header{padding-top:max(14px,env(safe-area-inset-top))}
 #splash h1{font:400 clamp(24px,7.2vw,34px)/1.05 Inter,system-ui,sans-serif!important;letter-spacing:-.04em!important;color:#111!important}
 #splash p{color:#6f6f6f!important;font-weight:400!important;font-family:Inter,system-ui,sans-serif!important}
 #splash .bar{background:#eee!important;height:4px!important;min-height:0!important;padding:0!important;border:0!important;border-radius:2px!important}#splash .bar i{background:#111!important;box-shadow:none!important;height:4px!important}
+/* 17 Dec: lower panel in the picture's teal, white type and bar */
+#splash{background:#5b97a0!important}#splash .spb{background:#5b97a0!important}#splash h1{color:#fff!important}#splash p{color:#fff!important;opacity:.92!important}#splash .bar{background:rgba(255,255,255,.3)!important}#splash .bar i{background:#fff!important}#splash input{color:#111}#splash button{background:#fff!important;color:#111!important}
 </style>
 <style id="clean">
 /* Clean theme (Dec 2026): white, black, thin type. Remove this block to go back to apricot. */
@@ -2325,7 +2327,7 @@ document.addEventListener("click",function(ev){try{const t=ev.target;if(!t||!t.c
  var v=document.getElementById("vault");if(v&&window.LA_signOut){var b=document.createElement("button");b.className="signout";b.textContent="Sign out";b.onclick=window.LA_signOut;v.parentNode.appendChild(b)}
 })();
 </script>
-<script>window.LA_BUILD="1797504904";(function(){function busy(){var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return true;var m=document.getElementById("emenu");return !!(m&&!m.hidden)}
+<script>window.LA_BUILD="1797505726";(function(){function busy(){var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return true;var m=document.getElementById("emenu");return !!(m&&!m.hidden)}
 function chk(){if(busy())return;fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=String(v||"").trim();if(!/^\d+$/.test(v)||v===window.LA_BUILD||+v<+window.LA_BUILD)return;try{if(sessionStorage.getItem("la_upd")===v)return;sessionStorage.setItem("la_upd",v)}catch(e){}location.replace(location.pathname+"?v="+v+location.hash)}).catch(function(){})}
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});window.addEventListener("pageshow",function(){setTimeout(chk,1500)});setTimeout(chk,5000);setInterval(chk,15*60000)})();</script></body>
 </html>

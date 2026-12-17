@@ -40,6 +40,8 @@ header{padding-top:max(14px,env(safe-area-inset-top))}
 #splash h1{font:400 clamp(24px,7.2vw,34px)/1.05 Inter,system-ui,sans-serif!important;letter-spacing:-.04em!important;color:#111!important}
 #splash p{color:#6f6f6f!important;font-weight:400!important;font-family:Inter,system-ui,sans-serif!important}
 #splash .bar{background:#eee!important;height:4px!important;min-height:0!important;padding:0!important;border:0!important;border-radius:2px!important}#splash .bar i{background:#111!important;box-shadow:none!important;height:4px!important}
+/* 17 Dec: lower panel in the picture's teal, white type and bar */
+#splash{background:#5b97a0!important}#splash .spb{background:#5b97a0!important}#splash h1{color:#fff!important}#splash p{color:#fff!important;opacity:.92!important}#splash .bar{background:rgba(255,255,255,.3)!important}#splash .bar i{background:#fff!important}#splash input{color:#111}#splash button{background:#fff!important;color:#111!important}
 '''
 h=h.replace('</style>',css+'</style>',1)
 tail='''<script>
