@@ -9,7 +9,7 @@ head='''<meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <script src="config.js"></script>
-<script src="shell.js?v=18"></script>
+<script src="shell.js?v=22"></script>
 '''
 assert '</title>' in h
 import re as _re
@@ -37,7 +37,7 @@ header{padding-top:max(14px,env(safe-area-inset-top))}
 #splash .spt{background:#5b97a0!important}
 #splash .spf{left:0!important;top:0!important;bottom:0!important;width:100%!important;height:100%!important;max-height:none!important;object-fit:cover!important;object-position:50% 30%!important}
 #splash .spb{background:#fff!important;box-shadow:none!important;margin-top:-24px!important;border-radius:24px 24px 0 0!important}
-#splash h1{font:400 clamp(30px,9vw,42px)/1.05 Inter,system-ui,sans-serif!important;letter-spacing:-.04em!important;color:#111!important}
+#splash h1{font:400 clamp(24px,7.2vw,34px)/1.05 Inter,system-ui,sans-serif!important;letter-spacing:-.04em!important;color:#111!important}
 #splash p{color:#6f6f6f!important;font-weight:400!important;font-family:Inter,system-ui,sans-serif!important}
 #splash .bar{background:#eee!important;height:4px!important;min-height:0!important;padding:0!important;border:0!important;border-radius:2px!important}#splash .bar i{background:#111!important;box-shadow:none!important;height:4px!important}
 '''
@@ -80,8 +80,16 @@ tail='''<script>
 </script>
 </body>'''
 h=h.replace('</body>',tail,1)
+# 17 Dec: auto-update. Each build gets an id; the app checks version.txt when it comes back on screen and refreshes itself once if there's a newer build
+import time as _t
+BID=str(int(_t.time()))
+UPD="""<script>window.LA_BUILD="%s";(function(){function busy(){var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return true;var m=document.getElementById("emenu");return !!(m&&!m.hidden)}
+function chk(){if(busy())return;fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=String(v||"").trim();if(!/^\\d+$/.test(v)||v===window.LA_BUILD||+v<+window.LA_BUILD)return;try{if(sessionStorage.getItem("la_upd")===v)return;sessionStorage.setItem("la_upd",v)}catch(e){}location.replace(location.pathname+"?v="+v+location.hash)}).catch(function(){})}
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});window.addEventListener("pageshow",function(){setTimeout(chk,1500)});setTimeout(chk,5000);setInterval(chk,15*60000)})();</script>""" % BID
+h=h.replace('</body>',UPD+'</body>',1)
 os.makedirs(OUT,exist_ok=True)
 open(OUT+'/index.html','w').write(h)
+open(OUT+'/version.txt','w').write(BID)
 for f in ['shell.js','pdf.min.js','pdf.worker.min.js','family.jpg','sun.svg','family2.webp','pom.webp','logo-tile.webp','hero.webp','letter-read.webp','banner1.webp','banner-anim.webp','banner-still.webp','banner-first.webp','banner-cat.webp','banner-cat-first.webp','banner-cat-still.webp','banner-hat.webp','banner-hat-first.webp','banner-hat-still.webp','banner-bfly.webp','banner-bfly-first.webp','banner-bfly-still.webp','banner-letter.webp','banner-letter-first.webp','banner-letter-still.webp','banner-no.webp','banner-no-first.webp','banner-no-still.webp','banner-no2.webp','banner-no2-first.webp','banner-no2-still.webp','banner-mask.webp','banner-mask-first.webp','banner-mask-still.webp','banner-build.webp','banner-build-first.webp','banner-build-still.webp','banner-bfly2.webp','banner-bfly2-first.webp','banner-bfly2-still.webp','banner-feathers.webp','banner-feathers-first.webp','banner-feathers-still.webp','banner-breathe.webp','banner-breathe-first.webp','banner-breathe-still.webp','banner-hands.webp','banner-hands-first.webp','banner-hands-still.webp','banner-smile2.webp','banner-smile2-first.webp','banner-smile2-still.webp','banner-phew.webp','banner-phew-first.webp','banner-phew-still.webp','banner-pom.webp','banner-pom-first.webp','banner-pom-still.webp','banner-point.webp','banner-point-first.webp','banner-point-still.webp','banner-thought.webp','banner-thought-first.webp','banner-thought-still.webp','banner-quit.webp','banner-quit-first.webp','banner-quit-still.webp','banner-shrug.webp','banner-shrug-first.webp','banner-shrug-still.webp','banner-phone.webp','banner-phone-first.webp','banner-phone-still.webp','banner-bearskin.webp','banner-bearskin-first.webp','banner-bearskin-still.webp','banner-relax.webp','banner-relax-first.webp','banner-relax-still.webp','banner-oops.webp','banner-oops-first.webp','banner-oops-still.webp','banner-pom2.webp','banner-pom2-first.webp','banner-pom2-still.webp','banner-sun.webp','banner-sun-first.webp','banner-sun-still.webp','banner-disguise.webp','banner-disguise-first.webp','banner-disguise-still.webp','banner-beep.webp','banner-beep-first.webp','banner-beep-still.webp','banner-dane.webp','banner-dane-first.webp','banner-dane-still.webp','banner-ball.webp','banner-ball-first.webp','banner-ball-still.webp','banner-smiley.webp','banner-smiley-first.webp','banner-smiley-still.webp','banner2.webp','banner3.webp','panel1.webp','panel2.webp','panel3.webp','icon-192.png','icon-512.png','apple-touch-icon.png','ad.mp4','ad2.mp4','ad2-poster.jpg','ad-poster.jpg','la-badge.png','splash-192.png','splash-512.png','privacy.html','mission.html','s.html','lists.js','l.html']: shutil.copy(SRC+'/'+f,OUT+'/'+f)
 if not os.path.exists(OUT+'/config.js'): open(OUT+'/config.js','w').write('window.LA_CLIENT_ID="";\n')
 open(OUT+'/manifest.json','w').write('{"name":"Life Admin","short_name":"Life Admin","id":"/","start_url":"/","scope":"/","display":"standalone","background_color":"#ffffff","theme_color":"#ffffff","icons":[{"src":"splash-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"splash-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"maskable"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}')
