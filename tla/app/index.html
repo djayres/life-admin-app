@@ -605,6 +605,7 @@ html body a.b.cmp,html body a.b.cmp:visited,html body .lcard .lb.dark,html body 
 html:root body .addbar .mic:not(.on):not(.rec):not(.live),html:root body .addbar .vrmini,html:root body .addbar button.b.p:not(.zz):not(.zy){background:#1d4ed8!important;background-image:radial-gradient(ellipse farthest-corner at 50% 45%,#386cf0 0%,#1d4ed8 48%,#102d7a 100%)!important;color:#fff!important;border-color:#1d4ed8!important}
 html body .swt:not(.on),html body .swt.warn{background:#fff!important;border:2px solid #111!important}html body .swt:not(.on) i{color:#111!important}
 html body .item .date:not(.on){border:2px solid #111!important}html body .item .date:not(.on) i{color:#111!important}
+html body .lnavrow{justify-content:center;margin-top:14px}html body .ldots2 i.on{width:26px!important}
 .tlab{display:inline-block;vertical-align:middle;margin-left:6px;padding:3px 8px 2px;border-radius:999px;background:#0f3d24;color:#fff;font:800 11px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.06em}
 .tlanote{font-size:13px!important;color:var(--muted);margin:6px 0 0}
 </style>
@@ -1200,7 +1201,8 @@ function renderLight(){const el=$("light");if(!el||!D.ren)return;const t0=today(
   return`<div class="lcard${n<0?" late":""}"><p class="lk">Coming up${tot>1?` <span>${k+1} of ${tot}</span>`:""}</p>${(()=>{const t=String(r[0]||""),k=t.indexOf(":"),h=k>0?t.slice(0,k).trim():t,rest=k>0?t.slice(k+1).trim():"";return`<h2>${esc(h)}</h2>${rest?`<p class="lwho">${esc(rest)}</p>`:""}`})()}<p class="lsub">${when}${r[2]?" · "+esc(r[2]):""}</p>${pl}
   <div class="lbtns">${lk?`<a class="lb dark" href="${lk[1]}" target="_blank" rel="noopener">Compare deals ↗</a>`:""}<button class="lb" data-eact="done:ren:${it.row}">✓ Done</button><button class="lb" data-eact="sharepick:ren:${it.row}">Share me</button><button class="lb ghost" data-ldeep="ren:${it.row}">Details</button></div></div>`};
  const deck=(lead?[lead]:[]).concat(late.filter(x=>x!==lead),up.filter(x=>x!==lead)).slice(0,10);
- let card;if(deck.length)card=`<div class="ldeck" id="ldeck">${deck.map((it,k)=>one(it,k,deck.length)).join("")}</div>${deck.length>1?`<div class="lnavrow">${ARW("ldeck")}<div class="ldots2">${deck.map((_,k)=>`<i${k?"":` class="on"`}></i>`).join("")}</div></div>`:""}`;
+ let card;if(deck.length)card=`<div class="ldeck" id="ldeck">${deck.map((it,k)=>one(it,k,deck.length)).join("")}</div>${deck.length>1?`<div class="lnavrow">
+<div class="ldots2">${deck.map((_,k)=>`<i${k?"":` class="on"`}></i>`).join("")}</div></div>`:""}`;
  else card=`<div class="lcard calm"><p class="lk">Coming up</p><h2>Nothing.</h2><p class="lsub">Nothing due in the next 30 days. Enjoy it.</p></div>`;
  const nd=dts.filter(x=>x.o.d<end),fd=dts[0];
  const part=h<12?"morning":h<18?"afternoon":"evening",gl=(h>=21||h<4)?"Hello, night owl.":(h>=4&&h<7)?"Good morning, early bird.":[`How's your ${part} going?`,`Hope your ${part}'s a good one.`,`How's your day going?`][new Date().getDate()%3];

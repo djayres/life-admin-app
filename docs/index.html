@@ -641,6 +641,7 @@ html body a.b.cmp,html body a.b.cmp:visited,html body .lcard .lb.dark,html body 
 html:root body .addbar .mic:not(.on):not(.rec):not(.live),html:root body .addbar .vrmini,html:root body .addbar button.b.p:not(.zz):not(.zy){background:#1d4ed8!important;background-image:radial-gradient(ellipse farthest-corner at 50% 45%,#386cf0 0%,#1d4ed8 48%,#102d7a 100%)!important;color:#fff!important;border-color:#1d4ed8!important}
 html body .swt:not(.on),html body .swt.warn{background:#fff!important;border:2px solid #111!important}html body .swt:not(.on) i{color:#111!important}
 html body .item .date:not(.on){border:2px solid #111!important}html body .item .date:not(.on) i{color:#111!important}
+html body .lnavrow{justify-content:center;margin-top:14px}html body .ldots2 i.on{width:26px!important}
 </style>
 </head>
 <body><div class="hsky" aria-hidden="true"><div class="hs-fx"></div></div><script>(function(){var k,sky=document.querySelector(".hsky .hs-fx"),R=function(a,b){return a+Math.random()*(b-a)};if(!sky)return;
@@ -1226,7 +1227,8 @@ function renderLight(){const el=$("light");if(!el||!D.ren)return;const t0=today(
   return`<div class="lcard${n<0?" late":""}"><p class="lk">Coming up${tot>1?` <span>${k+1} of ${tot}</span>`:""}</p>${(()=>{const t=String(r[0]||""),k=t.indexOf(":"),h=k>0?t.slice(0,k).trim():t,rest=k>0?t.slice(k+1).trim():"";return`<h2>${esc(h)}</h2>${rest?`<p class="lwho">${esc(rest)}</p>`:""}`})()}<p class="lsub">${when}${r[2]?" · "+esc(r[2]):""}</p>${pl}
   <div class="lbtns">${lk?`<a class="lb dark" href="${lk[1]}" target="_blank" rel="noopener">Compare deals ↗</a>`:""}<button class="lb" data-eact="done:ren:${it.row}">✓ Done</button><button class="lb" data-eact="sharepick:ren:${it.row}">Share me</button><button class="lb ghost" data-ldeep="ren:${it.row}">Details</button></div></div>`};
  const deck=(lead?[lead]:[]).concat(late.filter(x=>x!==lead),up.filter(x=>x!==lead)).slice(0,10);
- let card;if(deck.length)card=`<div class="ldeck" id="ldeck">${deck.map((it,k)=>one(it,k,deck.length)).join("")}</div>${deck.length>1?`<div class="lnavrow">${ARW("ldeck")}<div class="ldots2">${deck.map((_,k)=>`<i${k?"":` class="on"`}></i>`).join("")}</div></div>`:""}`;
+ let card;if(deck.length)card=`<div class="ldeck" id="ldeck">${deck.map((it,k)=>one(it,k,deck.length)).join("")}</div>${deck.length>1?`<div class="lnavrow">
+<div class="ldots2">${deck.map((_,k)=>`<i${k?"":` class="on"`}></i>`).join("")}</div></div>`:""}`;
  else card=`<div class="lcard calm"><p class="lk">Coming up</p><h2>Nothing.</h2><p class="lsub">Nothing due in the next 30 days. Enjoy it.</p></div>`;
  const nd=dts.filter(x=>x.o.d<end),fd=dts[0];
  const part=h<12?"morning":h<18?"afternoon":"evening",gl=(h>=21||h<4)?"Hello, night owl.":(h>=4&&h<7)?"Good morning, early bird.":[`How's your ${part} going?`,`Hope your ${part}'s a good one.`,`How's your day going?`][new Date().getDate()%3];
@@ -2353,7 +2355,7 @@ document.addEventListener("click",function(ev){try{const t=ev.target;if(!t||!t.c
  var v=document.getElementById("vault");if(v&&window.LA_signOut){var b=document.createElement("button");b.className="signout";b.textContent="Sign out";b.onclick=window.LA_signOut;v.parentNode.appendChild(b)}
 })();
 </script>
-<script>window.LA_BUILD="1797512744";(function(){function busy(){var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return true;var m=document.getElementById("emenu");return !!(m&&!m.hidden)}
+<script>window.LA_BUILD="1797519683";(function(){function busy(){var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return true;var m=document.getElementById("emenu");return !!(m&&!m.hidden)}
 function chk(){if(busy())return;fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=String(v||"").trim();if(!/^\d+$/.test(v)||v===window.LA_BUILD||+v<+window.LA_BUILD)return;try{if(sessionStorage.getItem("la_upd")===v)return;sessionStorage.setItem("la_upd",v)}catch(e){}location.replace(location.pathname+"?v="+v+location.hash)}).catch(function(){})}
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});window.addEventListener("pageshow",function(){setTimeout(chk,1500)});setTimeout(chk,5000);setInterval(chk,15*60000)})();</script></body>
 </html>
