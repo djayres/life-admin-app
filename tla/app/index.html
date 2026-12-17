@@ -362,7 +362,8 @@ html body .lcard h2{font:600 21px/1.15 Inter,system-ui,sans-serif!important;lett
 .lcard .lwho{margin:0 0 2px;font-size:15px;font-weight:500;opacity:.9}
 html body .lcard .lsub{font-size:13.5px!important}html body .lcard .lprice{font-size:14px!important;margin:8px 0 0!important}
 html body .lcard .lbtns{margin-top:12px!important;gap:6px!important}html body .lcard .lb{padding:7px 13px!important;font-size:13px!important}
-.note-card,.item[data-card]{cursor:pointer}</style>
+.note-card,.item[data-card]{cursor:pointer}.anslink{margin:18px 0 0;color:var(--muted);font-size:14px;line-height:1.5}.ansgo{background:none;border:0;padding:0;font:inherit;color:#0a7a75;text-decoration:underline;cursor:pointer}html body #setp .top h2{color:#fff!important;margin:0;font-size:20px}#setp>.snote{margin:16px max(5vw,16px) 4px}#setp .ansl{margin:0 max(5vw,16px)}#setp .ansl .done{padding:12px 4px;border-bottom:1px solid #eee}
+</style>
 <style id="clean">
 /* Clean theme (Dec 2026): white, black, thin type. Remove this block to go back to apricot. */
 :root{--deep:#111;--ink:#111;--bg:#fff;--card:#fff;--muted:#6f6f6f;--line:#ececec;--sand:#f4f4f4;--hot:#111}
@@ -733,7 +734,7 @@ const uk=d=>d.toLocaleDateString("en-GB");
 const nowStr=()=>{const d=new Date();return uk(d)+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
 const q=t=>"'"+t.replace(/'/g,"''")+"'";
 const busy=t=>{$("busy").textContent=t;try{renderWT()}catch(e){};$("sbusy").textContent=t};
-const flash=t=>{$("msg").textContent=t;$("smsg").textContent=t};
+const flash=t=>{const a=$("msg"),b=$("smsg");if(a)a.textContent=t;if(b)b.textContent=t};
 
 function errText(e,srv){const c=e&&e.code,s=(e&&e.server)||srv||"a connector";
  if(c==="needs_reauth")return s+" needs reconnecting: Claude Settings → Connectors.";
@@ -1249,8 +1250,9 @@ function renderReview(){
  $("qs").innerHTML=open.map(x=>{const r=x.r,o=QOPEN.has(x.row);return `<div class="card q${shCls("rev",x.row)?" sh"+shCls("rev",x.row):""}${o?"":" fold"}" data-qfold="${x.row}"><div class="top"><span class="qchev" aria-hidden="true">${o?"▾":"▸"}</span><b>${esc(r[1])}</b><span class="amt">${money(r[2])?gbp(money(r[2])):""}</span>${edBtn("rev",x.row,r[1])}</div>${shBadge("rev",x.row)}
   ${o?"":`<button class="b p qadd" data-dec="Add" data-row="${x.row}">${r[8]==="price"?"Use this price":"Add to my list"}</button>`}${o?"":`<button class="qhint" aria-expanded="false">${esc((r[9]?(r[8]==="date"?"On ":"Due ")+r[9]+" · ":"")+"Tap to see more")}</button>`}<div class="qbody"${o?"":" hidden"}><p>${esc([r[3],r[4]&&"last "+r[4],r[9]&&"due "+r[9]].filter(Boolean).join(" · "))}<br>${esc(r[5])}</p>${r[13]?`<p class="qsrc"><b>From the email</b><br>${esc(r[13])}</p>`:""}${r[12]?`<p><a class="b sm" href="https://mail.google.com/mail/u/0/#all/${encodeURIComponent(r[12])}" target="_blank" rel="noopener">Open the email</a></p>`:""}<input id="n${x.row}" placeholder="Optional note" aria-label="Note for ${esc(r[1])}">
   <div class="row"><button class="b p" data-dec="Add" data-row="${x.row}">${r[8]==="price"?"Use this price":"Add to my list"}</button><button class="b" data-dec="Leave off" data-row="${x.row}">Leave off</button></div></div></div>`}).join("")||`<div class="empty">✓ Nothing to check. You're up to date.</div>`;
- $("doneH").hidden=!done.length;
- $("answered").innerHTML=done.slice(-15).reverse().map(x=>`<div class="done">${esc(x.r[1])}: <b>${esc(x.r[6])}</b>${/^leave off/i.test(x.r[6]||"")?`<button class="b sm redo" data-redo="${x.row}">Edit</button>`:/^add/i.test(x.r[6]||"")?`<small> · remove it from your list if it was a mistake</small>`:""}</div>`).join("")}
+ $("doneH").hidden=true;
+ $("answered").innerHTML=done.length?`<p class="anslink">Want to look back at something you've already answered? <button type="button" class="ansgo" data-ansopen="1">It's in Settings, under Answered</button></p>`:"";
+ window.LA_ansHTML=()=>done.length?done.slice().reverse().map(x=>`<div class="done">${esc(x.r[1])}: <b>${esc(x.r[6])}</b>${/^leave off/i.test(x.r[6]||"")?`<button class="b sm redo" data-redo="${x.row}">Edit</button>`:""}</div>`).join(""):`<p class="snote">Nothing answered yet.</p>`;if(window.LA_ansRefresh)LA_ansRefresh()}
 async function reopen(row,btn){btn.disabled=true;try{await put(q(TABS.rev)+"!G"+row+":H"+row,[["",""]]);const r=D.rev[row-1];r[6]="";r[7]="";await log("Reopened "+r[1],"Back in To check");render();flash(r[1]+" is back in To check.")}catch(e){btn.disabled=false;flash(errText(e,GS))}}
 function renderExtras(){
  const rows=D.ren.slice(1).map((r,i)=>({r,row:i+2,c:classify(r)})).filter(x=>x.r[0]&&!/^(ended|finished)/i.test(x.r[8]||""));
@@ -1761,6 +1763,7 @@ document.addEventListener("click",ev=>{{const c=ev.target.closest&&ev.target.clo
  if(t.dataset.drem)return remDate(+t.dataset.drem,t);
  if(t.dataset.calgo){sheetClose();return window.LA_calConnect&&LA_calConnect()}
  if(t.dataset.redo)return reopen(+t.dataset.redo,t);
+ if(t.dataset.ansopen){window.LA_openSettings&&LA_openSettings();setTimeout(()=>{const b=document.getElementById("sAns");b&&b.click()},50);return}
  if(t.id==="go")return setup(t)});
 $("pdf").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";if(f)readStatement(f)});
 {const dz=$("dropz");if(dz){["dragenter","dragover"].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add("on")}));["dragleave","dragend"].forEach(t=>dz.addEventListener(t,()=>dz.classList.remove("on")));dz.addEventListener("drop",e=>{e.preventDefault();dz.classList.remove("on");const f=[...(e.dataTransfer&&e.dataTransfer.files||[])].find(x=>/pdf$/i.test(x.type)||/\.pdf$/i.test(x.name));if(f)readStatement(f);else flash("That doesn\u2019t look like a PDF. Drop in the PDF version of your statement.")})}}
@@ -2061,6 +2064,7 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
     '<label class="srow"><span>Family reminders<small>Term dates and notes on your family pages</small></span><input type="checkbox" class="tgl" id="sRemF"'+(r.fam?" checked":"")+'></label>'+
     (window.LA_gmailTester&&LA_gmailTester()?'<label class="srow"><span>Gmail<small>'+(LA_gmailReady()?'Read on this device for renewals, bills and dates. Nothing is sent to us':'Turn on to let Life Admin find renewals, bills and dates in your emails')+'</small></span><input type="checkbox" class="tgl" id="sGmailTgl"'+(LA_gmailReady()?' checked':'')+'></label>':'')+(window.LA_NOCAL||!window.LA_calConnect?'':'<label class="srow"><span>Google Calendar<small>'+(window.LA_calReady&&LA_calReady()?'Reminders go into your calendar and Google emails you':'Turn on to get your reminders in Google Calendar')+'</small></span><input type="checkbox" class="tgl" id="sCalTgl"'+(window.LA_calReady&&LA_calReady()?' checked':'')+'></label>'+(window.LA_calReady&&LA_calReady()&&localStorage.getItem("la_callist")!=="1"?'<button type="button" class="srow" id="sCalAll"><span>Check all my calendars<small>Let the daily check see your Family and other calendars too, not just your main one</small></span><span class="chev">›</span></button>':''))+
    '</div><p id="sRemMsg" style="color:var(--muted);font-size:13px;margin:6px 4px 0"></p></div>'+
+   '<div class="sgrp"><h3>To check</h3><div class="slist">'+row("sAns","Answered","Things you've added or left off. Put a left-off one back in To check")+'</div></div>'+
    '<div class="sgrp"><h3>About us</h3><div class="slist">'+row("sWhy","Why we built this","Our mission, in plain English")+'</div></div>'+
    '<div class="sgrp"><h3>Spread the word</h3><div class="slist">'+row("sShare","Tell your friends","Send Life Admin to someone drowning in bills")+'</div></div>'+
    '<div class="sgrp"><h3>Help us improve</h3><div class="slist">'+(REVIEW_URL?row("sReview","Leave a review",""):"")+row("sIdea","Suggest an improvement","Tell us what would make it better")+'</div></div>'+
@@ -2077,7 +2081,9 @@ let tries=0;(function wait(){if(window.claude)return boot();if(++tries<20)return
   $("sTerms").onclick=()=>page("Terms and conditions",TERMS,openSet);
   if($("sWhy"))$("sWhy").onclick=()=>window.open("https://wearelifeadmin.com/mission.html","_blank","noopener");$("sPriv").onclick=()=>page("Privacy policy",PRIVACY,openSet);
   $("sWipe").onclick=wipe;
+  $("sAns").onclick=openAns;
  }
+ function openAns(){page("Answered",'<p class="snote">Everything you\'ve answered in To check. Tap Edit on one you left off to put it back in To check.</p><div class="ansl">'+(window.LA_ansHTML?LA_ansHTML():"")+'</div>',openSet);window.LA_ansRefresh=()=>{const l=document.querySelector("#setp .ansl");if(l&&window.LA_ansHTML)l.innerHTML=LA_ansHTML()}}
 
  function wipe(){
   const box=$("wipeBox");box.hidden=!box.hidden;if(box.hidden)return;
