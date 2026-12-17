@@ -1646,7 +1646,7 @@ function shBadge(k,row){const s=shGet(k,row);if(!s)return"";
  return`<span class="shb wait">Shared with ${esc(s.who)} · waiting</span>`}
 function shCls(k,row){const s=shGet(k,row);return!s?"":s.st==="off"?" wait":s.st==="no"?" no":" ok"}
 const EDI="pencil",EDI_OLD='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg>';
-function edBtn(k,row,label){return`<button class="edbtn${shCls(k,row)}" data-emenu="${k}:${row}" aria-label="Edit ${esc(label)}">${EDI}<span>Edit</span></button>`}
+function edBtn(k,row,label){return`<button class="edbtn${shCls(k,row)}" data-emenu="${k}:${row}" aria-label="Edit ${esc(label)}"><span>Edit</span></button>`}
 function itemTitle(k,row){const r=(D[k]||[])[row-1]||[];if(k==="lists")return(LSUM[r[0]]&&LSUM[r[0]].title)||r[1]||"the list";return k==="notes"?(r[0]+": "+r[1]):k==="ren"?r[0]:k==="rev"?r[1]:(r[0]+(r[1]?" · "+r[1]:""))}
 function itemLine(k,row){const r=(D[k]||[])[row-1]||[];
  if(k==="notes")return r[0]+": "+r[1]+(r[2]?"\n\n"+String(r[2]).slice(0,1200):"");
